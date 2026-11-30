@@ -37,7 +37,7 @@ const faqItems = [
   { q: "How much does a PSW cost in Ontario?", a: "PSW Direct starts at $40 per hour. No contracts or commitments required." },
   { q: "What services does a personal support worker provide?", a: "PSWs provide personal care, companionship, mobility support, meal preparation, medication reminders, doctor escorts, and hospital discharge support." },
   { q: "Can I hire a PSW privately?", a: "Yes. PSW Direct connects families directly with vetted, credential-verified personal support workers — no agency middleman." },
-  { q: "Is 24-hour home care available?", a: "Yes. PSW Direct offers flexible scheduling including overnight care and 24-hour home care across Ontario." },
+  { q: "Is 24-hour home care available?", a: "You can request overnight or extended shifts. Extended and overnight shifts can be requested; each shift is confirmed separately and continuous coverage is not guaranteed. Customer support is available 24/7." },
 ];
 
 const HomeCareOntarioPage = () => {

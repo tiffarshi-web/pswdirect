@@ -21,7 +21,7 @@ interface Props {
 const buildCityFAQs = (city: string) => [
   { q: `What is home care in ${city}?`, a: `Private home care in ${city} is personalized in-home support provided by a vetted personal support worker (PSW) hired directly through PSW Direct — without agency middlemen. Services include personal hygiene assistance, meal preparation, medication reminders, mobility support, and companionship.` },
   { q: `How much does home care cost in ${city}?`, a: `Private home care in ${city} through PSW Direct starts at $40 per hour. There are no contracts, no sign-up fees, and no hidden charges.` },
-  { q: `How do I hire an in-home caregiver in ${city}?`, a: `Visit PSW Direct's booking page, enter your care needs and ${city} location, and get matched with a credential-verified personal support worker. You can book by the hour with no minimum commitment.` },
+  { q: `How do I hire an in-home caregiver in ${city}?`, a: `Visit PSW Direct's booking page, enter your care needs and ${city} location, and submit a request. Address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. You can book by the hour with no minimum commitment.` },
   { q: `Are private caregivers in ${city} background-checked?`, a: `Yes. Every personal support worker on PSW Direct serving ${city} is police-checked, credential-verified, and vetted before being approved to provide home care services.` },
   { q: `Can I find a multilingual caregiver in ${city}?`, a: `Absolutely. PSW Direct's private caregivers in ${city} speak 35+ languages including Punjabi, Hindi, Urdu, Tagalog, Arabic, Mandarin, and many more. You can request a caregiver who speaks your preferred language when booking.` },
 ];
@@ -162,9 +162,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
                 Our home care services in {city} include companionship, personal hygiene
                 assistance, meal preparation, mobility support, medication reminders, post-hospital
                 recovery care, overnight supervision, and doctor escort services. If you need to
-                hire a PSW in {city}, PSW Direct makes it simple — post your care needs, get
-                matched with an available in-home personal support worker, and care begins at your
-                scheduled time.
+                hire a PSW in {city}, PSW Direct makes it simple — submit a request; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.
               </p>
             </div>
 

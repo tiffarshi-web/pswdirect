@@ -117,7 +117,7 @@ const TOPIC_SENTENCES: Record<CityTopic, string[]> = {
     "Many longtime {city} homeowners in their 70s, 80s, and 90s are supported through weekly PSW visits that make aging in the same home realistic and safe.",
   ],
   "bilingual-care": [
-    "Bilingual (French/English) care is a real need in {city} for francophone seniors who are more comfortable receiving personal care and companionship in French — we match to French-speaking PSWs where available.",
+    "Bilingual (French/English) care is a real need in {city} for francophone seniors who are more comfortable receiving personal care and companionship in French — French can be requested and is confirmed only if a suitable French-speaking caregiver accepts.",
     "PSW Direct can prioritize French-speaking caregivers for {city} bookings where a francophone senior would be more at ease being supported in their first language, subject to caregiver availability.",
     "In {city}, families sometimes specifically request a French-speaking PSW so an older parent can receive personal care in their preferred language.",
   ],
@@ -205,7 +205,7 @@ const WC_OPENER: readonly string[] = [
   "Families in {city} come to PSW Direct for the same reason: a clear, straightforward way to arrange home care without agency contracts or phone-quote pricing.",
   "In {city}, the choice of a home-care provider usually comes down to how predictable the process feels — bookings, invoicing, and caregivers all handled without surprises.",
   "What {city} families tell us matters most is that the whole arrangement — booking, pricing, invoicing, PSW matching — is visible and self-serve from the start.",
-  "{city} families reach out when they need care set up quickly, and they stay because the operational side of things is quiet and consistent.",
+  "{city} families submit requests when they need help at home, and they stay because the operational side of things is quiet and consistent.",
   "The recurring feedback from {city} clients is straightforward: transparent pricing, screened PSWs, and no long-term commitment.",
   "For most {city} households we support, the deciding factor is being able to book, see the rate, and get a vetted PSW without a sales call.",
   "PSW Direct is a fit for {city} families who want to arrange care the way they arrange most other services: online, priced up front, cancellable.",
@@ -298,9 +298,9 @@ const AV_SCHEDULE: readonly string[] = [
   "Recurring weekly visits, overnight support, and weekend care are all supported through the same booking flow.",
   "Weekly, bi-weekly, and daily recurring schedules all flow through the same booking system as one-off visits.",
   "Overnight shifts, weekend visits, and holiday coverage are handled through the standard booking flow without a special process.",
-  "The platform supports one-off visits, recurring weekly patterns, overnight support, and 24-hour rotating coverage.",
+  "The platform supports one-off visits, recurring weekly patterns, and overnight or extended shift requests, each confirmed separately.",
   "You can add, remove, or shift individual visits inside a recurring schedule without cancelling the whole pattern.",
-  "Whether the need is two hours a week or 24-hour coverage, the same booking flow handles it end to end.",
+  "Whether the need is two hours a week or longer extended shifts, requests go through the same booking flow; each shift is confirmed separately.",
 ];
 
 /* ================================================================ *
@@ -367,7 +367,7 @@ const COMMON_NEEDS_BANK: readonly NeedEntry[] = [
   ]},
   { key: "post-surgery", boostTopics: ["orthopedic-recovery", "cardiac-recovery"], variants: [
     "Post-surgery recovery care for the first days and weeks after an operation — hygiene help, meal prep, mobility support, and someone reliably present.",
-    "Post-operative home support for {city} residents recovering from orthopedic, cardiac, or day-surgery procedures, matched to the level of help required.",
+    "Post-operative home support for {city} residents recovering from orthopedic, cardiac, or day-surgery procedures, with requested non-clinical tasks reviewed before a caregiver accepts.",
     "Recovery-phase PSW visits arranged around the surgeon's activity restrictions, with visit length tapering as mobility returns.",
   ]},
   { key: "senior", boostTopics: ["aging-in-place", "retirement-growth"], variants: [
@@ -436,7 +436,7 @@ const COMMON_NEEDS_BANK: readonly NeedEntry[] = [
     "Home support for veterans in {city} arranged around Veterans Affairs Canada (VAC) benefit approvals, with invoices formatted for reimbursement.",
   ]},
   { key: "bilingual", boostTopics: ["bilingual-care"], variants: [
-    "French/English bilingual PSWs matched where available for francophone clients in {city} who prefer personal care in their first language.",
+    "French/English language preference can be requested for francophone clients in {city} who prefer personal care in their first language.",
   ]},
   { key: "cardiac", boostTopics: ["cardiac-recovery"], variants: [
     "Cardiac-recovery visits: pacing, heart-healthy meal prep, medication reminders, and a calm home environment through the recovery weeks.",
@@ -483,7 +483,7 @@ const FAQ_BANK: readonly FaqEntry[] = [
   {
     q: ["Can I request a female PSW?", "Is it possible to specify a female caregiver in {city}?"],
     a: [
-      "Yes. When you book care in {city}, you can request a female PSW in the booking notes. We match availability against your preference before confirming the shift.",
+      "Yes. When you book care in {city}, you can request a female PSW in the booking notes. The shift is confirmed only if a suitable caregiver who fits your preference accepts.",
       "Female-PSW requests are supported in {city}. Add the preference during booking and the platform will only confirm PSWs who match it.",
     ],
   },
@@ -526,7 +526,7 @@ const FAQ_BANK: readonly FaqEntry[] = [
     q: ["Can PSWs help with dementia or Alzheimer's care in {city}?", "Do you dispatch dementia-experienced PSWs in {city}?"],
     a: [
       "Yes. PSW Direct dispatches caregivers with dementia and Alzheimer's experience across {city}. Longer visits and recurring schedules generally work best so routine and rapport can be maintained.",
-      "Dementia and Alzheimer's care in {city} is supported. When you book, note the diagnosis and any triggers — we match to PSWs with the relevant experience.",
+      "Non-clinical dementia-related daily support can be requested in {city}. Note routines and triggers in the request; the visit is confirmed only after a suitable caregiver accepts.",
     ],
   },
   {
@@ -539,8 +539,8 @@ const FAQ_BANK: readonly FaqEntry[] = [
   {
     q: ["Do you offer live-in or 24-hour care in {city}?", "Is 24-hour home care available in {city}?"],
     a: [
-      "Yes. 24-hour coverage in {city} is delivered as rotating PSW shifts to keep every caregiver alert and safe. Longer schedules are typically built from 8- to 12-hour blocks.",
-      "24-hour home care in {city} is available. It is delivered as rotating shifts rather than a single live-in caregiver, which keeps every PSW rested and the client safer.",
+      "You can request extended or overnight shifts in {city}, usually as separate blocks. Each shift is confirmed separately after a suitable caregiver accepts, and continuous 24-hour coverage is not guaranteed.",
+      "Families searching for 24-hour care in {city} can request extended or overnight shifts. Each shift is confirmed separately once a suitable caregiver accepts; continuous coverage is not guaranteed.",
     ],
   },
   {

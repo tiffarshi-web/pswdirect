@@ -169,7 +169,7 @@ const QuestionSEOPage = ({ slug, title, h1, metaDescription, city, content }: Qu
               Ready to Book a PSW{city ? ` in ${city}` : ""}?
             </h2>
             <p className="text-muted-foreground mb-6">
-              Get matched with a vetted Personal Support Worker today. No contracts, no commitments.
+              Submit a request; the visit is confirmed only after a suitable caregiver accepts. Customer support is available 24/7.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link to="/">

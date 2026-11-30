@@ -32,7 +32,7 @@ const META_DESC =
 
 const faqs = [
   { question: "How much does home care cost in Toronto?", answer: "Home care through PSW Direct in Toronto is $40/hour, booked in two-hour increments. No long-term contract; cancellations are non-refundable." },
-  { question: "What home care services are available in Toronto?", answer: "PSW Direct offers personal care, companionship, mobility support, meal preparation, medication reminders, post-hospital care, overnight care, and 24-hour home care across Toronto, North York, Scarborough, and Etobicoke." },
+  { question: "What home care services are available in Toronto?", answer: "PSW Direct offers personal care, companionship, mobility support, meal preparation, medication reminders, post-hospital help, and overnight or extended shift requests (each confirmed separately) across Toronto, North York, Scarborough, and Etobicoke." },
   { question: "Can I book same-day home care in Toronto?", answer: "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
   { question: "How do I book home care in Toronto?", answer: "Visit pswdirect.ca, select your service, choose a time, and submit your request. The visit is confirmed once a vetted PSW in Toronto accepts." },
   { question: "Is home care in Toronto covered by insurance?", answer: "Some extended health plans cover PSW services. Check with your insurance provider. PSW Direct provides receipts for all bookings that can be submitted for reimbursement." },
@@ -46,7 +46,7 @@ const services = [
   { icon: Pill, title: "Medication Reminders", desc: "Timely medication prompts to keep health routines on track — with documentation for family peace of mind." },
   { icon: Move, title: "Mobility Assistance", desc: "Safe transfers, walking support, fall prevention, and wheelchair assistance throughout the home." },
   { icon: Stethoscope, title: "Post-Surgery Care", desc: "Recovery support after surgery including medication reminders, mobility help and daily routines (non-clinical)." },
-  { icon: Building2, title: "Hospital Discharge Support", desc: "Seamless transition from hospital to home with a PSW ready at discharge to help settle in safely." },
+  { icon: Building2, title: "Hospital Discharge Support", desc: "Request non-clinical help settling in after discharge; the visit is confirmed only after a suitable caregiver accepts." },
 ];
 
 const whyReasons = [
@@ -281,8 +281,8 @@ const HomeCareTorontoPage = () => {
               Ready to Book Home Care in Toronto?
             </h2>
             <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-              Get matched with a vetted personal support worker in Toronto today.
-              No contracts, no agency fees — just quality private home care starting at $40/hr.
+              Submit a request in Toronto; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.
+              Home care is $40/hour in two-hour increments. Customer support is available 24/7.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/">

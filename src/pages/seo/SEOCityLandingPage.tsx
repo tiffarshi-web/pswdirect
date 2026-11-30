@@ -136,7 +136,7 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
           </p>
           <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
             Whether you need dementia care, overnight care, post-surgery support, or companionship for a senior loved one in {city}, 
-            our platform works like Uber for PSWs — post your care needs, get matched with a credential-verified caregiver, and care begins at your scheduled time.
+            our platform works like Uber for PSWs — submit a request, address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.
           </p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">
@@ -168,8 +168,8 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <span className="text-xl font-bold text-primary">3</span>
                 </div>
-                <h3 className="font-semibold text-foreground mb-2">Care Begins</h3>
-                <p className="text-sm text-muted-foreground">Your PSW arrives and provides professional home care.</p>
+                <h3 className="font-semibold text-foreground mb-2">Visit Confirmed</h3>
+                <p className="text-sm text-muted-foreground">The visit is confirmed only after a suitable caregiver accepts.</p>
               </div>
             </div>
           </div>
@@ -369,7 +369,7 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
                 })}
               </ul>
               <p className="text-xs text-muted-foreground">
-                Can't find your area? <a href="https://pswdirect.ca/" className="text-primary hover:underline">Book online</a> — we match you with the nearest available caregiver automatically.
+                Can't find your area? <a href="https://pswdirect.ca/" className="text-primary hover:underline">Book online</a> — address coverage is checked, and a visit is confirmed only after a suitable caregiver accepts.
               </p>
             </div>
           </section>

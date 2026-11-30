@@ -49,7 +49,7 @@ const longTailPages: Record<string, HighConvertPageConfig> = {
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "After Surgery Care", url: "/home-care-after-surgery-at-home" }],
     faqs: [
       { question: "What care is available after surgery at home?", answer: "PSWs help with mobility, personal hygiene, meal preparation, medication reminders, light housekeeping, and transportation to follow-up appointments." },
-      { question: "How soon can I book post-surgery care?", answer: "Book before your surgery so a PSW is ready when you come home. " },
+      { question: "How soon can I book post-surgery care?", answer: "Book before your surgery so the request can be reviewed; a visit is confirmed only after a suitable caregiver accepts. " },
       { question: "How long will I need post-surgery care?", answer: "Recovery varies. PSW Direct is contract-free — book a few days or several weeks of support and adjust as you heal." },
     ],
   },

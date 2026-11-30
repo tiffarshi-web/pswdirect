@@ -29,7 +29,7 @@ const config: HighConvertPageConfig = {
     },
     {
       question: "Do you provide overnight senior care?",
-      answer: "Yes. PSW Direct offers overnight supervision, 24-hour care, and live-in arrangements for seniors who need continuous support at home.",
+      answer: "You can request overnight or extended shifts. Extended and overnight shifts can be requested; each shift is confirmed separately and continuous coverage is not guaranteed.",
     },
   ],
 };

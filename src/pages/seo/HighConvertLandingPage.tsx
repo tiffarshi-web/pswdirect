@@ -123,7 +123,7 @@ const trustBullets = [
 const howItWorks = [
   { step: "1", title: "Book Online", desc: "Tell us what care you need, when, and where. Submit your request online." },
   { step: "2", title: "PSW Accepts", desc: "A vetted PSW near you accepts the job and prepares to arrive." },
-  { step: "3", title: "Care Begins", desc: "Your PSW arrives on time. Track their arrival and manage care from your phone." },
+  { step: "3", title: "Visit Confirmed", desc: "The visit is confirmed only after a suitable caregiver accepts." },
 ];
 
 const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) => {

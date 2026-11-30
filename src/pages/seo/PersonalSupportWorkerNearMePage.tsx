@@ -246,8 +246,8 @@ const PersonalSupportWorkerNearMePage = () => {
               {[
                 {
                   icon: Clock,
-                  title: "Fast Booking",
-                  desc: "Get matched with a PSW quickly.",
+                  title: "Online Requests",
+                  desc: "Submit a request; it is confirmed only after a suitable caregiver accepts.",
                 },
                 {
                   icon: Heart,

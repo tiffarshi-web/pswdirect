@@ -63,7 +63,7 @@ PSW Direct eliminates the agency middleman. PSWs keep a larger share of what cli
     h1: "How to Hire a PSW in Barrie",
     metaDescription: "Step-by-step guide to hiring a Personal Support Worker in Barrie, ON. Find vetted PSWs through PSW Direct — no contracts, no agency fees.",
     city: "Barrie",
-    content: `Finding a reliable Personal Support Worker in Barrie doesn't have to be complicated. Here's how to hire a PSW in the Barrie area quickly and affordably.
+    content: `Finding a reliable Personal Support Worker in Barrie doesn't have to be complicated. Here's how to request a PSW in the Barrie area.
 
 **Step 1: Determine your care needs**
 Think about what kind of help you or your loved one needs:
@@ -78,8 +78,8 @@ Think about what kind of help you or your loved one needs:
 With PSW Direct, you can request care in Barrie online; a visit is confirmed only after a suitable caregiver accepts:
 1. Visit pswdirect.ca and enter your location
 2. Select your service type and preferred schedule
-3. Get matched with a vetted PSW in the Barrie area
-4. Your PSW arrives at the scheduled time
+3. Address coverage and suitability are checked
+4. The visit is confirmed only after a suitable caregiver accepts
 
 **Step 3: What to look for in a PSW**
 - Valid police background check (PSW Direct verifies this)
@@ -256,7 +256,7 @@ PSW Direct offers transparent pricing for overnight care in Toronto starting at 
 **In-Home Dementia Care Costs:**
 - **PSW Direct:** Starting at $40/hr for in-home dementia care
 - **Traditional agencies:** $45-$65/hr
-- **24-hour in-home care:** $720-$1,560/day through agencies; significantly less through PSW Direct
+- **24-hour in-home care:** extended or overnight shifts can be requested; each is confirmed separately and continuous coverage is not guaranteed
 - **Average monthly cost (4hrs/day):** $3,600-$7,800 through agencies vs ~$3,600 through PSW Direct
 
 **Long-Term Care Home Costs:**

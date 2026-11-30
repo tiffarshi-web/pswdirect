@@ -57,11 +57,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "How do I book a PSW through PSW Direct?",
-    a: "Booking is simple: post your shift with your care needs, get matched with a vetted PSW in your area, and care begins. No contracts or commitments required.",
+    a: "Booking is simple: submit a request with your exact address and care needs; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No contracts or commitments required.",
   },
   {
     q: "Is overnight or 24-hour PSW care available?",
-    a: "Yes. PSW Direct offers overnight care, 24-hour home care, and flexible scheduling to meet your family's needs across Ontario.",
+    a: "You can request overnight or extended shifts. Extended and overnight shifts can be requested; each shift is confirmed separately and continuous coverage is not guaranteed. Customer support is available 24/7.",
   },
   {
     q: "How much does home care cost through PSW Direct?",
@@ -227,7 +227,7 @@ const CoverageMapPage = () => {
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-2xl font-bold text-foreground mb-3">Book a Personal Support Worker</h2>
             <p className="text-muted-foreground mb-6">
-              Post your shift, get matched with a vetted PSW in your area, and care begins. No contracts, no commitments.
+              Submit a request; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No contracts, no commitments.
             </p>
             <Link to="/">
               <Button size="lg" className="text-base px-8">
@@ -284,8 +284,8 @@ const CoverageMapPage = () => {
           <div className="grid md:grid-cols-3 gap-4 mb-6">
             {[
               { icon: Users, title: "1. Post Your Shift", desc: "Tell us your care needs, location, and preferred schedule." },
-              { icon: Shield, title: "2. Get Matched", desc: "We match you with a vetted PSW in your area once a suitable caregiver accepts." },
-              { icon: Clock, title: "3. Care Begins", desc: "Your PSW arrives and provides professional, compassionate care." },
+              { icon: Shield, title: "2. Coverage Checked", desc: "Address coverage and suitability are checked for your request." },
+              { icon: Clock, title: "3. Visit Confirmed", desc: "The visit is confirmed only after a suitable caregiver accepts." },
             ].map((step) => (
               <Card key={step.title}>
                 <CardContent className="p-5">

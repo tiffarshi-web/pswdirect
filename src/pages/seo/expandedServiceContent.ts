@@ -162,7 +162,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     ],
     faqs: [
       { question: "Is palliative care the same as hospice?", answer: "Palliative care applies at any stage of serious illness; hospice care is a subset focused on end-of-life. Our PSWs support both." },
-      { question: "Can you provide 24-hour palliative care?", answer: "Yes — 24-hour rotations are one of the most common palliative arrangements and often prevent an unwanted hospital transfer." },
+      { question: "Can you provide 24-hour palliative care?", answer: "Families can request non-clinical comfort support in extended or overnight shifts. Extended and overnight shifts can be requested; each shift is confirmed separately and continuous coverage is not guaranteed." },
     ],
   },
   "end-of-life-care": {
@@ -172,7 +172,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     intro: "End-of-life care brings compassionate support into the home so your loved one can be surrounded by family. Our PSWs handle personal care and comfort measures with quiet respect.",
     detail: "We coordinate with hospice nurses and physicians, provide overnight vigils, and give exhausted family members space to be present as loved ones rather than caregivers.",
     bullets: [
-      "24-hour and overnight coverage",
+      "Extended and overnight shift requests",
       "Positioning, mouth care and comfort measures",
       "Gentle personal care with maximum dignity",
       "Family respite so loved ones can be present",
@@ -414,7 +414,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     bullets: [
       "Short-notice requests",
       "Personal care, companionship and supervision",
-      "Overnight and 24-hour coverage available",
+      "Overnight and extended shifts by request",
       "GPS-tracked check-in on every shift",
       "Transparent hourly rate",
     ],
@@ -625,7 +625,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     ],
     faqs: [
       { question: "Can PSWs help during MS flares?", answer: "Yes — we scale up hours during flares and back down when symptoms ease, with no contract changes required." },
-      { question: "Are your PSWs familiar with MS?", answer: "Many are. Let us know your loved one's stage and mobility level and we match a PSW with the right experience." },
+      { question: "Are your PSWs familiar with MS?", answer: "Many are. Let us know your loved one's stage and mobility level and the visit is confirmed only if a suitable caregiver accepts." },
     ],
   },
   "als-care": {
@@ -639,11 +639,11 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
       "Safe transfers and positioning",
       "Feeding and hydration support",
       "Communication accommodations",
-      "Overnight and 24-hour coverage",
+      "Overnight and extended shift requests",
       "Family respite",
     ],
     faqs: [
-      { question: "Can you provide 24-hour ALS care?", answer: "Yes — 24-hour coverage is a common ALS arrangement, often through rotating PSWs to ensure fresh, attentive care." },
+      { question: "Can you provide 24-hour ALS care?", answer: "Families can request non-clinical support in extended or overnight shifts. Extended and overnight shifts can be requested; each shift is confirmed separately and continuous coverage is not guaranteed." },
       { question: "Do PSWs manage feeding tubes or vents?", answer: "PSWs cannot manage feeding tubes or ventilators — that's a nursing role. We handle the surrounding personal care and daily routines." },
     ],
   },
@@ -677,7 +677,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     category: "aging",
     heroDesc: "Home care for seniors from vetted personal support workers — personal care, meals, medication reminders and companionship. From $40/hr.",
     intro: "Home care for seniors keeps older adults safely and comfortably in the home they know. Our PSWs help with daily routines, personal care, meals and social engagement so seniors can stay independent longer.",
-    detail: "Every senior is different. We match caregivers by personality, language and experience so the fit feels natural from day one. Care plans stay flexible and can scale up or down as needs change.",
+    detail: "Every senior is different. Share personality, language and experience preferences in your request; the visit is confirmed only after a suitable caregiver accepts. Care plans stay flexible and can scale up or down as needs change.",
     bullets: [
       "Personal care (bathing, dressing, toileting) with dignity",
       "Meal planning, preparation and shared meals",
@@ -697,7 +697,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     category: "aging",
     heroDesc: "Compassionate elder care at home — daily support, personal care, companionship and safety supervision from vetted PSWs. From $40/hr.",
     intro: "Elder care through PSW Direct is professional, home-based support that helps aging parents live safely and with dignity. Every caregiver is credential-verified, police-checked and reviewed for compassion.",
-    detail: "We build elder care plans around your loved one's routine — not around agency shift blocks. Book by the hour, adjust weekly, and add hours quickly if hospital or health events change what's needed.",
+    detail: "We build elder care plans around your loved one's routine — not around agency shift blocks. Book by the hour, adjust weekly, and request added hours if hospital or health events change what's needed.",
     bullets: [
       "Personal hygiene and grooming",
       "Meal preparation and feeding support",
@@ -709,7 +709,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     faqs: [
       { question: "What does elder care include?", answer: "Personal care, meals, mobility support, medication reminders, companionship and safety supervision — all provided by trained PSWs in the client's home." },
       { question: "How is elder care different from a nursing home?", answer: "Elder care at home is one-on-one, in familiar surroundings, and often more affordable than private long-term-care facilities." },
-      { question: "Can elder care include overnight coverage?", answer: "You can request overnight and 24-hour shifts; each shift is confirmed only when a caregiver accepts." },
+      { question: "Can elder care include overnight coverage?", answer: "You can request overnight and 24-hour shifts; each shift is confirmed separately when a caregiver accepts, and continuous coverage is not guaranteed." },
     ],
   },
   "home-health-care": {
@@ -736,7 +736,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     label: "Live-In Care",
     category: "aging",
     heroDesc: "Live-in care requests for a PSW to support personal care and companionship in the client's home; arrangements are confirmed only after a suitable caregiver accepts.",
-    intro: "Live-in care places a dedicated personal support worker in the client's home so support is available around the clock. It's the closest alternative to a retirement home while keeping the senior in their own environment.",
+    intro: "Live-in care places a dedicated personal support worker in the client's home on a requested arrangement; each arrangement is confirmed only after a suitable caregiver accepts, and continuous coverage is not guaranteed. It's the closest alternative to a retirement home while keeping the senior in their own environment.",
     detail: "Live-in schedules typically rotate between two or three PSWs so no single caregiver is on shift more than a safe number of hours. Clients get consistency; PSWs get sustainable rest.",
     bullets: [
       "24/7 in-home presence",
@@ -749,7 +749,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     faqs: [
       { question: "How much does live-in care cost?", answer: "Live-in care is quoted per day and depends on the client's needs. It is typically less expensive than 24-hour hourly care and more affordable than private retirement homes." },
       { question: "Does the live-in PSW sleep at the home?", answer: "Yes — a bed and rest breaks are required. PSWs remain available for overnight needs but must have scheduled sleep periods." },
-      { question: "Can families keep the same PSW long-term?", answer: "Yes — we match a small rotation of 2-3 PSWs to build continuity while ensuring safe rest and coverage." },
+      { question: "Can families keep the same PSW long-term?", answer: "You can request continuity with the same caregivers; each shift is still confirmed separately and coverage is not guaranteed." },
     ],
   },
   "home-support-services": {
@@ -817,7 +817,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     category: "personal-care",
     heroDesc: "Personal care services — bathing, dressing, toileting, mobility and hygiene support from certified PSWs. Dignified, private, in-home care.",
     intro: "Personal care services support the essential daily tasks that maintain hygiene, dignity and comfort. Our PSWs approach every visit with respect, privacy and gentle technique.",
-    detail: "Personal care is our most-requested service. Whether it's daily morning routines or occasional support after surgery, we match a PSW with the right training and personality for the client.",
+    detail: "Personal care is our most-requested service. Whether it's daily morning routines or occasional support after surgery, share the tasks and preferences, and the visit is confirmed only after a suitable caregiver accepts.",
     bullets: [
       "Bathing, showering and sponge baths",
       "Dressing, grooming and oral care",
@@ -987,7 +987,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
       "Range-of-motion and gentle mobility encouragement",
     ],
     faqs: [
-      { question: "Do PSWs use mechanical lifts?", answer: "Yes — where the equipment is present and the PSW is trained on it. Share the equipment in the home at booking so we match a trained caregiver." },
+      { question: "Do PSWs use mechanical lifts?", answer: "Yes — where the equipment is present and the PSW is trained on it. Share the equipment in the home at booking; the visit is confirmed only if a suitably trained caregiver accepts." },
       { question: "Can PSWs help after a fall?", answer: "Yes — with a doctor's guidance, PSWs can help with mobility, safe transfers and fall-risk awareness; they cannot guarantee falls will not happen. If a fall causes injury, always call 911 first." },
       { question: "Can mobility assistance be booked short-term?", answer: "Yes — many families book it for the first few weeks after surgery or a hospital stay, then taper off." },
     ],

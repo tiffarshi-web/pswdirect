@@ -23,7 +23,7 @@ const introTemplates: ((city: string, nearby: string) => string)[] = [
   (c, n) =>
     `PSW Direct connects families in ${c}${n} with experienced personal support workers. Book flexible hourly home care with no contracts, no agency markups starting at $40/hr.`,
   (c, n) =>
-    `Looking for reliable home care in ${c}? PSW Direct offers by-request private caregivers${n} for personal care, companionship, and post-hospital recovery. Flexible scheduling, transparent pricing, and verified PSWs — book in under two minutes.`,
+    `Looking for reliable home care in ${c}? PSW Direct offers by-request private caregivers${n} for personal care, companionship, and post-hospital recovery. Flexible scheduling, transparent pricing, and verified PSWs — submit a request online and the visit is confirmed only after a suitable caregiver accepts.`,
   (c, n) =>
     `Families across ${c}${n} trust PSW Direct for affordable, contract-free home care. Whether you need a few hours of companionship or longer visits, you can request vetted caregivers; each visit is confirmed only after a caregiver accepts.`,
   (c, n) =>
@@ -95,9 +95,9 @@ const allServices: ServiceDef[] = [
     icon: Moon,
     title: "Overnight Home Care",
     descs: [
-      (c) => `Nighttime supervision, bathroom assistance, and emergency response for ${c} residents.`,
+      (c) => `Overnight shifts can be requested in ${c} for non-clinical help such as bathroom assistance; each shift is confirmed separately.`,
       (c) => `Peace of mind overnight in ${c} — our PSWs handle repositioning, bathroom trips, and nighttime needs.`,
-      (c) => `Dedicated overnight caregivers in ${c} providing continuous nighttime monitoring and support.`,
+      (c) => `Request overnight support in ${c}; a shift is confirmed only when a suitable caregiver accepts, and continuous coverage is not guaranteed.`,
     ],
   },
   {
@@ -105,8 +105,8 @@ const allServices: ServiceDef[] = [
     title: "24-Hour Home Care",
     descs: [
       (c) => `Extended personal support worker visits can be requested in ${c}. Flexible scheduling, no long-term contracts.`,
-      (c) => `Full-day, continuous care in ${c} — multiple caregivers ensuring seamless 24-hour coverage.`,
-      (c) => `Need constant care in ${c}? Our 24-hour home care plans provide uninterrupted support around the clock.`,
+      (c) => `Longer days in ${c} can be requested as separate shifts; each is confirmed only after a suitable caregiver accepts.`,
+      (c) => `Searching for 24-hour care in ${c}? You can request extended or overnight shifts; each is confirmed separately and continuous coverage is not guaranteed.`,
     ],
   },
   {
@@ -210,9 +210,9 @@ const howVariants: ((city: string) => HowStep[])[] = [
     { step: "3", title: "Your Caregiver Arrives", desc: `A verified personal support worker arrives at your ${c} home, ready to provide professional care.` },
   ],
   (c) => [
-    { step: "1", title: "Browse Care Options", desc: `Explore home care services available in ${c} — from light companionship to 24-hour coverage.` },
+    { step: "1", title: "Browse Care Options", desc: `Explore home care services available in ${c} — from light companionship to extended shift requests.` },
     { step: "2", title: "Set Date & Duration", desc: `Book as little as two hours or as much as full-day care across ${c}. No minimums, no contracts.` },
-    { step: "3", title: "Care Begins", desc: `Your matched caregiver checks in on time and provides compassionate, professional support.` },
+    { step: "3", title: "Visit Confirmed", desc: `Your address coverage and needs are checked, and the visit is confirmed only after a suitable caregiver accepts.` },
   ],
 ];
 
@@ -225,11 +225,11 @@ interface CtaCopy { heading: string; body: string; }
 const ctaVariants: ((city: string) => CtaCopy)[] = [
   (c) => ({
     heading: `Ready to Book Home Care in ${c}?`,
-    body: `Get matched with a vetted personal support worker in ${c}. No contracts, no agency fees — just quality home care starting at $40/hr.`,
+    body: `Submit a home care request in ${c}. Address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Home care is $40/hour in two-hour increments; 24/7 customer support.`,
   }),
   (c) => ({
     heading: `Start Your Care Journey in ${c}`,
-    body: `Thousands of Ontario families trust PSW Direct. Book flexible, affordable home care in ${c} today — online in under two minutes.`,
+    body: `Thousands of Ontario families trust PSW Direct. Submit a home care request in ${c} online; the visit is confirmed only after a suitable caregiver accepts.`,
   }),
   (c) => ({
     heading: `${c} Home Care — Book Now`,
@@ -246,7 +246,7 @@ interface FAQ { question: string; answer: string; }
 const faqSets: ((city: string) => FAQ[])[] = [
   (c) => [
     { question: `How much does home care cost in ${c}?`, answer: `Home care through PSW Direct in ${c} starts at $40/hr. No contracts or hidden fees.` },
-    { question: `What services are available in ${c}?`, answer: `We offer personal care, companionship, meal prep, medication reminders, mobility support, post-hospital care, overnight supervision, and 24-hour home care in ${c}.` },
+    { question: `What services are available in ${c}?`, answer: `We offer personal care, companionship, meal prep, medication reminders, mobility support, and non-clinical post-hospital help in ${c}. Overnight and extended shifts can be requested; each is confirmed separately.` },
     { question: `Can I book same-day care in ${c}?`, answer: `You can request a preferred time, including same day, but it is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
     { question: `Are your ${c} caregivers verified?`, answer: `Every PSW serving ${c} undergoes police background checks, certification verification, and identity validation before joining our platform.` },
     { question: `Do I need a contract for home care in ${c}?`, answer: `No. PSW Direct operates on a pay-as-you-go model. Book by the hour with no long-term commitments.` },
@@ -260,7 +260,7 @@ const faqSets: ((city: string) => FAQ[])[] = [
   ],
   (c) => [
     { question: `Why is PSW Direct cheaper than agencies in ${c}?`, answer: `We connect ${c} families directly with caregivers — no agency overhead, no middleman markup. Quality care from $40/hr.` },
-    { question: `Can I book overnight care in ${c}?`, answer: `Absolutely. Overnight and 24-hour home care are available in ${c}. Our PSWs provide nighttime supervision, bathroom assistance, and emergency response.` },
+    { question: `Can I book overnight care in ${c}?`, answer: `You can request overnight or extended shifts in ${c} for non-clinical help such as bathroom assistance. Each shift is confirmed separately after a suitable caregiver accepts, and continuous coverage is not guaranteed. In an emergency, call 911.` },
     { question: `What qualifications do your ${c} PSWs have?`, answer: `All caregivers hold valid PSW certification, current police checks, and are verified through our multi-step vetting process.` },
     { question: `Is there a minimum booking in ${c}?`, answer: `We recommend a minimum of 2 hours per visit to ensure quality care, but there are no long-term minimums or contracts.` },
     { question: `How do I pay for home care in ${c}?`, answer: `Secure online payment at booking. No cash needed. You'll receive a detailed receipt for every ${c} booking.` },

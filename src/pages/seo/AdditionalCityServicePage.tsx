@@ -286,8 +286,8 @@ const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props)
             <div className="grid md:grid-cols-3 gap-8">
               {[
                 { step: "1", title: "Book Online", desc: `Visit pswdirect.ca and tell us what care you need in ${city}. Select your service type, date, and time then submit your request online.` },
-                { step: "2", title: "Get Matched with a PSW", desc: `A vetted personal support worker in the ${city} area accepts your request. You can view their profile, credentials, and experience.` },
-                { step: "3", title: "Care Begins Quickly", desc: "Your PSW arrives on time. GPS tracking is active during every shift, and a care sheet is documented after each visit." },
+                { step: "2", title: "Caregiver Acceptance", desc: `A vetted personal support worker in the ${city} area accepts your request. You can view their profile, credentials, and experience.` },
+                { step: "3", title: "Visit Confirmed", desc: "The visit is confirmed only after a suitable caregiver accepts. GPS tracking is active during every shift, and a care sheet is documented after each visit." },
               ].map(({ step, title: t, desc }) => (
                 <div key={step} className="text-center">
                   <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-bold mx-auto mb-4">

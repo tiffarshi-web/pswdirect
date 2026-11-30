@@ -52,12 +52,12 @@ const SHARED_PROCESS = [
     body: "Share the client's location, care needs, preferred schedule, and any language, gender, or care-preference requests. Most families complete this step in under three minutes.",
   },
   {
-    title: "2. We match a vetted PSW",
-    body: "Our dispatch engine surfaces nearby caregivers who match your requirements. You review the assigned Personal Support Worker's credentials and confirm before care begins.",
+    title: "2. Coverage and suitability checked",
+    body: "Address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.",
   },
   {
-    title: "3. Care begins in the home",
-    body: "The PSW arrives at the scheduled time, follows the care plan agreed with the family, and documents each visit in the digital care sheet.",
+    title: "3. Confirmed visit in the home",
+    body: "After acceptance, the PSW follows the care plan agreed with the family, and documents each visit in the digital care sheet.",
   },
   {
     title: "4. Ongoing coordination",
@@ -244,7 +244,7 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     trustSignals: SHARED_TRUST,
     faqs: [
       { q: "Can I request a same-gender caregiver?", a: "Yes. You can request a same-gender caregiver for personal-care shifts during booking." },
-      { q: "How short can a shift be?", a: "Shift length depends on posted platform rules — most personal-care visits are 1–3 hours. Longer shifts are available for clients who need continuous support." },
+      { q: "How short can a shift be?", a: "Shift length depends on posted platform rules — most personal-care visits are 1–3 hours. Longer shifts can be requested; each is confirmed separately and continuous coverage is not guaranteed." },
       { q: "Do you provide bath-only visits?", a: "Yes. A common booking pattern is a short morning shift focused on bathing, dressing, and breakfast." },
       { q: "Can you help with incontinence products?", a: "Yes. PSWs handle incontinence care respectfully, including changing briefs, peri-care, and skin monitoring." },
       { q: "What about clients using lifts or transfer equipment?", a: "PSWs are trained in safe transfers using mechanical lifts, transfer boards, and gait belts. Availability of equipment in the home is confirmed at booking." },
@@ -329,7 +329,7 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     trustSignals: SHARED_TRUST,
     faqs: [
       { q: "What's the difference between awake and monitored overnight?", a: "Awake overnight means the PSW stays awake and active throughout the shift; monitored overnight means the PSW rests but is present in the home and responds to needs. Families choose based on the client's condition." },
-      { q: "How long is an overnight shift?", a: "Typically 8–10 hours, from evening to morning. Multi-shift 24-hour rotations are available for clients needing continuous coverage." },
+      { q: "How long is an overnight shift?", a: "Typically 8–10 hours, from evening to morning. Additional shifts can be requested; each is confirmed separately and continuous coverage is not guaranteed." },
       { q: "Can the same PSW work every night?", a: "Where possible, yes. Consistent overnight PSWs help clients — especially those with dementia — sleep more predictably." },
       { q: "What if the client falls overnight?", a: "The PSW is trained to respond, contact emergency services if required, and immediately notify the family through the app." },
       { q: "Can overnight care start same-day?", a: "You can request it, but a same-day overnight start is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts." },

@@ -51,9 +51,7 @@ const PrivateHomeCareSection = ({ city, hideInternalLinks = false }: PrivateHome
               Our in-home care services in {city} include companionship, personal hygiene
               assistance, meal preparation, mobility support, medication reminders, post-hospital
               recovery care, overnight supervision, and doctor escort services. If you need to
-              hire a PSW in {city}, PSW Direct makes it simple — post your care needs, get
-              matched with an available in-home personal support worker, and care begins at your
-              scheduled time.
+              hire a PSW in {city}, PSW Direct makes it simple — submit a request; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.
             </p>
           </div>
 

@@ -50,7 +50,7 @@ const pages: Record<string, HighConvertPageConfig> = {
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Post-Surgery Care", url: "/post-surgery-care-at-home" }],
     faqs: [
       { question: "What post-surgery care can a PSW provide?", answer: "PSWs help with mobility (getting in and out of bed, walking), personal hygiene, meal preparation, medication reminders, light housekeeping, and transportation to follow-up appointments." },
-      { question: "Can I arrange care before my surgery?", answer: "Yes. Book PSW Direct before your procedure so a vetted caregiver is ready when you return home. " },
+      { question: "Can I arrange care before my surgery?", answer: "Yes. Book PSW Direct before your procedure so the request can be reviewed; a visit is confirmed only after a suitable caregiver accepts. " },
       { question: "How long will I need post-surgery care?", answer: "Recovery varies by procedure. PSW Direct is contract-free — book a few days or several weeks and adjust as you heal." },
     ],
   },
@@ -89,7 +89,7 @@ const pages: Record<string, HighConvertPageConfig> = {
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Palliative Care", url: "/palliative-care-at-home" }],
     faqs: [
       { question: "What does palliative home care include?", answer: "Palliative home care includes personal hygiene assistance, repositioning, comfort measures, meal preparation, medication support, emotional companionship, and respite for family caregivers." },
-      { question: "Can PSWs provide overnight palliative care?", answer: "Yes. PSW Direct offers extended-hour and overnight care for palliative patients who need continuous support and monitoring." },
+      { question: "Can PSWs provide overnight palliative care?", answer: "Families can request non-clinical extended or overnight shifts. Extended and overnight shifts can be requested; each shift is confirmed separately and continuous coverage is not guaranteed." },
       { question: "Is palliative care covered by insurance?", answer: "Many private insurance plans and government programs cover palliative care services. PSW Direct provides detailed invoices for insurance reimbursement claims." },
     ],
   },
@@ -98,10 +98,10 @@ const pages: Record<string, HighConvertPageConfig> = {
     title: "Overnight Care for Seniors | Night-Time PSW | PSW Direct",
     description: "Overnight care for seniors in Ontario. Vetted PSWs provide night-time supervision, bathroom assistance, and safety monitoring for elderly loved ones from $40/hr.",
     headline: "Overnight Care for Seniors in Ontario",
-    subheadline: "Night-time is when seniors are most vulnerable. PSW Direct provides overnight caregivers who ensure your loved one is safe, comfortable, and supported through the night — bathroom assistance, repositioning, and emergency response.",
+    subheadline: "Night-time is when seniors are most vulnerable. Families can request overnight shifts for non-clinical help such as bathroom assistance; each shift is confirmed separately after a suitable caregiver accepts. In an emergency, call 911.",
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Overnight Care", url: "/overnight-care-for-seniors" }],
     faqs: [
-      { question: "What does overnight senior care include?", answer: "Overnight care includes nighttime supervision, bathroom assistance, repositioning to prevent bedsores, medication administration, comfort checks, and emergency response." },
+      { question: "What does overnight senior care include?", answer: "Requested overnight shifts may include non-clinical help such as bathroom assistance, comfort checks and medication reminders. Each shift is confirmed separately; in an emergency, call 911." },
       { question: "How much does overnight care cost?", answer: "Overnight care through PSW Direct is billed at the standard hourly rate of $40/hr. An 8-hour overnight shift costs approximately $320." },
       { question: "Is overnight care available every night?", answer: "Yes. PSW Direct offers flexible scheduling for nightly, alternating, or occasional overnight care as needed." },
     ],

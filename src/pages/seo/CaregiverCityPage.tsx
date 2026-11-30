@@ -117,7 +117,7 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
               {[
                 { step: "1", title: "Book Online", desc: `Tell us what care you need in ${city}. Submit your request online.` },
                 { step: "2", title: "Caregiver Accepts", desc: `A vetted caregiver near ${city} accepts the job and prepares to arrive.` },
-                { step: "3", title: "Care Begins", desc: "Your caregiver arrives on time. Track their arrival from your phone." },
+                { step: "3", title: "Visit Confirmed", desc: "The visit is confirmed only after a suitable caregiver accepts." },
               ].map(({ step, title, desc }) => (
                 <div key={step} className="text-center">
                   <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-bold mx-auto mb-4">{step}</div>

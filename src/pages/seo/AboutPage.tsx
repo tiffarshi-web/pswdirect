@@ -113,8 +113,8 @@ const AboutPage = () => (
           <div className="grid sm:grid-cols-3 gap-8">
             {[
               { step: "1", title: "Request Care", desc: "Tell us what you need — personal care, companionship, doctor escort, or mobility help." },
-              { step: "2", title: "Get Matched", desc: "We match you with a verified PSW based on your location, language, and care requirements." },
-              { step: "3", title: "Care Begins", desc: "Your PSW arrives on time. Track their location and receive real-time updates." },
+              { step: "2", title: "Request Reviewed", desc: "Address coverage, language preference and suitability are checked for your request." },
+              { step: "3", title: "Visit Confirmed", desc: "The visit is confirmed only after a suitable caregiver accepts." },
             ].map(({ step, title: t, desc }) => (
               <div key={step}>
                 <div className="h-12 w-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-bold mx-auto mb-4">
