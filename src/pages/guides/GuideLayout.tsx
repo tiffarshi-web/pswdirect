@@ -81,9 +81,9 @@ const GuideLayout = ({ title, metaTitle, metaDescription, slug, children }: Guid
 
           {/* CTA */}
           <div className="mt-12 p-8 bg-muted/50 rounded-2xl border border-border text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-3">Ready to Book a PSW?</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-3">Ready to Request a PSW?</h2>
             <p className="text-muted-foreground mb-6">
-              PSW Direct connects families with vetted personal support workers across Toronto, the GTA and Ontario. Book online in minutes.
+              Submit a care request online; exact-address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Customer support is available 24/7, separate from care scheduling.
             </p>
             <a href="https://pswdirect.ca/">
               <Button size="lg" className="text-lg px-8 py-6">

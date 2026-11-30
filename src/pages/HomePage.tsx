@@ -273,7 +273,7 @@ const HomePage = () => {
           Request care at your Ontario address. Coverage and a suitable caregiver must be confirmed.
         </p>
         <p className="md:hidden text-muted-foreground text-sm text-center mt-2">
-          Home Care / Private Home Care Ontario · Book Online · No Contracts · Hire by the Hour
+          Home Care / Private Home Care Ontario · Request Online · No Contracts · Hire by the Hour
         </p>
       </main>
 
@@ -420,9 +420,9 @@ const HomePage = () => {
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                 <Clock className="w-6 h-6 text-primary" />
               </div>
-              <h4 className="font-semibold text-foreground mb-2">Book a PSW in Minutes</h4>
+              <h4 className="font-semibold text-foreground mb-2">Submit a Care Request</h4>
               <p className="text-sm text-muted-foreground">
-                Choose your service, select your location, and book a PSW near you in minutes. No long-term contracts. Availability depends on your address, care needs and a suitable caregiver accepting.
+                Choose your service, enter your exact address and submit a care request; exact-address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No long-term contracts. Customer support is available 24/7, separate from care scheduling.
               </p>
             </div>
 

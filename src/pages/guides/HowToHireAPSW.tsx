@@ -55,7 +55,7 @@ const HowToHireAPSW = () => (
     <section>
       <h2 className="text-2xl font-bold text-foreground mb-3">Why Book Through PSW Direct?</h2>
       <p>
-        PSW Direct simplifies hiring by pre-vetting all personal support workers, offering transparent pricing starting at $40 per hour, and allowing families to book online in minutes. No contracts, no agency overhead — just quality care across Toronto, the GTA, and Ontario.
+        PSW Direct simplifies hiring by pre-vetting all personal support workers, offering transparent pricing starting at $40 per hour, and letting families submit a care request online; exact-address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No contracts. Customer support is available 24/7, separate from care scheduling.
       </p>
     </section>
   </GuideLayout>
