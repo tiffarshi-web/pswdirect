@@ -9,31 +9,31 @@ interface TrustSignalsProps {
 
 const WHY_CHOOSE = [
   { icon: ShieldCheck, title: "Fully vetted PSWs", desc: "Every caregiver is credential-verified, police-checked, and reference-screened before joining the platform." },
-  { icon: Clock, title: "Available 24/7 across Ontario", desc: "Day, night, weekend, or holiday — request care any time and a PSW will be matched." },
-  { icon: FileX, title: "No contracts, book anytime", desc: "Pay by the hour with full flexibility. Scale care up or down — never locked in." },
-  { icon: Zap, title: "Fast matching — under 2 minutes", desc: "Post a request and our system matches a nearby vetted PSW in minutes, not days." },
+  { icon: Clock, title: "24/7 customer support", desc: "Support is available 24/7 and requests can be submitted any time. Visit times are not guaranteed until a caregiver accepts." },
+  { icon: FileX, title: "No contracts, book anytime", desc: "No long-term contract. Home care is $40/hour in two-hour increments. Cancellations are non-refundable." },
+  { icon: Zap, title: "Clear request process", desc: "Submit a request, we check address coverage and suitability, and the visit is confirmed only after a suitable caregiver accepts." },
 ];
 
 // Phrasing variants — chosen by hashed city seed to vary content across pages
 const TRUSTED_INTRO_VARIANTS = [
-  (loc: string) => `PSW Direct serves families in ${loc} and across more than 80 Ontario communities, from urban centres to small towns.`,
-  (loc: string) => `Across ${loc} and the wider Ontario region, families rely on PSW Direct for fast, vetted in-home support.`,
+  (loc: string) => `Families in ${loc} and other Ontario communities can request home care through PSW Direct, with coverage confirmed for each exact address.`,
+  (loc: string) => `Across ${loc} and the wider Ontario region, families use PSW Direct to request vetted, non-clinical in-home support.`,
   (loc: string) => `Whether you live in ${loc}, the GTA, or rural Ontario, PSW Direct lets you request trusted local caregivers.`,
-  (loc: string) => `From ${loc} to communities across Ontario, our network of vetted personal support workers is available where and when you need them.`,
+  (loc: string) => `From ${loc} to communities across Ontario, families can request vetted personal support workers, with availability confirmed for each exact address.`,
 ];
 
 const SCENARIO_VARIANTS = [
-  "We support real-world scenarios every day — hospital discharge transitions, post-surgical recovery, dementia and elderly care at home, palliative support, and accompaniment to medical appointments.",
-  "Common requests include hospital discharge support, overnight elderly care, dementia and Alzheimer's supervision, mobility assistance, and doctor escort transport.",
-  "Families turn to us for hospital discharge care, daily personal support for aging parents, overnight supervision, and reliable medical transport.",
+  "We support real-world scenarios every day — hospital discharge transitions, post-surgical recovery, dementia-related daily support, help with bathing and dressing, and accompaniment to doctor appointments.",
+  "Common requests include hospital discharge support, overnight elderly care, dementia and Alzheimer's supervision, mobility assistance, and accompaniment to doctor appointments.",
+  "Families turn to us for hospital discharge care, daily personal support for aging parents, companionship, light housekeeping, and accompaniment to doctor appointments.",
   "From safely bringing a loved one home from the hospital to ongoing elderly care and companionship, our PSWs handle the situations families face most.",
 ];
 
 const INSURANCE_VARIANTS = [
-  "Care can be paid privately or covered through Blue Cross, Veterans Affairs Canada (VAC), and other approved third-party insurers — we provide the documentation needed for reimbursement.",
-  "We support insurance-funded care including Blue Cross and Veterans Affairs Canada (VAC) claims, with detailed invoices issued for every visit.",
-  "PSW Direct accepts private pay and works with insurance providers such as Blue Cross and Veterans Affairs Canada (VAC) — we handle the paperwork so reimbursement is straightforward.",
-  "Funding options include private pay, Blue Cross coverage, and Veterans Affairs Canada (VAC) — invoices are provided in the format insurers require.",
+  "Care is paid privately. Some customers seek reimbursement from Blue Cross, Veterans Affairs Canada (VAC) or other programs; reimbursement depends on your insurer or program approval and is not guaranteed.",
+  "Detailed invoices are available for customers submitting claims to insurers such as Blue Cross or Veterans Affairs Canada (VAC); coverage depends on your insurer or program approval.",
+  "PSW Direct accepts private pay and can provide invoices for claims to programs such as Blue Cross or Veterans Affairs Canada (VAC); we cannot promise coverage or reimbursement.",
+  "Payment is private; if you plan to claim through Blue Cross, Veterans Affairs Canada (VAC) or another program, check eligibility first — reimbursement depends on their approval.",
 ];
 
 const hashStr = (s: string): number => {

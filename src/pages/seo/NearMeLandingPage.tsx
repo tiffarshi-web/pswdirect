@@ -123,9 +123,9 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
         <div className="bg-primary text-primary-foreground py-2 text-center">
           <div className="max-w-4xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs sm:text-sm font-medium">
             <span className="inline-flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Verified PSWs</span>
-            <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Ontario-wide coverage</span>
+            <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Ontario requests</span>
             <span className="inline-flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5" /> No contracts</span>
-            <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Fast matching</span>
+            <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 24/7 customer support</span>
             <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Request care online or by phone</span>
           </div>
         </div>
@@ -159,7 +159,7 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
             PSW Direct connects families with vetted personal support workers across Toronto, the GTA, and Ontario.
             Our platform allows you to book trusted caregivers for senior support, mobility assistance, companionship,
-            and post-hospital recovery — online in minutes with transparent pricing starting at $40 per hour.
+            and post-hospital daily support — submit a request online with transparent pricing: home care is $40 per hour in two-hour increments.
           </p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">
@@ -191,8 +191,8 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
         {/* Mid-page CTA */}
         <section className="px-4 py-10 bg-primary/5">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">Get Care in Under 2 Minutes</h2>
-            <p className="text-muted-foreground mb-6">Tell us what you need and we'll match you with a verified PSW — no waiting, no paperwork.</p>
+            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">Request Care Online</h2>
+            <p className="text-muted-foreground mb-6">Submit a request with your address and care needs. We check address coverage and suitability, and your visit is confirmed only after a suitable caregiver accepts.</p>
             <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">
                 Book Care Now <ArrowRight className="w-5 h-5 ml-2" />
@@ -210,7 +210,7 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
               <p className="text-muted-foreground text-sm">
-                Home care starting at $40 per hour — traditional agencies charge $55+
+                Home care is $40 per hour, booked in two-hour increments
               </p>
             </div>
             <div className="text-center p-6">
@@ -222,7 +222,7 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">No Contract</p>
               <p className="text-muted-foreground text-sm">
-                Book by the hour with no commitments, cancellation fees, or long-term contracts
+                No long-term contract. Please note: cancellations are non-refundable
               </p>
             </div>
           </div>
@@ -239,7 +239,7 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
               reliable and affordable options. PSW Direct eliminates the traditional agency model
               by connecting you directly with vetted caregivers in your area. Whether you're in Toronto,
               Mississauga, Brampton, Hamilton, Barrie, or anywhere across the GTA and Ontario, our platform
-              matches you with qualified PSWs who can provide the care your family needs.
+              lets you submit a request; coverage for your exact address is checked and the visit is confirmed once a suitable caregiver accepts.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Common searches like "PSW near me," "home care near me," and "personal support worker near me"
@@ -257,14 +257,15 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
             <div className="bg-card rounded-xl p-6 shadow-card border border-border flex-1 min-w-[220px]">
               <h3 className="font-semibold text-foreground text-lg">Home Care Visits</h3>
               <p className="text-primary text-3xl font-bold mt-2">$40</p>
-              <p className="text-muted-foreground text-sm mt-1">per hour</p>
+              <p className="text-muted-foreground text-sm mt-1">per hour, in two-hour increments</p>
             </div>
             <div className="bg-card rounded-xl p-6 shadow-card border border-border flex-1 min-w-[220px]">
               <h3 className="font-semibold text-foreground text-lg">Doctor Escort</h3>
               <p className="text-primary text-3xl font-bold mt-2">$50</p>
-              <p className="text-muted-foreground text-sm mt-1">per hour</p>
+              <p className="text-muted-foreground text-sm mt-1">per hour plus HST — accompaniment to appointments; transportation is not included unless selected and confirmed</p>
             </div>
           </div>
+          <p className="text-muted-foreground text-sm mb-8">Customer support is available 24/7 and requests can be submitted at any time. Visit times and availability are not guaranteed until a caregiver accepts. Cancellations are non-refundable.</p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">
               Book a Personal Support Worker
@@ -279,7 +280,7 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
               Areas We Serve Across Ontario
             </h2>
             <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">
-              PSW Direct connects families with vetted caregivers in 80+ Ontario communities.
+              Submit a request for an address in these and other Ontario communities; coverage is confirmed for each exact address.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {[
@@ -356,10 +357,10 @@ const NearMeLandingPage = ({ variant }: NearMePageProps) => {
         <section className="px-4 py-12 md:py-16 bg-primary/5">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Get Care in Under 2 Minutes
+              Submit Your Care Request
             </h2>
             <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-              Tell us what you need, choose a time, and a verified PSW will be on their way. It's that simple.
+              Tell us what you need and your preferred time. We check address coverage and suitability, and your visit is confirmed only after a suitable caregiver accepts. Customer support is available 24/7.
             </p>
             <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">
