@@ -33,7 +33,7 @@ const variantConfig: Record<string, (city: string, slug: string) => HighConvertP
     title: `Caregiver Near Me in ${city} | Find a Caregiver | PSW Direct`,
     description: `Find a trusted caregiver near you in ${city}, Ontario. Vetted home caregivers for personal care, companionship, and senior support from $40/hr. Timing confirmed when a caregiver accepts.`,
     headline: `Find a Caregiver Near You in ${city}`,
-    subheadline: `Looking for a caregiver near you in ${city}? PSW Direct accepts requests for vetted caregivers for in-home care — no contracts, no agency fees.`,
+    subheadline: `Looking for a caregiver near you in ${city}? PSW Direct accepts requests for vetted caregivers for in-home care — no contracts. Each visit is confirmed only after a suitable caregiver accepts.`,
     breadcrumbTrail: [
       { name: "Caregiver Near Me", url: "/caregiver-near-me" },
       { name: `Caregiver ${city}`, url: `/${slug}` },
@@ -56,9 +56,9 @@ const variantConfig: Record<string, (city: string, slug: string) => HighConvertP
       { name: `PSW ${city}`, url: `/${slug}` },
     ],
     faqs: [
-      { question: `How do I find a PSW near me in ${city}?`, answer: `PSW Direct matches you with vetted PSWs in ${city}. Request your preferred time online; coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
-      { question: `What does a PSW do in ${city}?`, answer: `A PSW in ${city} assists with bathing, dressing, grooming, meal preparation, medication reminders, mobility support, companionship, and doctor escorts.` },
-      { question: `How much does a PSW cost in ${city}?`, answer: `PSWs through PSW Direct in ${city} start at $40/hr for personal care and $50/hour plus HST for doctor escorts. No contracts or agency fees.` },
+      { question: `How do I find a PSW near me in ${city}?`, answer: `Submit a request for a vetted PSW in ${city}. Request your preferred time online; coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
+      { question: `What does a PSW do in ${city}?`, answer: `A PSW in ${city} assists with bathing, dressing, grooming, meal preparation, medication reminders, mobility support, companionship, and non-clinical doctor appointment accompaniment.` },
+      { question: `How much does a PSW cost in ${city}?`, answer: `Home care in ${city} is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit.` },
     ],
   }),
 };

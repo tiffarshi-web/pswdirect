@@ -38,30 +38,30 @@ const INTRO_VARIANTS = [
   (city: string, h: string) =>
     `Finding dependable home care in ${city} shouldn't feel overwhelming. PSW Direct lets local families request vetted personal support workers for non-clinical help with elderly care, dementia-related daily support, and post-hospital routines — including discharges from ${h}. Whether your parent needs a few hours of companionship a week or longer requested shifts, you submit a care request; exact-address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Extended or overnight shifts are confirmed separately and continuous coverage is not guaranteed. Customer support is available 24/7.`,
   (city: string, h: string) =>
-    `Caring for an aging parent in ${city} brings unique challenges — from managing dementia behaviours to coordinating recovery after a stay at ${h}. PSW Direct gives ${city} families a way to request vetted PSWs for personal care, mobility support, medication reminders, and overnight supervision. Every caregiver on our platform is credential-verified and police-checked, so you know your loved one is in safe, experienced hands from the very first visit.`,
+    `Caring for an aging parent in ${city} brings unique challenges — from managing dementia behaviours to coordinating recovery after a stay at ${h}. PSW Direct gives ${city} families a way to request vetted PSWs for personal care, mobility support, medication reminders, and overnight shift requests (each confirmed separately). Every caregiver on our platform is credential-verified and police-checked, and each visit is confirmed only after a suitable caregiver accepts.`,
   (city: string, h: string) =>
-    `When a loved one in ${city} needs help at home, every day counts. PSW Direct is built for ${city} families navigating real situations — a sudden hospital discharge from ${h}, advancing dementia, recovery from surgery, or simply the quiet exhaustion of being a primary caregiver. Our vetted personal support workers provide compassionate, professional support that lets seniors stay safely in their own homes, with the dignity and routine they deserve.`,
+    `When a loved one in ${city} needs help at home, every day counts. PSW Direct is built for ${city} families navigating real situations — a sudden hospital discharge from ${h}, advancing dementia, recovery from surgery, or simply the quiet exhaustion of being a primary caregiver. You submit a request; exact-address coverage and care suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.`,
 ];
 
 const LOCAL_VARIANTS = [
   (city: string, h: string, areas: string, region: string) =>
     `Families in ${city} can request help after a stay at ${h}. Whether the address is a downtown condo or a quiet residential street, address coverage and caregiver acceptance are confirmed during booking; same-day arrival is not guaranteed.`,
   (city: string, h: string, areas: string, region: string) =>
-    `From neighbourhoods near ${h} to surrounding communities like ${areas}, our PSWs know the streets, the hospitals, and the local pharmacies. That local familiarity matters most after a hospital stay, when timing, transport, and routine all need to fall into place quickly across ${region}.`,
+    `From neighbourhoods near ${h} to surrounding communities like ${areas}, families can request non-clinical help across ${region}. Exact-address coverage is checked, and transportation is included only if selected and confirmed during booking.`,
 ];
 
 const HELP_ITEMS = [
   { icon: Heart, title: "Personal Care", desc: "Bathing, dressing, grooming, toileting, and continence support — delivered with patience and dignity." },
   { icon: Utensils, title: "Meal Preparation", desc: "Nutritious meals tailored to dietary needs, plus help with feeding, hydration, and medication reminders." },
-  { icon: Activity, title: "Mobility & Transfers", desc: "Safe transfers, walking support, fall prevention, and gentle exercise to maintain strength and independence." },
+  { icon: Activity, title: "Mobility & Transfers", desc: "Help with transfers and walking. PSWs cannot guarantee fall prevention." },
   { icon: HeartHandshake, title: "Companionship", desc: "Conversation, light recreation, and emotional support that ease isolation and lift the spirit." },
-  { icon: Stethoscope, title: "Post-Hospital Recovery", desc: "Wound-care monitoring, follow-up appointments, and gentle help getting back on your feet after surgery." },
+  { icon: Stethoscope, title: "Post-Hospital Recovery", desc: "Non-clinical help at home after surgery, such as meals, reminders and household tasks. PSWs do not provide wound care or nursing." },
   { icon: Home, title: "Light Housekeeping", desc: "Tidying, laundry, and keeping the living space safe, clean, and comfortable." },
 ];
 
 const WHO_ITEMS = [
   { icon: Users, title: "Seniors living alone", desc: "Older adults who want to age in place safely with help during the day, evening, or overnight." },
-  { icon: HeartHandshake, title: "Families needing support", desc: "Adult children juggling work, kids, and caregiving who need reliable backup for a parent's daily routine." },
+  { icon: HeartHandshake, title: "Families needing support", desc: "Adult children juggling work, kids, and caregiving who want to request help with a parent's daily routine." },
   { icon: ShieldCheck, title: "Post-surgery patients", desc: "Anyone recovering from surgery or a hospital stay who needs short-term help with mobility, hygiene, and meals." },
   { icon: Heart, title: "Dementia & Alzheimer's clients", desc: "Loved ones who benefit from structured routines, safety supervision, and patient, trained caregivers." },
 ];

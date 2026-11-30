@@ -35,9 +35,9 @@ const buildLocalIntro = (city: string, nearby: string[]): string => {
   const variation = getIntro(city, nearby);
   const nearbyPhrase =
     nearby.length > 0
-      ? `Our caregivers also cover ${nearby.slice(0, 4).join(", ")} and other surrounding ${city}-area communities, so families never have to compromise on location.`
+      ? `Requests are also accepted from ${nearby.slice(0, 4).join(", ")} and other surrounding ${city}-area communities, ; requests from these areas are reviewed for exact-address coverage.`
       : `Whether you live in central ${city} or one of its surrounding neighbourhoods, you can request a vetted personal support worker; timing is confirmed when a caregiver accepts.`;
-  return `${variation} Every personal support worker (PSW) on our platform is credential-verified, police-checked, and reviewed for compassion before being approved to serve ${city} families. ${nearbyPhrase} From a few hours of companionship a week to round-the-clock dementia care, we make it simple to arrange dignified, professional home care without contracts, agency overhead, or long waitlists. Most ${city} bookings are matched once a suitable caregiver accepts — pricing starts at $40/hr for personal care and $50/hour plus HST for doctor escort or hospital discharges, with no hidden fees, ever.`;
+  return `${variation} Every personal support worker (PSW) on our platform is credential-verified, police-checked, and reviewed before being approved on the platform. ${nearbyPhrase} From a few hours of companionship to non-clinical dementia-related daily support, you submit a request; exact-address coverage and care suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Overnight or extended shifts can be requested; each is confirmed separately and continuous coverage is not guaranteed. Home care is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit, and customer support is available 24/7.`;
 };
 
 export interface HighConvertPageConfig {
@@ -74,23 +74,23 @@ const defaultFaqs = (city?: string): { question: string; answer: string }[] => {
     },
     {
       question: "Do I need a contract?",
-      answer: "No. PSW Direct is completely contract-free. Pay by the hour, book when you need care; cancellations are non-refundable.",
+      answer: "No. PSW Direct is completely contract-free. Submit a request when you need care; cancellations are non-refundable.",
     },
     {
       question: "Can I book home care for a family member?",
-      answer: "Yes. You can book care for a parent, spouse, or any loved one. Simply select \"Someone Else\" during booking and provide their details.",
+      answer: "Yes. You can book care for a parent, spouse, or any loved one. Select \"Someone Else\" during booking and provide their details.",
     },
     {
       question: "Do you accept insurance or veterans benefits?",
-      answer: "Yes. PSW Direct supports Veterans Affairs Canada (VAC) claims, private insurance, and third-party payers. Upload your details during booking.",
+      answer: "Some plans, including Veterans Affairs Canada (VAC) and private insurance, may reimburse eligible services. Coverage depends on your plan; you can add payer details during booking.",
     },
     {
       question: `How much does home care cost in ${loc}?`,
-      answer: `Home care through PSW Direct starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hour plus HST. No agency fees, no hidden charges.`,
+      answer: `Home care is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit.`,
     },
     {
       question: "Are your PSWs vetted?",
-      answer: "Every PSW on our platform is credential-verified, police-checked, and reviewed before activation. We maintain Ontario's highest vetting standards.",
+      answer: "Every PSW on our platform is credential-verified, police-checked, and reviewed before activation.",
     },
   ];
 };
@@ -99,17 +99,17 @@ const services = [
   {
     icon: Heart,
     title: "Home Care",
-    desc: "Personal care, companionship, mobility support, bathing assistance, meal preparation, and medication reminders — all in the comfort of home.",
+    desc: "Non-clinical personal care, companionship, mobility help, bathing assistance, meal preparation and medication reminders at $40/hour in two-hour increments.",
   },
   {
     icon: Stethoscope,
     title: "Doctor Escort",
-    desc: "A PSW accompanies your loved one to medical appointments, provides transport, waits during the visit, and ensures safe return home.",
+    desc: "Non-clinical accompaniment to doctor appointments at $50/hour plus HST. Transportation is included only if selected and confirmed during booking.",
   },
   {
     icon: Users,
     title: "Hospital Discharge",
-    desc: "Professional support for hospital-to-home transitions. Your PSW helps with pickup, the ride home, settling in and non-clinical support after discharge.",
+    desc: "Non-clinical help settling in after discharge at $50/hour plus HST. Pickup or a ride home is included only if selected and confirmed during booking.",
   },
 ];
 
@@ -121,8 +121,8 @@ const trustBullets = [
 ];
 
 const howItWorks = [
-  { step: "1", title: "Book Online", desc: "Tell us what care you need, when, and where. Submit your request online." },
-  { step: "2", title: "PSW Accepts", desc: "A vetted PSW near you accepts the job and prepares to arrive." },
+  { step: "1", title: "Submit a Request", desc: "Tell us what care you need, when, and your exact address." },
+  { step: "2", title: "Coverage Checked", desc: "Exact-address coverage and care suitability are checked." },
   { step: "3", title: "Visit Confirmed", desc: "The visit is confirmed only after a suitable caregiver accepts." },
 ];
 
@@ -239,9 +239,9 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
         <div className="bg-primary text-primary-foreground py-2 text-center">
           <div className="max-w-4xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs sm:text-sm font-medium">
             <span className="inline-flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Verified PSWs</span>
-            <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Ontario-wide coverage</span>
+            <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Exact-address coverage checked</span>
             <span className="inline-flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5" /> No contracts</span>
-            <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Fast matching</span>
+            <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Confirmed after caregiver acceptance</span>
             <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Request care online or by phone</span>
           </div>
         </div>
@@ -277,7 +277,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
             </Link>
             <Link to="/psw-cost">
               <Button size="lg" variant="outline" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">
-                Get Instant Price Estimate
+                See Pricing
               </Button>
             </Link>
           </div>
@@ -297,7 +297,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
         {localIntro && (
           <section className="px-4 py-10 md:py-14 max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Trusted Home Care &amp; Personal Support Workers in {city}
+              Requesting Home Care &amp; Personal Support Workers in {city}
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
               {localIntro}
@@ -319,7 +319,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
               Home Care Services{city ? ` in ${city}` : " Across Ontario"}
             </h2>
             <p className="text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
-              Professional, by-request care tailored to your needs — from daily personal support to specialized medical accompaniment.
+              Non-clinical, by-request support — from daily personal care to doctor appointment accompaniment. Each visit is confirmed only after a suitable caregiver accepts.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {dynamicServices.map(({ icon: Icon, title: t, desc }) => (
@@ -384,8 +384,8 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
                 : [
                     { icon: Shield, title: "Verified PSWs", text: `Every PSW serving ${loc} is credential-verified and police-checked` },
                     { icon: Clock, title: "Request-Based Scheduling", text: "Request a visit; timing is confirmed when a caregiver accepts" },
-                    { icon: MapPin, title: "Local Coverage", text: `by-request coverage across ${loc} and surrounding areas` },
-                    { icon: ArrowRight, title: "No Contracts", text: "No contracts, no agency fees — just quality care by the hour" },
+                    { icon: MapPin, title: "Local Coverage", text: `Exact-address coverage in ${loc} is checked for each request` },
+                    { icon: ArrowRight, title: "No Contracts", text: "No contracts; cancellations are non-refundable" },
                   ]
               ).map(({ icon: Icon, title: wt, text }) => (
                 <div key={wt} className="flex items-start gap-3 bg-card rounded-lg p-4 border border-border">
@@ -428,8 +428,8 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
             </h2>
             <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">
               {nearbyLinks.length > 0
-                ? `PSW Direct also covers communities surrounding ${city} — book a vetted PSW in any of these nearby areas.`
-                : "PSW Direct connects families with vetted caregivers in 80+ Ontario communities."}
+                ? `Requests are also accepted from communities surrounding ${city}; exact-address coverage is checked for each request.`
+                : "Requests are accepted across Ontario; exact-address coverage is checked for each request."}
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {(nearbyLinks.length > 0
@@ -498,10 +498,10 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
         <section className="px-4 py-12 md:py-16 bg-secondary text-secondary-foreground">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Ready to Book Home Care{city ? ` in ${city}` : ""}?
+              Ready to Request Home Care{city ? ` in ${city}` : ""}?
             </h2>
             <p className="opacity-80 mb-8 max-w-xl mx-auto">
-              Choose PSW Direct for by-request, vetted home care. No contracts. Request care online or by phone.
+              Submit a request online or by phone; the visit is confirmed only after a suitable caregiver accepts. Customer support is available 24/7.
             </p>
             <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">
@@ -531,7 +531,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
               <img src={logo} alt="PSW Direct Logo" className="h-8 w-auto" />
               <span className="font-semibold">PSW Direct</span>
             </div>
-            <p className="text-sm opacity-80 mb-2">Serving all of Ontario including Toronto, Barrie, Oshawa, Mississauga, Hamilton, Brampton &amp; 80+ communities.</p>
+            <p className="text-sm opacity-80 mb-2">Accepting requests across Ontario, including Toronto, Barrie, Oshawa, Mississauga, Hamilton and Brampton; exact-address coverage is checked.</p>
             <p className="text-xs opacity-60">© {new Date().getFullYear()} PSW Direct. All Rights Reserved. | PHIPA Compliant</p>
           </div>
         </footer>
