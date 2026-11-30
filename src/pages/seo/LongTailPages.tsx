@@ -48,7 +48,7 @@ const longTailPages: Record<string, HighConvertPageConfig> = {
     subheadline: "Recovering from surgery at home is faster and more comfortable with professional support. PSW Direct provides vetted PSWs who assist with mobility, personal hygiene, meals, and daily tasks during your recovery.",
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "After Surgery Care", url: "/home-care-after-surgery-at-home" }],
     faqs: [
-      { question: "What care is available after surgery at home?", answer: "PSWs help with mobility, personal hygiene, wound care support, meal preparation, medication reminders, light housekeeping, and transportation to follow-up appointments." },
+      { question: "What care is available after surgery at home?", answer: "PSWs help with mobility, personal hygiene, meal preparation, medication reminders, light housekeeping, and transportation to follow-up appointments." },
       { question: "How soon can I book post-surgery care?", answer: "Book before your surgery so a PSW is ready when you come home. " },
       { question: "How long will I need post-surgery care?", answer: "Recovery varies. PSW Direct is contract-free — book a few days or several weeks of support and adjust as you heal." },
     ],
@@ -97,11 +97,11 @@ const longTailPages: Record<string, HighConvertPageConfig> = {
     title: "Affordable Home Care Services Ontario | From $40/hr | PSW Direct",
     description: "Affordable home care services in Ontario from $40/hr. PSW Direct eliminates agency markup — vetted caregivers, no contracts, no hidden fees. Timing confirmed when a caregiver accepts.",
     headline: "Affordable Home Care Services in Ontario",
-    subheadline: "Quality home care shouldn't break the bank. PSW Direct connects you directly with vetted personal support workers from $40/hr — eliminating the agency middleman and saving families 40-50% on care costs.",
+    subheadline: "Quality home care shouldn't break the bank. PSW Direct connects you directly with vetted personal support workers at $40/hour for home care in two-hour increments, with no long-term contract.",
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Affordable Home Care", url: "/affordable-home-care-services" }],
     faqs: [
       { question: "Why is PSW Direct more affordable than agencies?", answer: "PSW Direct connects families directly with PSWs, eliminating agency overhead and middleman markups. Our PSWs earn more while families pay less — everyone wins." },
-      { question: "Are there any hidden fees?", answer: "None. PSW Direct charges a flat hourly rate — $40/hr for personal care, $50/hr for doctor escorts. No signup fees, no cancellation penalties, no contracts." },
+      { question: "Are there any hidden fees?", answer: "None. PSW Direct charges a flat hourly rate — $40/hr for personal care, $50/hour plus HST for doctor escorts. No signup fees, no contracts." },
       { question: "Is affordable care lower quality?", answer: "Absolutely not. Every PSW on our platform is credential-verified, police-checked, and reviewed. You get the same quality of care — just without the agency markup." },
     ],
   },

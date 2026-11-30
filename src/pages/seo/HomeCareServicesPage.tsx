@@ -54,13 +54,13 @@ const ExtraContent = () => (
       <div className="rounded-lg border border-border bg-card p-5">
         <h3 className="font-semibold text-foreground mb-2">Hospital Discharge Support</h3>
         <p className="text-sm text-muted-foreground">
-          A PSW meets your loved one at the hospital, manages transport home, sets up the home
+          A PSW meets your loved one at the hospital, sets up the home
           environment, and stays for the first critical hours. Learn more about{" "}
           <Link to="/hospital-discharge-care" className="text-primary underline">hospital discharge care</Link>.
         </p>
       </div>
       <div className="rounded-lg border border-border bg-card p-5">
-        <h3 className="font-semibold text-foreground mb-2">Doctor Escort & Medical Transport</h3>
+        <h3 className="font-semibold text-foreground mb-2">Doctor Appointment Escort</h3>
         <p className="text-sm text-muted-foreground">
           Door-to-door accompaniment to specialist visits, dialysis, infusions, or surgery. Our{" "}
           <Link to="/doctor-escort-service" className="text-primary underline">doctor escort service</Link> includes
@@ -77,8 +77,8 @@ const ExtraContent = () => (
     </p>
     <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
       <li><strong>by-request booking</strong> — request a vetted PSW online in under two minutes, 24/7.</li>
-      <li><strong>Affordable, transparent pricing</strong> — personal care from $40/hour, doctor escort from $50/hour. No agency markup. No setup fees.</li>
-      <li><strong>No contracts, ever</strong> — book one visit or a recurring weekly schedule. Cancel anytime.</li>
+      <li><strong>Affordable, transparent pricing</strong> — personal care from $40/hour, doctor escort $50/hour plus HST. No agency markup. No setup fees.</li>
+      <li><strong>No contracts, ever</strong> — book one visit or a recurring weekly schedule. Cancellations are non-refundable.</li>
       <li><strong>Fully vetted PSWs</strong> — every worker is credential-verified, ID-checked, and police-background-checked before activation.</li>
       <li><strong>Real-time tracking</strong> — see when your PSW is on the way, when they arrive, and when the shift ends.</li>
       <li><strong>Insurance friendly</strong> — supports Veterans Affairs Canada (VAC), Blue Cross, and most private insurance reimbursements.</li>
@@ -130,19 +130,19 @@ const config: HighConvertPageConfig = {
     "Affordable home care services across Ontario. Vetted personal support workers for seniors, post-hospital care, companionship, and elderly care at home. From $40/hr — no contracts.",
   headline: "Home Care Services in Ontario",
   subheadline:
-    "Personal support workers near you for elderly care at home, overnight care, hospital discharge, and doctor escorts. Book a vetted PSW in under 2 minutes.",
+    "Personal support workers near you for elderly care at home, overnight care, hospital discharge, and doctor escorts. Submit a request online; the visit is confirmed only after a suitable caregiver accepts.",
   breadcrumbTrail: [{ name: "Home Care Services", url: "/home-care-services" }],
   extraContent: <ExtraContent />,
   faqs: [
     {
       question: "What home care services does PSW Direct offer?",
       answer:
-        "We provide personal care, companionship, meal prep, medication reminders, mobility support, overnight care, 24-hour care, doctor escorts, hospital discharge support, and post-surgery recovery care across Ontario.",
+        "We provide personal care, companionship, meal prep, medication reminders, mobility support, overnight and extended visit requests, doctor escorts, hospital discharge support, and post-surgery recovery care across Ontario.",
     },
     {
       question: "How much do home care services cost in Ontario?",
       answer:
-        "Home care services through PSW Direct start at $40/hr for personal care and companionship, and $50/hr for medical escort. There are no contracts, agency markups, or hidden fees.",
+        "Home care services through PSW Direct start at $40/hr for personal care and companionship, and $50/hour plus HST for doctor escort or hospital discharge. There are no contracts, agency markups, or hidden fees.",
     },
     {
       question: "Do you offer same-day home care services?",
@@ -157,7 +157,7 @@ const config: HighConvertPageConfig = {
     {
       question: "Can I book private home care in Ontario without a contract?",
       answer:
-        "Yes — PSW Direct is fully contract-free. Book by the hour, cancel anytime, and only pay for the care you actually use.",
+        "Yes — PSW Direct is fully contract-free. Book by the hour and pay for the care you book. Cancellations are non-refundable.",
     },
   ],
 };

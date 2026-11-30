@@ -25,11 +25,11 @@ const introTemplates: ((city: string, nearby: string) => string)[] = [
   (c, n) =>
     `Looking for reliable home care in ${c}? PSW Direct offers by-request private caregivers${n} for personal care, companionship, and post-hospital recovery. Flexible scheduling, transparent pricing, and verified PSWs — book in under two minutes.`,
   (c, n) =>
-    `Families across ${c}${n} trust PSW Direct for affordable, contract-free home care. Whether you need a few hours of companionship or round-the-clock support, our vetted caregivers are ready when you are.`,
+    `Families across ${c}${n} trust PSW Direct for affordable, contract-free home care. Whether you need a few hours of companionship or longer visits, you can request vetted caregivers; each visit is confirmed only after a caregiver accepts.`,
   (c, n) =>
     `Need a personal support worker in ${c}? PSW Direct provides home care by request${n} without long-term commitments. From meal preparation to overnight supervision, our caregivers deliver compassionate, professional support at $40/hr.`,
   (c, n) =>
-    `${c} families choose PSW Direct for fast, flexible home care${n}. Book a verified caregiver in minutes — no contracts, no hidden fees. Personal care, mobility help, medication reminders, and more.`,
+    `${c} families choose PSW Direct for flexible home care${n}. Request a verified caregiver online; visits are confirmed only after a caregiver accepts — no contracts, no hidden fees. Personal care, mobility help, medication reminders, and more.`,
 ];
 
 export const getIntro = (city: string, nearbyAreas: string[]): string => {
@@ -70,7 +70,7 @@ const allServices: ServiceDef[] = [
     descs: [
       (c) => `Timely medication reminders and health monitoring support from caregivers in ${c}.`,
       (c) => `Ensure medications are taken on schedule with dedicated PSW support in ${c}.`,
-      (c) => `Professional medication management assistance for ${c} residents — no missed doses.`,
+      (c) => `Medication reminders for ${c} residents; PSWs prompt but do not manage or administer medication.`,
     ],
   },
   {
@@ -86,7 +86,7 @@ const allServices: ServiceDef[] = [
     icon: Building2,
     title: "Post-Hospital Care",
     descs: [
-      (c) => `Recovery support after surgery or hospital discharge in ${c}. Wound care, medication help, and rest supervision.`,
+      (c) => `Recovery support after surgery or hospital discharge in ${c}. Mobility help, medication reminders, meals and rest support (non-clinical).`,
       (c) => `Smooth transitions from hospital to home in ${c} with dedicated post-surgical caregivers.`,
       (c) => `${c} families rely on PSW Direct for post-discharge care — meal prep, mobility help, and recovery monitoring.`,
     ],
@@ -104,7 +104,7 @@ const allServices: ServiceDef[] = [
     icon: Clock,
     title: "24-Hour Home Care",
     descs: [
-      (c) => `Round-the-clock personal support worker coverage in ${c}. Flexible scheduling, no long-term contracts.`,
+      (c) => `Extended personal support worker visits can be requested in ${c}. Flexible scheduling, no long-term contracts.`,
       (c) => `Full-day, continuous care in ${c} — multiple caregivers ensuring seamless 24-hour coverage.`,
       (c) => `Need constant care in ${c}? Our 24-hour home care plans provide uninterrupted support around the clock.`,
     ],
@@ -148,8 +148,8 @@ interface WhyItem { title: string; desc: string; }
 
 const whyVariants: ((city: string) => WhyItem[])[] = [
   (c) => [
-    { title: "Book in Under 2 Minutes", desc: `Select your service, choose a time, and request a verified caregiver in ${c}; timing is confirmed when a caregiver accepts.` },
-    { title: "No Long-Term Contracts", desc: `Pay only for the hours you need. Cancel anytime with no penalties or commitments in ${c}.` },
+    { title: "Request Care Online", desc: `Select your service, choose a time, and request a verified caregiver in ${c}; timing is confirmed when a caregiver accepts.` },
+    { title: "No Long-Term Contracts", desc: `Pay only for the hours you need. No long-term commitments in ${c}; cancellations are non-refundable.` },
     { title: "Verified Caregivers", desc: `Every PSW in ${c} is background-checked, certified, and vetted before they join our platform.` },
     { title: "Request-Based Scheduling", desc: `Need care today? Request the date and hours you need; a visit is confirmed only when a caregiver accepts.` },
   ],
@@ -245,7 +245,7 @@ interface FAQ { question: string; answer: string; }
 
 const faqSets: ((city: string) => FAQ[])[] = [
   (c) => [
-    { question: `How much does home care cost in ${c}?`, answer: `Home care through PSW Direct in ${c} starts at $40/hr — significantly less than traditional agencies that charge $55+. No contracts or hidden fees.` },
+    { question: `How much does home care cost in ${c}?`, answer: `Home care through PSW Direct in ${c} starts at $40/hr. No contracts or hidden fees.` },
     { question: `What services are available in ${c}?`, answer: `We offer personal care, companionship, meal prep, medication reminders, mobility support, post-hospital care, overnight supervision, and 24-hour home care in ${c}.` },
     { question: `Can I book same-day care in ${c}?`, answer: `You can request a preferred time, including same day, but it is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
     { question: `Are your ${c} caregivers verified?`, answer: `Every PSW serving ${c} undergoes police background checks, certification verification, and identity validation before joining our platform.` },
@@ -274,7 +274,7 @@ export const getFaqs = (city: string): FAQ[] => pick(faqSets, city)(city);
 const metaDescVariants: ((city: string) => string)[] = [
   (c) => `Affordable private home care in ${c}. Book verified personal support workers for companionship, personal care, and post-hospital recovery. From $40/hr, no contracts.`,
   (c) => `Trusted home care services in ${c}, Ontario. by-request PSWs for seniors, families, and post-surgery patients. Flexible hours.`,
-  (c) => `Book home care in ${c} in under 2 minutes. Verified caregivers, transparent pricing, no agency fees. Personal care, companionship, and 24-hour support.`,
+  (c) => `Submit a request online; the visit is confirmed only after a suitable caregiver accepts. Verified caregivers, transparent pricing, no agency fees. Personal care and companionship; 24/7 customer support.`,
 ];
 
 export const getMetaDescription = (city: string): string => pick(metaDescVariants, city)(city);

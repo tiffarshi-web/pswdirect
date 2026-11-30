@@ -200,7 +200,7 @@ const PSWLanguagePage = ({ languageCode, languageLabel, slug }: PSWLanguagePageP
           <div className="flex items-start gap-3 p-4 rounded-lg bg-card border border-border">
             <Clock className="h-5 w-5 text-primary mt-0.5 shrink-0" />
             <div>
-              <p className="font-medium text-foreground text-sm">Book in Minutes</p>
+              <p className="font-medium text-foreground text-sm">Request Online</p>
               <p className="text-xs text-muted-foreground">Starting at $40/hour</p>
             </div>
           </div>

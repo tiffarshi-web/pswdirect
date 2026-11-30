@@ -48,7 +48,7 @@ const localBusinessSchema = {
   "@id": `${SITE_URL}/#local-business`,
   name: "PSW Direct",
   alternateName: ["PSA Direct", "Personal Support Worker Direct"],
-  description: "PSW Direct connects Ontario families with vetted personal support workers for in-home care, companionship, mobility support, and medical escort services.",
+  description: "PSW Direct connects Ontario families with vetted personal support workers for in-home care, companionship, mobility support, and doctor escort services.",
   url: SITE_URL,
   telephone: "+1-249-288-4787",
   priceRange: "$40-$50",
@@ -98,9 +98,9 @@ const PSWNearMePage = () => {
             { question: "How fast can I get home care near me?", answer: "You can request a preferred time, including same day, but it is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts." },
             { question: "What does a PSW help with?", answer: "A Personal Support Worker assists with personal care (bathing, dressing, grooming), companionship, meal preparation, medication reminders, mobility support, doctor escorts, and specialized care for dementia and post-surgery recovery." },
             { question: "Is this service available near me?", answer: "PSW Direct serves 50+ cities and communities across Ontario — from Toronto and the GTA to Ottawa, Kingston, Barrie, London, and beyond." },
-            { question: "Do I need a contract?", answer: "No. PSW Direct is completely contract-free. Pay by the hour, book when you need care, and cancel anytime with no penalties." },
+            { question: "Do I need a contract?", answer: "No. PSW Direct is completely contract-free. Pay by the hour, book when you need care; cancellations are non-refundable." },
             { question: "Are your PSWs background-checked?", answer: "Yes. Every PSW on our platform is credential-verified with a valid PSW certificate, government ID, and recent police background check on file." },
-            { question: "How much does a PSW cost?", answer: "Home care through PSW Direct starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hr. No agency fees or hidden charges." },
+            { question: "How much does a PSW cost?", answer: "Home care through PSW Direct starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hour plus HST. No agency fees or hidden charges." },
           ]))}
         </script>
       </Helmet>
@@ -134,7 +134,7 @@ const PSWNearMePage = () => {
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
             PSW Direct connects families across Ontario with qualified, vetted personal support workers.
             Whether you need a private PSW for senior care, companionship, mobility support, or a home
-            caregiver near you — book online in minutes with transparent pricing starting at $40 per hour.
+            caregiver near you — book online with transparent pricing: home care is $40 per hour in two-hour increments.
           </p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">
@@ -265,7 +265,7 @@ const PSWNearMePage = () => {
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
                 <p className="text-muted-foreground text-sm">
-                  Home care starting at $40 per hour — traditional agencies charge $55+
+                  Home care starting at $40 per hour, booked in two-hour increments
                 </p>
               </div>
               <div className="text-center p-6">
@@ -294,9 +294,9 @@ const PSWNearMePage = () => {
               { question: "How fast can I get home care near me?", answer: "You can request a preferred time, including same day, but it is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts." },
               { question: "What does a PSW help with?", answer: "A Personal Support Worker assists with personal care (bathing, dressing, grooming), companionship, meal preparation, medication reminders, mobility support, doctor escorts, and specialized care for dementia and post-surgery recovery." },
               { question: "Is this service available near me?", answer: "PSW Direct serves 50+ cities and communities across Ontario — from Toronto and the GTA to Ottawa, Kingston, Barrie, London, and beyond. Enter your address when booking and we'll match you with the closest available PSW." },
-              { question: "Do I need a contract?", answer: "No. PSW Direct is completely contract-free. Pay by the hour, book when you need care, and cancel anytime with no penalties." },
+              { question: "Do I need a contract?", answer: "No. PSW Direct is completely contract-free. Pay by the hour, book when you need care; cancellations are non-refundable." },
               { question: "Are your PSWs background-checked?", answer: "Yes. Every PSW on our platform is credential-verified with a valid PSW certificate, government ID, and recent police background check on file." },
-              { question: "How much does a PSW cost?", answer: "Home care through PSW Direct starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hr. No agency fees or hidden charges." },
+              { question: "How much does a PSW cost?", answer: "Home care through PSW Direct starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hour plus HST. No agency fees or hidden charges." },
             ].map((faq, i) => (
               <details key={i} className="bg-card rounded-xl border border-border group">
                 <summary className="cursor-pointer p-5 font-semibold text-foreground list-none flex items-center justify-between">
@@ -336,7 +336,7 @@ const PSWNearMePage = () => {
         <section className="px-4 py-14 max-w-3xl mx-auto text-center">
           <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Book a PSW Near You?</h2>
           <p className="text-muted-foreground mb-8">
-            Get started in minutes. No contracts, no hidden fees — just quality home care.
+            Request care online. No contracts; visits are confirmed only after a suitable caregiver accepts.
           </p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">

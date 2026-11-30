@@ -58,7 +58,7 @@ const variantConfig: Record<string, (city: string, slug: string) => HighConvertP
     faqs: [
       { question: `How do I find a PSW near me in ${city}?`, answer: `PSW Direct matches you with vetted PSWs in ${city}. Request your preferred time online; coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
       { question: `What does a PSW do in ${city}?`, answer: `A PSW in ${city} assists with bathing, dressing, grooming, meal preparation, medication reminders, mobility support, companionship, and doctor escorts.` },
-      { question: `How much does a PSW cost in ${city}?`, answer: `PSWs through PSW Direct in ${city} start at $40/hr for personal care and $50/hr for doctor escorts. No contracts or agency fees.` },
+      { question: `How much does a PSW cost in ${city}?`, answer: `PSWs through PSW Direct in ${city} start at $40/hr for personal care and $50/hour plus HST for doctor escorts. No contracts or agency fees.` },
     ],
   }),
 };

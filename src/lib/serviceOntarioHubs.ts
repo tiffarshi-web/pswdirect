@@ -158,8 +158,8 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     overview: [
       "Palliative care is comfort-focused care for people living with a life-limiting illness. It is not only end-of-life care — many clients receive palliative support for months or years while continuing curative treatments. In Ontario, palliative clients often prefer to remain at home surrounded by family, familiar rooms, pets, and their own routines. PSW Direct's role is to make that possible by providing the hands-on personal support hours that families need but cannot always provide alone.",
       "Our Personal Support Workers help with bathing, dressing, repositioning to prevent pressure injuries, gentle mouth care, meal or fluid support when appetite fades, and companionship during long quiet stretches of the day. PSWs work strictly within their scope: symptom management, opioid administration, and clinical assessments remain with the client's palliative physician, community nurse, or Ontario Health atHome team.",
-      "Families frequently combine PSW Direct hours with community nursing visits and, where applicable, referrals from a residential hospice or the local palliative-care program. We coordinate our shifts around those visits so someone familiar and calm is always in the home.",
-      "For many families, the value of palliative PSW support is the ability to rest. Family caregivers can sleep through the night knowing a PSW is present, can leave the house for groceries without worry, and can be a spouse or a child again — instead of only a caregiver — during the time they have left.",
+      "Families frequently combine PSW Direct hours with community nursing visits and, where applicable, referrals from a residential hospice or the local palliative-care program. We coordinate our shifts around those visits when a caregiver accepts those shifts.",
+      "For many families, the value of palliative PSW support is the ability to rest. When a caregiver accepts a requested shift, family caregivers can rest, can leave the house for groceries without worry, and can be a spouse or a child again — instead of only a caregiver — during the time they have left.",
     ],
     whoItsFor: [
       "Adults living at home with advanced cancer, heart failure, COPD, ALS, or other life-limiting illness",
@@ -393,13 +393,13 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     serviceLower: "hospital discharge care",
     cityLinkPrefix: "hospital-discharge",
     title: "Hospital Discharge Care in Ontario | Home Recovery Support | PSW Direct",
-    description: "In-home support for the days after hospital discharge, across Ontario. PSW Direct provides vetted PSWs to help avoid readmission and manage recovery from $40/hr.",
+    description: "In-home support for the days after hospital discharge, across Ontario. PSW Direct provides vetted PSWs for non-clinical daily support after discharge. Hospital discharge is $50/hour plus HST.",
     h1: "Hospital Discharge Care in Ontario",
     intro:
-      "PSW Direct provides in-home Personal Support Worker coverage for the days and weeks after a hospital discharge across Ontario. From the ride home through the first two weeks of recovery, our PSWs help families follow discharge instructions, avoid readmission, and get back to normal life.",
+      "PSW Direct accepts requests for non-clinical Personal Support Worker visits in the days and weeks after a hospital discharge across Ontario. PSWs help families with daily routines while the clinical team directs recovery; no outcome is guaranteed.",
     overview: [
       "Hospital discharge is a fragile window. Clients are physically weaker than they realize, medication lists have often changed, follow-up appointments are booked but confusing, and family caregivers are running on adrenaline. Preventable readmissions in this window are one of the most common — and most avoidable — bad outcomes in the Ontario healthcare system.",
-      "PSW Direct's discharge care is built to close that window safely. Bookings start on discharge day and cover the highest-risk period: the first 48–72 hours at home, the first week, and the two- to three-week ramp back to independence. Ontario Health atHome usually covers publicly funded nursing and therapy where eligible; private PSW hours cover the personal support in between.",
+      "PSW Direct lets families request support for the highest-risk period: the first 48–72 hours at home, the first week, and the two- to three-week ramp back to independence. Ontario Health atHome usually covers publicly funded nursing and therapy where eligible; private PSW hours cover the personal support in between.",
       "Our PSWs review discharge paperwork with the family, help set up the recovery space, prepare meals aligned with any dietary restrictions, remind clients of medications, keep the client safely mobile, and escort follow-up visits and imaging. If warning signs appear — new pain, unexpected fever, breathing changes — the PSW notifies the family immediately so the client's care team can be contacted.",
       "Discharge from major Ontario hospitals — including University Health Network, Sunnybrook, St. Michael's, Toronto General, Hamilton General, Juravinski, London Health Sciences, and The Ottawa Hospital — often includes recommendations for supplementary in-home support. PSW Direct is a common way families operationalize those recommendations without waiting weeks for coordination.",
     ],

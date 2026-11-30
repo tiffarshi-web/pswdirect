@@ -37,7 +37,7 @@ const buildLocalIntro = (city: string, nearby: string[]): string => {
     nearby.length > 0
       ? `Our caregivers also cover ${nearby.slice(0, 4).join(", ")} and other surrounding ${city}-area communities, so families never have to compromise on location.`
       : `Whether you live in central ${city} or one of its surrounding neighbourhoods, you can request a vetted personal support worker; timing is confirmed when a caregiver accepts.`;
-  return `${variation} Every personal support worker (PSW) on our platform is credential-verified, police-checked, and reviewed for compassion before being approved to serve ${city} families. ${nearbyPhrase} From a few hours of companionship a week to round-the-clock dementia care, we make it simple to arrange dignified, professional home care without contracts, agency overhead, or long waitlists. Most ${city} bookings are matched once a suitable caregiver accepts — pricing starts at $40/hr for personal care and $50/hr for medical escorts, with no hidden fees, ever.`;
+  return `${variation} Every personal support worker (PSW) on our platform is credential-verified, police-checked, and reviewed for compassion before being approved to serve ${city} families. ${nearbyPhrase} From a few hours of companionship a week to round-the-clock dementia care, we make it simple to arrange dignified, professional home care without contracts, agency overhead, or long waitlists. Most ${city} bookings are matched once a suitable caregiver accepts — pricing starts at $40/hr for personal care and $50/hour plus HST for doctor escort or hospital discharges, with no hidden fees, ever.`;
 };
 
 export interface HighConvertPageConfig {
@@ -74,7 +74,7 @@ const defaultFaqs = (city?: string): { question: string; answer: string }[] => {
     },
     {
       question: "Do I need a contract?",
-      answer: "No. PSW Direct is completely contract-free. Pay by the hour, book when you need care, and cancel anytime with no penalties.",
+      answer: "No. PSW Direct is completely contract-free. Pay by the hour, book when you need care; cancellations are non-refundable.",
     },
     {
       question: "Can I book home care for a family member?",
@@ -86,7 +86,7 @@ const defaultFaqs = (city?: string): { question: string; answer: string }[] => {
     },
     {
       question: `How much does home care cost in ${loc}?`,
-      answer: `Home care through PSW Direct starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hr. No agency fees, no hidden charges.`,
+      answer: `Home care through PSW Direct starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hour plus HST. No agency fees, no hidden charges.`,
     },
     {
       question: "Are your PSWs vetted?",
@@ -115,13 +115,13 @@ const services = [
 
 const trustBullets = [
   "Fully vetted & police-checked PSWs",
-  "Book online in under 2 minutes",
+  "Request Care Online",
   "Caregiver acceptance confirmed during booking",
   "Pay hourly — no contracts ever",
 ];
 
 const howItWorks = [
-  { step: "1", title: "Book Online", desc: "Tell us what care you need, when, and where. It takes under 2 minutes." },
+  { step: "1", title: "Book Online", desc: "Tell us what care you need, when, and where. Submit your request online." },
   { step: "2", title: "PSW Accepts", desc: "A vetted PSW near you accepts the job and prepares to arrive." },
   { step: "3", title: "Care Begins", desc: "Your PSW arrives on time. Track their arrival and manage care from your phone." },
 ];
@@ -358,8 +358,8 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
         {/* Mid-page CTA */}
         <section className="px-4 py-10 bg-primary/5">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">{dynamicCta?.heading || "Get Care in Under 2 Minutes"}</h2>
-            <p className="text-muted-foreground mb-6">{dynamicCta?.body || "Tell us what you need and we'll match you with a verified PSW — no waiting, no paperwork."}</p>
+            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">{dynamicCta?.heading || "Request Care Online"}</h2>
+            <p className="text-muted-foreground mb-6">{dynamicCta?.body || "Tell us what you need and we check address coverage and suitability; your visit is confirmed only after a suitable caregiver accepts ."}</p>
             <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">
                 Book Care Now <ArrowRight className="w-5 h-5 ml-2" />
@@ -501,7 +501,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
               Ready to Book Home Care{city ? ` in ${city}` : ""}?
             </h2>
             <p className="opacity-80 mb-8 max-w-xl mx-auto">
-              Choose PSW Direct for by-request, vetted home care. No contracts. No waiting lists. Request care online or by phone.
+              Choose PSW Direct for by-request, vetted home care. No contracts. Request care online or by phone.
             </p>
             <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">

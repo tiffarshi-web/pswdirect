@@ -35,7 +35,7 @@ const SERVICES = [
 
 const faqItems = [
   { q: "What home care services does PSW Direct offer?", a: "PSW Direct offers a full range of home care services including personal hygiene assistance, meal preparation, medication reminders, mobility support, companionship, post-surgery recovery care, overnight supervision, and doctor escort services. All care is provided by vetted personal support workers." },
-  { q: "How much do home care services cost?", a: "Private home care services through PSW Direct start at $40 per hour — significantly less than the $55+ charged by traditional home care agencies. There are no contracts, no sign-up fees, and no hidden charges." },
+  { q: "How much do home care services cost?", a: "Private home care services through PSW Direct start at $40 per hour. There are no contracts, no sign-up fees, and no hidden charges." },
   { q: "How do I hire a private caregiver through PSW Direct?", a: "Simply visit our booking page, enter your care needs, preferred schedule, and location. PSW Direct will match you with a vetted, credential-verified personal support worker in your area. You can book by the hour with no long-term commitment." },
   { q: "Are your home care workers background-checked?", a: "Yes. Every personal support worker on PSW Direct is police-checked, credential-verified, and vetted before being approved to provide home care services. Your family's safety is our top priority." },
   { q: "What areas do your home care services cover?", a: "PSW Direct provides home care services across 25+ cities in Ontario, including Toronto, Mississauga, Brampton, Hamilton, Ottawa, London, Barrie, and surrounding communities within a 75km service radius." },
@@ -65,7 +65,7 @@ const PrivateHomeCareServicesPage = () => {
     url: canonicalUrl,
     telephone: "+1-249-288-4787",
     priceRange: "$40-$50",
-    serviceType: ["Home Care", "In-Home Caregiver", "Personal Support Worker", "Private Nursing Care at Home", "Home Care Services", "Companionship Care", "Post-Surgery Recovery"],
+    serviceType: ["Home Care", "In-Home Caregiver", "Personal Support Worker", "Private Home Care", "Home Care Services", "Companionship Care", "Post-Surgery Recovery"],
     areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
   };
 
@@ -172,9 +172,9 @@ const PrivateHomeCareServicesPage = () => {
               police-checked, and committed to delivering high-quality in-home care on your schedule.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Whether you need a private caregiver for daily living assistance, private nursing care at home
+              Whether you need a private caregiver for daily living assistance, Private Home Care
               for post-surgical recovery, or companionship for an aging parent, PSW Direct's home care services
-              are designed to meet your family's unique needs. Book by the hour, cancel anytime — no contracts required.
+              are designed to meet your family's unique needs. Book by the hour; cancellations are non-refundable — no contracts required.
             </p>
             <div className="grid md:grid-cols-3 gap-4 pt-4">
               <div className="bg-card rounded-xl p-5 border border-border text-center">
@@ -190,7 +190,7 @@ const PrivateHomeCareServicesPage = () => {
               <div className="bg-card rounded-xl p-5 border border-border text-center">
                 <Users className="w-7 h-7 text-primary mx-auto mb-2" />
                 <h3 className="font-semibold text-foreground mb-1">$40/hr Starting Rate</h3>
-                <p className="text-xs text-muted-foreground">Save up to 45% compared to traditional home care agencies</p>
+                <p className="text-xs text-muted-foreground">Clear hourly rate shown before you submit</p>
               </div>
             </div>
           </div>
@@ -249,7 +249,7 @@ const PrivateHomeCareServicesPage = () => {
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
-                <p className="text-muted-foreground text-sm">Private Home Care — agencies charge $55+</p>
+                <p className="text-muted-foreground text-sm">Private Home Care, booked in two-hour increments</p>
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
@@ -257,7 +257,7 @@ const PrivateHomeCareServicesPage = () => {
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">No Contract</p>
-                <p className="text-muted-foreground text-sm">Book by the hour, cancel anytime</p>
+                <p className="text-muted-foreground text-sm">Book by the hour; cancellations are non-refundable</p>
               </div>
             </div>
           </div>
@@ -283,7 +283,7 @@ const PrivateHomeCareServicesPage = () => {
         {/* CTA */}
         <section className="bg-primary/5 px-4 py-12 text-center border-y border-border">
           <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Book Private Home Care Services?</h2>
-          <p className="text-muted-foreground mb-6">Hire a vetted personal support worker in minutes — no contracts required.</p>
+          <p className="text-muted-foreground mb-6">Request a vetted personal support worker online; visits are confirmed only after a caregiver accepts — no contracts required.</p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">Book Now — Starting at $40/hr</Button>
           </a>

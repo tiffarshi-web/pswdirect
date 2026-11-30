@@ -39,7 +39,7 @@ export function getExpandedHeroParagraphs(
   const secondVariants = [
     `Flexible scheduling means you can book a single visit, recurring weekly support, overnight care or a full 24-hour rotation. Short-notice requests in ${city} are not guaranteed; timing is confirmed only when a caregiver accepts. Whether you need short shower visits, dementia supervision, post-hospital recovery or dependable respite for a family caregiver, the ${serviceLabel.toLowerCase()} you book stays local to ${city} and its surrounding communities.`,
     `Every ${serviceLabel.toLowerCase()} booking in ${city} includes flexible scheduling — a few hours a week, daily visits, overnights, or continuous 24-hour cover — with timing confirmed when a caregiver accepts. Because our PSWs live in and around ${city}, the person who arrives at the door already knows the neighbourhood, the hospitals and the pace of local life.`,
-    `Whether the need is a few short visits each week or continuous around-the-clock support, ${serviceLabel.toLowerCase()} through PSW Direct in ${city} adapts to the family's schedule rather than forcing families to adapt to ours. Same-day bookings are supported when a PSW is available in the area, and every caregiver arrives with credentials verified and a clear plan for the visit.`,
+    `Whether the need is a few short visits each week or longer requested visits, ${serviceLabel.toLowerCase()} through PSW Direct in ${city} adapts to the family's schedule rather than forcing families to adapt to ours. Same-day bookings are supported when a PSW is available in the area, and every caregiver arrives with credentials verified and a clear plan for the visit.`,
   ];
 
   const paragraphs = [pick(openerVariants, seed + "|a"), pick(secondVariants, seed + "|b")];
@@ -92,7 +92,7 @@ export function getDetailedServiceBreakdown(serviceLabel: string, city: string):
       { name: "Fall prevention", description: "Home hazard checks, footwear reminders, bathroom safety and steady physical support during the highest-risk transitions of the day." },
       { name: "Respite for family caregivers", description: "Blocks of care — from a few hours to overnight — that give a spouse, adult child or partner the space to rest, work or step away." },
       { name: "Post-hospital recovery", description: "Extra help in the days after a hospital discharge: medication reminders, mobility support, hygiene, and watching for warning signs." },
-      { name: "Overnight and 24-hour care", description: "Nighttime supervision, bathroom help, repositioning and immediate response — booked as awake overnights or full continuous shifts." },
+      { name: "Overnight and 24-hour care", description: "Nighttime supervision, bathroom help, and repositioning — requested as overnight or extended shifts, each confirmed after a caregiver accepts." },
       { name: "Daily living assistance", description: "Light housekeeping, laundry, tidying, grocery runs and accompaniment to appointments — the everyday tasks that keep a household running." },
     ],
   };
@@ -164,7 +164,7 @@ export function getExtendedCityFAQs(city: string, serviceLabel: string): { quest
     },
     {
       question: `Do you provide overnight ${serviceLabel.toLowerCase()} in ${city}?`,
-      answer: `Yes. Overnight visits, awake overnights and full 24-hour care are available in ${city}. Overnight PSWs provide bathroom help, repositioning, wandering supervision and immediate response through the night.`,
+      answer: `You can request overnight or extended visits in ${city}. Each shift is confirmed only after a suitable caregiver accepts; overnight PSWs can help with bathroom trips, repositioning and supervision.`,
     },
     {
       question: `Do you offer weekend and holiday care in ${city}?`,

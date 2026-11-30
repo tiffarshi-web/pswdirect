@@ -34,7 +34,7 @@ const title = "Home Care in Ontario | Personal Support Workers | PSW Direct";
 const description = "Find affordable home care across Ontario. PSW Direct connects families with vetted personal support workers in 25+ cities. Book online starting at $40/hr.";
 
 const faqItems = [
-  { q: "How much does a PSW cost in Ontario?", a: "PSW Direct starts at $40 per hour. Traditional agencies charge $55+. No contracts or commitments required." },
+  { q: "How much does a PSW cost in Ontario?", a: "PSW Direct starts at $40 per hour. No contracts or commitments required." },
   { q: "What services does a personal support worker provide?", a: "PSWs provide personal care, companionship, mobility support, meal preparation, medication reminders, doctor escorts, and hospital discharge support." },
   { q: "Can I hire a PSW privately?", a: "Yes. PSW Direct connects families directly with vetted, credential-verified personal support workers — no agency middleman." },
   { q: "Is 24-hour home care available?", a: "Yes. PSW Direct offers flexible scheduling including overnight care and 24-hour home care across Ontario." },
@@ -213,7 +213,7 @@ const HomeCareOntarioPage = () => {
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
-                <p className="text-muted-foreground text-sm">Home Care — agencies charge $55+</p>
+                <p className="text-muted-foreground text-sm">Home Care, booked in two-hour increments</p>
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
@@ -221,7 +221,7 @@ const HomeCareOntarioPage = () => {
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">No Contract</p>
-                <p className="text-muted-foreground text-sm">Book by the hour, cancel anytime</p>
+                <p className="text-muted-foreground text-sm">Book by the hour; cancellations are non-refundable</p>
               </div>
             </div>
           </div>

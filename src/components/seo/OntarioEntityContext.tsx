@@ -52,10 +52,10 @@ const OntarioEntityContext = ({ serviceLabel = "Home Care" }: Props) => {
             the <strong>Hospital Discharge Planning</strong> team — the nurse, discharge
             coordinator, or Ontario Health atHome case manager — to bridge into home:
             <Link to="/post-surgery-care-ontario" className="text-primary hover:underline"> Post-Surgery Recovery</Link>,
-            wound-care reminders, safe transfers, and follow-up appointments. When formal
+            safe transfers, and follow-up appointments. When formal
             <strong> Rehabilitation</strong> is prescribed, PSWs reinforce the physio's exercise
             plan between sessions and provide <strong>Mobility Assistance</strong> and
-            <strong> Fall Prevention</strong> support — clearing pathways, using transfer belts
+            <strong> Fall-Risk Awareness</strong> support — clearing pathways, using transfer belts
             correctly, and cueing the safe use of walkers, canes, and grab bars.
           </p>
           <p>

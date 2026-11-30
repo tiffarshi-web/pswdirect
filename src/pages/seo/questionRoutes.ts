@@ -17,13 +17,13 @@ export const questionRoutes: QuestionRoute[] = [
     content: `Hiring a Personal Support Worker (PSW) in Toronto typically costs between $25 and $50 per hour through traditional agencies. At PSW Direct, our rates start at $40 per hour with no hidden fees, agency markups, or long-term contracts.
 
 **Factors that affect PSW cost in Toronto:**
-- **Type of care needed** — personal care, dementia care, overnight care, and medical escort services may have different rates
+- **Type of care needed** — personal care, dementia care, overnight care, and doctor escort services may have different rates
 - **Booking increments** — PSW Direct home care is booked in 2-hour increments at $40/hour
 - **Service type** — doctor escort and hospital discharge are $50/hour plus applicable HST
 - **Total** — taxes and the total are shown before you submit
 
 **Why PSW Direct is more affordable:**
-Unlike traditional home care agencies that charge $40-$55/hour and pay PSWs $18-$22/hour, PSW Direct connects you directly with vetted caregivers. More of your money goes to the person actually providing care.
+PSW Direct lets you request vetted caregivers directly. Ontario home care is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST.
 
 **What's included in the rate:**
 - Vetted, background-checked PSW
@@ -75,7 +75,7 @@ Think about what kind of help you or your loved one needs:
 - Doctor or hospital escort
 
 **Step 2: Choose your booking method**
-With PSW Direct, you can book care in Barrie in minutes:
+With PSW Direct, you can request care in Barrie online; a visit is confirmed only after a suitable caregiver accepts:
 1. Visit pswdirect.ca and enter your location
 2. Select your service type and preferred schedule
 3. Get matched with a vetted PSW in the Barrie area

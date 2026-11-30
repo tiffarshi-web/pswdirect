@@ -98,9 +98,8 @@ const PSWAgencyVsPrivatePayPage = () => {
           <div className="max-w-3xl mx-auto space-y-6">
             <h2 className="text-2xl font-bold text-foreground text-center">How Private PSW Work Pays More</h2>
             <p className="text-muted-foreground leading-relaxed">
-              When a family pays $55/hr to a traditional agency, the PSW typically receives $18–$22/hr. The agency keeps the
-              rest for overhead, management, and profit. With PSW Direct, families pay $40–$50/hr and workers earn $22–$28/hr
-              — a better deal for both sides.
+              Agency pay structures vary. With PSW Direct in Ontario, caregiver earnings are $21/hour for the requested
+              hours on accepted visits, paid out manually.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Private marketplace platforms eliminate the middleman. You work directly with clients, choose your own hours,

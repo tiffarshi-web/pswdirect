@@ -36,7 +36,7 @@ const pages: Record<string, HighConvertPageConfig> = {
     subheadline: "Recovery after a stroke takes time and professional support. PSW Direct provides vetted caregivers who assist with mobility rehabilitation, personal care, daily exercises, and emotional support throughout recovery.",
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Stroke Recovery Care", url: "/stroke-recovery-care-at-home" }],
     faqs: [
-      { question: "What does post-stroke home care include?", answer: "Post-stroke care includes mobility assistance, personal hygiene help, meal preparation for dietary restrictions, medication management, encouragement with physiotherapy exercises, and companionship during recovery." },
+      { question: "What does post-stroke home care include?", answer: "Post-stroke care includes mobility assistance, personal hygiene help, meal preparation for dietary restrictions, medication reminders, encouragement with physiotherapy exercises, and companionship during recovery." },
       { question: "How soon after a stroke can home care start?", answer: "Care can be requested to start after discharge; timing is confirmed when a caregiver accepts. Many families book PSW Direct before discharge so a caregiver is ready when their loved one arrives home." },
       { question: "How long is stroke recovery care needed?", answer: "Recovery timelines vary widely. PSW Direct is contract-free, so you can book care for weeks or months and adjust as your loved one progresses." },
     ],
@@ -44,9 +44,9 @@ const pages: Record<string, HighConvertPageConfig> = {
   "post-surgery-care-at-home": {
     slug: "post-surgery-care-at-home",
     title: "Post-Surgery Care at Home | Recovery Support | PSW Direct",
-    description: "Post-surgery home care in Ontario. Vetted PSWs help with mobility, wound care support, meals, and daily living during surgical recovery. From $40/hr, no contracts.",
+    description: "Post-surgery home care in Ontario. Vetted PSWs help with mobility, meals, and daily living during surgical recovery. From $40/hr, no contracts.",
     headline: "Post-Surgery Care at Home — Recover Safely",
-    subheadline: "Recovering from surgery at home is faster and more comfortable with professional support. PSW Direct provides vetted caregivers who help with mobility, personal care, meals, and medication management during recovery.",
+    subheadline: "Recovering from surgery at home is faster and more comfortable with professional support. PSW Direct provides vetted caregivers who help with mobility, personal care, meals, and medication reminders during recovery.",
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Post-Surgery Care", url: "/post-surgery-care-at-home" }],
     faqs: [
       { question: "What post-surgery care can a PSW provide?", answer: "PSWs help with mobility (getting in and out of bed, walking), personal hygiene, meal preparation, medication reminders, light housekeeping, and transportation to follow-up appointments." },
@@ -57,27 +57,27 @@ const pages: Record<string, HighConvertPageConfig> = {
   "mobility-assistance-for-seniors": {
     slug: "mobility-assistance-for-seniors",
     title: "Mobility Assistance for Seniors | Fall Prevention | PSW Direct",
-    description: "Mobility assistance for seniors in Ontario. Vetted PSWs help with walking, transfers, fall prevention, and daily movement safely at home. From $40/hr.",
+    description: "Mobility assistance for seniors in Ontario. Vetted PSWs help with walking, transfers, fall-risk awareness and daily movement at home. From $40/hr.",
     headline: "Mobility Assistance for Seniors at Home",
-    subheadline: "Reduced mobility shouldn't mean reduced independence. PSW Direct provides trained caregivers who help seniors move safely — assisting with walking, transfers, stair navigation, and fall prevention at home.",
+    subheadline: "Reduced mobility shouldn't mean reduced independence. PSW Direct provides trained caregivers who help seniors move safely — assisting with walking, transfers, stair navigation and fall-risk awareness at home.",
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Mobility Assistance", url: "/mobility-assistance-for-seniors" }],
     faqs: [
-      { question: "What mobility assistance do PSWs provide?", answer: "PSWs help with safe transfers (bed to chair, chair to toilet), walking support, stair navigation, wheelchair assistance, fall prevention strategies, and exercise encouragement." },
-      { question: "Can a PSW help prevent falls?", answer: "Yes. PSWs are trained in fall prevention techniques and can identify hazards in the home. They provide supervised mobility support to reduce fall risk significantly." },
+      { question: "What mobility assistance do PSWs provide?", answer: "PSWs help with safe transfers (bed to chair, chair to toilet), walking support, stair navigation, wheelchair assistance, fall-risk awareness, and exercise encouragement." },
+      { question: "Can a PSW help prevent falls?", answer: "PSWs can point out common hazards and provide supervised mobility support, which may help lower fall risk. No PSW can guarantee that falls will not happen." },
       { question: "Is mobility assistance available daily?", answer: "Yes. PSW Direct offers flexible scheduling — book morning help getting up, evening assistance going to bed, or all-day mobility support as needed." },
     ],
   },
   "fall-risk-care-for-elderly": {
     slug: "fall-risk-care-for-elderly",
-    title: "Fall Risk Care for Elderly | Fall Prevention at Home | PSW Direct",
-    description: "Fall prevention care for elderly loved ones in Ontario. Vetted PSWs provide supervised mobility, home safety monitoring, and daily support to prevent falls from $40/hr.",
-    headline: "Fall Prevention Care for Elderly at Home",
-    subheadline: "Falls are the leading cause of injury in seniors. PSW Direct provides caregivers trained in fall prevention who offer supervised mobility, environmental safety checks, and daily support to keep your loved one safe.",
+    title: "Fall Risk Care for Elderly | Fall-Risk Support at Home | PSW Direct",
+    description: "Fall prevention care for elderly loved ones in Ontario. Vetted PSWs provide supervised mobility, home safety monitoring, and daily support for fall-risk awareness. $40/hour in two-hour increments.",
+    headline: "Fall-Risk Support for Elderly at Home",
+    subheadline: "Falls are the leading cause of injury in seniors. PSW Direct provides caregivers who offer supervised mobility, home hazard awareness and daily support. Falls cannot be guaranteed against.",
     breadcrumbTrail: [{ name: "Home Care", url: "/home-care" }, { name: "Fall Risk Care", url: "/fall-risk-care-for-elderly" }],
     faqs: [
-      { question: "How can a PSW help prevent falls?", answer: "A PSW provides supervised walking and transfers, ensures proper footwear and lighting, removes tripping hazards, assists with bathroom safety, and encourages safe movement patterns." },
+      { question: "How can a PSW help lower fall risk?", answer: "A PSW provides supervised walking and transfers, ensures proper footwear and lighting, removes tripping hazards, assists with bathroom safety, and encourages safe movement patterns. This can help but cannot guarantee a fall will not happen." },
       { question: "My parent fell recently — can I get care quickly?", answer: "You can request a preferred time, including same day, but it is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts." },
-      { question: "Is fall prevention care ongoing?", answer: "It can be. Many families book regular visits to ensure consistent safety. PSW Direct is flexible — book as little or as much as needed." },
+      { question: "Is fall-risk support ongoing?", answer: "It can be. Many families book regular visits for consistent routines. PSW Direct is flexible — book as little or as much as needed." },
     ],
   },
   "palliative-care-at-home": {

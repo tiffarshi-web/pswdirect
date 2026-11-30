@@ -27,7 +27,7 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
   const faqs = [
     { question: `How do I find a caregiver in ${city}?`, answer: `PSW Direct matches you with vetted caregivers in ${city}. Enter your address when booking and we confirm coverage and caregiver acceptance during booking. Timing is not guaranteed; a visit is confirmed only when a suitable caregiver accepts.` },
     { question: `What caregiver services are available in ${city}?`, answer: `Caregivers in ${city} provide personal care (bathing, dressing), companionship, meal preparation, medication reminders, mobility assistance, doctor escorts, and hospital discharge support.` },
-    { question: `How much does a caregiver cost in ${city}?`, answer: `Through PSW Direct, caregivers in ${city} start at $40/hr for personal care and $50/hr for medical escorts. No agency fees, no contracts, no hidden charges.` },
+    { question: `How much does a caregiver cost in ${city}?`, answer: `Through PSW Direct, caregivers in ${city} start at $40/hr for personal care and $50/hour plus HST for doctor escort or hospital discharges. No agency fees, no contracts, no hidden charges.` },
     { question: `Can I get a same-day caregiver in ${city}?`, answer: `Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request.` },
   ];
 
@@ -88,7 +88,7 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
             <Link to="/psw-cost"><Button size="lg" variant="outline" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">Get Instant Price</Button></Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
-            {["Fully vetted & police-checked caregivers", "Book online in under 2 minutes", `Address coverage confirmed during booking in ${city}`, "Pay hourly — no contracts ever"].map((b) => (
+            {["Fully vetted & police-checked caregivers", "Request Care Online", `Address coverage confirmed during booking in ${city}`, "Pay hourly — no contracts ever"].map((b) => (
               <div key={b} className="flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle className="w-4 h-4 text-primary shrink-0" /><span>{b}</span></div>
             ))}
           </div>
@@ -115,7 +115,7 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10 text-center">How It Works</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { step: "1", title: "Book Online", desc: `Tell us what care you need in ${city}. It takes under 2 minutes.` },
+                { step: "1", title: "Book Online", desc: `Tell us what care you need in ${city}. Submit your request online.` },
                 { step: "2", title: "Caregiver Accepts", desc: `A vetted caregiver near ${city} accepts the job and prepares to arrive.` },
                 { step: "3", title: "Care Begins", desc: "Your caregiver arrives on time. Track their arrival from your phone." },
               ].map(({ step, title, desc }) => (

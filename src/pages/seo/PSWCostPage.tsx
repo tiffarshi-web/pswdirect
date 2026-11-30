@@ -41,7 +41,7 @@ const PSWCostPage = () => (
               name: "How much does a PSW cost per hour in Ontario?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "PSW rates in Ontario typically range from $25 to $55 per hour depending on the provider. Traditional home care agencies charge $40–$55/hr. PSW Direct offers personal support worker services starting at $40/hr by connecting families directly with verified PSWs.",
+                text: "PSW rates vary by provider. PSW Direct home care in Ontario is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST.",
               },
             },
             {
@@ -123,12 +123,12 @@ const PSWCostPage = () => (
                 </tr>
                 <tr>
                   <td className="px-6 py-4 font-medium text-foreground">Traditional Agency</td>
-                  <td className="px-6 py-4 text-muted-foreground">$40 – $55/hr</td>
+                  <td className="px-6 py-4 text-muted-foreground">Varies by agency</td>
                   <td className="px-6 py-4 text-muted-foreground hidden sm:table-cell">Varies</td>
                 </tr>
                 <tr>
                   <td className="px-6 py-4 font-medium text-foreground">Private Hire (Kijiji, etc.)</td>
-                  <td className="px-6 py-4 text-muted-foreground">$20 – $40/hr</td>
+                  <td className="px-6 py-4 text-muted-foreground">Varies</td>
                   <td className="px-6 py-4 text-muted-foreground hidden sm:table-cell">None / Self-reported</td>
                 </tr>
                 <tr>

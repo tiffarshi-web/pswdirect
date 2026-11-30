@@ -119,7 +119,7 @@ const HomeCareOntarioMapPage = () => (
           Home Care Services Across Ontario
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
-          PSW Direct provides by-request home care services across Ontario. Book a Personal Support Worker anywhere in the province in minutes — no contracts, no waiting lists, just quality care when you need it.
+          PSW Direct provides by-request home care services across Ontario. Book a Personal Support Worker online for an Ontario address — no contracts; the visit is confirmed only after a suitable caregiver accepts, just quality care when you need it.
         </p>
         <a href="https://pswdirect.ca/">
           <Button size="lg" className="text-lg px-10 py-6">Book Home Care Anywhere in Ontario</Button>
@@ -184,7 +184,7 @@ const HomeCareOntarioMapPage = () => (
       <section className="px-4 py-12 max-w-5xl mx-auto">
         <h2 className="text-2xl font-bold text-foreground mb-4">Home Care Services Available Across Ontario</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          Whether you're searching for <strong>home care near me</strong>, <strong>private home care</strong>, or qualified <strong>personal support workers</strong>, PSW Direct connects you with vetted caregivers across the province. Our <strong>senior care services</strong> cover everything from daily living assistance to specialized medical support. With <strong>by-request caregiver services</strong>, you can book a PSW in minutes — no contracts, no waiting lists.
+          Whether you're searching for <strong>home care near me</strong>, <strong>private home care</strong>, or qualified <strong>personal support workers</strong>, PSW Direct connects you with vetted caregivers across the province. Our <strong>senior care services</strong> cover non-clinical daily living assistance and companionship. With <strong>by-request caregiver services</strong>, you can request a PSW online with no contracts; each visit is confirmed only after a suitable caregiver accepts.
         </p>
         <div className="flex flex-wrap gap-3 mb-8">
           <Link to="/home-care-near-me" className="text-primary font-medium underline underline-offset-4 hover:text-primary/80">Home Care Near Me</Link>

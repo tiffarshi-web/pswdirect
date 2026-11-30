@@ -13,7 +13,7 @@ const description = "Hire a private caregiver in Ontario without agency fees. PS
 
 const faqs = [
   { question: "How do I hire a private caregiver in Ontario?", answer: "Visit PSWDIRECT.CA, post your care needs, and get matched with a vetted caregiver. No agency middleman, no contracts — book by the hour." },
-  { question: "How much does a private caregiver cost?", answer: "Private caregivers through PSW Direct start at $40/hr — significantly less than the $55+/hr charged by traditional agencies." },
+  { question: "How much does a private caregiver cost?", answer: "Private caregivers through PSW Direct start at $40/hr." },
   { question: "Are private caregivers vetted?", answer: "Yes. All PSW Direct caregivers are credential-verified with police checks on file before being approved on the platform." },
   { question: "What's the difference between a private caregiver and an agency?", answer: "A private caregiver works directly with your family. PSW Direct handles vetting and matching while eliminating agency overhead, resulting in lower costs and more personalized care." },
 ];
@@ -109,11 +109,11 @@ const PrivateCaregiverPage = () => (
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
-              <p className="text-muted-foreground text-sm">vs $55+/hr at agencies</p>
+              <p className="text-muted-foreground text-sm">booked in two-hour increments</p>
             </div>
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">No Contract</p>
-              <p className="text-muted-foreground text-sm">Book by the hour, cancel anytime</p>
+              <p className="text-muted-foreground text-sm">Book by the hour; cancellations are non-refundable</p>
             </div>
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">Vetted</p>

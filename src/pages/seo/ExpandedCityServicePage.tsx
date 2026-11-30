@@ -141,7 +141,7 @@ const ExpandedCityServicePage = ({ city, service, serviceLabel, slug }: Props) =
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/">
               <Button size="lg" className="text-lg px-8 py-6 w-full sm:w-auto">
-                Book Care Now — Online in Minutes
+                Request Care Online
               </Button>
             </a>
             <a href={`tel:${BUSINESS_CONTACT.phoneRaw}`}>
@@ -157,7 +157,7 @@ const ExpandedCityServicePage = ({ city, service, serviceLabel, slug }: Props) =
             <div><p className="text-primary text-2xl font-bold">$40/hr</p><p className="text-xs text-muted-foreground mt-1">Starting rate</p></div>
             <div><p className="text-primary text-2xl font-bold">By request</p><p className="text-xs text-muted-foreground mt-1">Availability</p></div>
             <div><p className="text-primary text-2xl font-bold">Vetted</p><p className="text-xs text-muted-foreground mt-1">Background checked</p></div>
-            <div><p className="text-primary text-2xl font-bold">No Contract</p><p className="text-xs text-muted-foreground mt-1">Cancel anytime</p></div>
+            <div><p className="text-primary text-2xl font-bold">No Contract</p><p className="text-xs text-muted-foreground mt-1">Cancellations are non-refundable</p></div>
           </div>
         </section>
 

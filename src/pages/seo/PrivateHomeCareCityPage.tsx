@@ -20,7 +20,7 @@ interface Props {
 
 const buildCityFAQs = (city: string) => [
   { q: `What is home care in ${city}?`, a: `Private home care in ${city} is personalized in-home support provided by a vetted personal support worker (PSW) hired directly through PSW Direct — without agency middlemen. Services include personal hygiene assistance, meal preparation, medication reminders, mobility support, and companionship.` },
-  { q: `How much does home care cost in ${city}?`, a: `Private home care in ${city} through PSW Direct starts at $40 per hour — compared to $55+ at traditional agencies. There are no contracts, no sign-up fees, and no hidden charges.` },
+  { q: `How much does home care cost in ${city}?`, a: `Private home care in ${city} through PSW Direct starts at $40 per hour. There are no contracts, no sign-up fees, and no hidden charges.` },
   { q: `How do I hire an in-home caregiver in ${city}?`, a: `Visit PSW Direct's booking page, enter your care needs and ${city} location, and get matched with a credential-verified personal support worker. You can book by the hour with no minimum commitment.` },
   { q: `Are private caregivers in ${city} background-checked?`, a: `Yes. Every personal support worker on PSW Direct serving ${city} is police-checked, credential-verified, and vetted before being approved to provide home care services.` },
   { q: `Can I find a multilingual caregiver in ${city}?`, a: `Absolutely. PSW Direct's private caregivers in ${city} speak 35+ languages including Punjabi, Hindi, Urdu, Tagalog, Arabic, Mandarin, and many more. You can request a caregiver who speaks your preferred language when booking.` },
@@ -76,7 +76,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
     url: canonicalUrl,
     telephone: "+1-249-288-4787",
     priceRange: "$40-$50",
-    serviceType: ["Private Home Care", "In-Home Caregiver", "Personal Support Worker", "Private Nursing Care at Home", "Home Care Services"],
+    serviceType: ["Private Home Care", "In-Home Caregiver", "Personal Support Worker", "Private Home Care", "Home Care Services"],
     areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
   };
 
@@ -154,7 +154,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
               <p className="text-muted-foreground leading-relaxed mb-4">
                 As a private caregiver service, PSW Direct eliminates the overhead of traditional
                 home care agencies. Families in {city} can book a personal support worker online
-                starting at $40 per hour — compared to $55+ at conventional agencies. There are
+                starting at $40 per hour. There are
                 no long-term contracts, no hidden fees, and every in-home caregiver on our platform
                 is credential-verified and police-checked before being approved.
               </p>
@@ -241,7 +241,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
-                <p className="text-muted-foreground text-sm">Private Home Care — agencies charge $55+</p>
+                <p className="text-muted-foreground text-sm">Private Home Care, booked in two-hour increments</p>
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
@@ -249,7 +249,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">No Contract</p>
-                <p className="text-muted-foreground text-sm">Book by the hour, cancel anytime</p>
+                <p className="text-muted-foreground text-sm">Book by the hour; cancellations are non-refundable</p>
               </div>
             </div>
           </div>
@@ -275,7 +275,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
         {/* CTA */}
         <section className="bg-primary/5 px-4 py-12 text-center border-y border-border">
           <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Hire a Private Caregiver in {city}?</h2>
-          <p className="text-muted-foreground mb-6">Book a vetted personal support worker in minutes.</p>
+          <p className="text-muted-foreground mb-6">Request a vetted personal support worker online; visits are confirmed only after a caregiver accepts.</p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">Book Now — Starting at $40/hr</Button>
           </a>

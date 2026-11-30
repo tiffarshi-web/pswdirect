@@ -13,9 +13,9 @@ const description = "Find affordable in-home care across Ontario. PSW Direct con
 
 const faqs = [
   { question: "What is in-home care?", answer: "In-home care is professional support provided in a person's own home, including personal care, companionship, mobility assistance, meal preparation, and medication reminders." },
-  { question: "How much does in-home care cost in Ontario?", answer: "In-home care through PSW Direct starts at $40/hr — significantly less than the $55+/hr charged by traditional home care agencies." },
+  { question: "How much does in-home care cost in Ontario?", answer: "In-home care through PSW Direct starts at $40/hr." },
   { question: "Who needs in-home care?", answer: "In-home care is ideal for seniors, individuals recovering from surgery or illness, people with disabilities, and anyone needing daily living support in the comfort of their home." },
-  { question: "Can I book in-home care without a contract?", answer: "Yes. PSW Direct offers flexible, contract-free in-home care. Book by the hour and cancel anytime." },
+  { question: "Can I book in-home care without a contract?", answer: "Yes. PSW Direct offers flexible, contract-free in-home care. Book by the hour; cancellations are non-refundable." },
 ];
 
 const topCities = SEO_CITIES.slice(0, 25);

@@ -36,8 +36,8 @@ const HomeCareKeywordCityPage = ({ city, slug, keyword, keywordLabel }: Props) =
   const citySlug = city.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 
   const faqs = [
-    { question: `How much does ${keywordLabel.toLowerCase()} cost in ${city}?`, answer: `${keywordLabel} through PSW Direct in ${city} starts at $40/hr. Traditional agencies charge $55+. No contracts or hidden fees.` },
-    { question: `How do I find ${keywordLabel.toLowerCase()} in ${city}?`, answer: `Visit PSWDIRECT.CA to browse vetted personal support workers serving ${city}. Book online in minutes — no contracts required.` },
+    { question: `How much does ${keywordLabel.toLowerCase()} cost in ${city}?`, answer: `${keywordLabel} through PSW Direct in ${city} starts at $40/hr. No contracts or hidden fees.` },
+    { question: `How do I find ${keywordLabel.toLowerCase()} in ${city}?`, answer: `Visit PSWDIRECT.CA to browse vetted personal support workers serving ${city}. Request care online — no contracts required.` },
     { question: `Can I book ${keywordLabel.toLowerCase()} for my parent in ${city}?`, answer: `Yes. You can book ${keywordLabel.toLowerCase()} for a family member in ${city}. Select "Someone Else" during booking and provide care details.` },
   ];
 

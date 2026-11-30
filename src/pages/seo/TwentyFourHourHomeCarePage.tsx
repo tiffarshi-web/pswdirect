@@ -2,20 +2,20 @@ import HighConvertLandingPage, { type HighConvertPageConfig } from "./HighConver
 
 const config: HighConvertPageConfig = {
   slug: "24-hour-home-care",
-  title: "24-Hour Home Care in Ontario | Round-the-Clock PSW Support | PSW Direct",
-  description: "24-hour home care across Ontario. Rotating shifts of vetted personal support workers provide continuous in-home care for seniors and post-hospital patients. From $40/hr.",
+  title: "24-Hour Home Care in Ontario | Extended PSW Shift Requests | PSW Direct",
+  description: "24-hour home care across Ontario. Request extended in-home support across several PSW shifts; each shift is confirmed after a caregiver accepts. $40/hour in two-hour increments.",
   headline: "24-Hour Home Care in Ontario",
-  subheadline: "Round-the-clock support from rotating vetted PSWs. Continuous in-home care for dementia, post-surgery recovery, and high-acuity senior support — book online today.",
+  subheadline: "Request extended non-clinical support from vetted PSWs across several shifts. Each shift is confirmed only after a suitable caregiver accepts; continuous coverage is not guaranteed.",
   breadcrumbTrail: [
     { name: "Home Care Services", url: "/home-care-services" },
     { name: "24-Hour Home Care", url: "/24-hour-home-care" },
   ],
   faqs: [
-    { question: "What is 24-hour home care?", answer: "24-hour home care provides continuous in-home support through rotating PSW shifts — typically two to three caregivers covering a 24-hour cycle. It is ideal for seniors needing constant supervision, post-hospital recovery, or end-of-life care." },
-    { question: "How much does 24-hour home care cost in Ontario?", answer: "24-hour home care through PSW Direct starts at $40/hr for personal care. Daily totals are significantly lower than long-term care or live-in agencies — and there are no contracts." },
-    { question: "How is 24-hour care different from live-in care?", answer: "24-hour care uses awake, rotating PSWs so your loved one is supervised at all times, including overnight. Live-in care typically includes a sleep period and is best for lower-acuity needs." },
+    { question: "What is 24-hour home care?", answer: "A 24-hour home care request asks for non-clinical support across a full day, usually split into two or three shifts. Each shift is confirmed only after a caregiver accepts." },
+    { question: "How much does 24-hour home care cost in Ontario?", answer: "24-hour home care through PSW Direct is $40/hour, booked in two-hour increments. You see the total before you submit; there are no contracts and cancellations are non-refundable." },
+    { question: "How is 24-hour care different from live-in care?", answer: "24-hour care requests use separate shifts, each confirmed when a caregiver accepts. Live-in care typically includes a sleep period and is best for lower-acuity needs." },
     { question: "Can I get 24-hour home care started today?", answer: "You can request it, but a same-day start is not guaranteed. Each shift is confirmed only when a suitable caregiver accepts, and continuous coverage depends on caregivers accepting every shift." },
-    { question: "Do you provide 24-hour care for dementia?", answer: "Yes — many of our PSWs are experienced with dementia and Alzheimer's care including wandering supervision, redirection, and fall prevention across all 24-hour shifts." },
+    { question: "Do you provide 24-hour care for dementia?", answer: "You can request non-clinical dementia-related daily support such as routines and redirection. Suitability and each shift are confirmed only after a caregiver accepts." },
   ],
 };
 

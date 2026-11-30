@@ -29,7 +29,7 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
   const [loading, setLoading] = useState(true);
 
   const title = `Home Care Services in ${city} | PSW Direct`;
-  const description = `Reliable home care services in ${city}. Book trusted home care and caregivers for in-home support, companionship, and 24-hour care.`;
+  const description = `Reliable home care services in ${city}. Book trusted home care and caregivers for in-home support, companionship and daily living support.`;
   const canonicalUrl = `${SITE_URL}/${slug}`;
   const nearbyCities = getNearbyCities(city);
   const faqs = getCityFAQs(city);
@@ -132,7 +132,7 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-4">
             PSW Direct connects families with trusted home care services and vetted caregivers in {city}.
-            Book affordable home care services online in minutes with transparent pricing starting at $40 per hour.
+            Book affordable home care services online with transparent pricing: home care is $40 per hour in two-hour increments.
           </p>
           <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
             Whether you need dementia care, overnight care, post-surgery support, or companionship for a senior loved one in {city}, 
@@ -262,10 +262,10 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                { icon: Clock, title: "Request-Based Booking", desc: `Book home care in ${city} online in under 2 minutes. Request your preferred time; it is confirmed when a caregiver accepts.` },
+                { icon: Clock, title: "Request-Based Booking", desc: `Submit a request online; the visit is confirmed only after a suitable caregiver accepts. Request your preferred time; it is confirmed when a caregiver accepts.` },
                 { icon: Shield, title: "Vetted Personal Support Workers", desc: `Every PSW serving ${city} is credential-verified with a valid PSW certificate, government ID, and recent police background check on file.` },
                 { icon: MapPin, title: "Available Across Ontario", desc: `PSW Direct serves ${city} and 50+ communities across Ontario. Whether you need care locally or in a nearby city, we have PSWs available.` },
-                { icon: Heart, title: "No Contracts — Ever", desc: "Pay by the hour with no long-term commitments, no cancellation penalties, and no hidden agency fees. Starting at $40/hr." },
+                { icon: Heart, title: "No Contracts — Ever", desc: "Pay by the hour with no long-term commitments, and no hidden agency fees. Starting at $40/hr." },
               ].map(({ icon: Icon, title: t, desc }) => (
                 <div key={t} className="flex items-start gap-3 bg-card rounded-lg p-4 border border-border">
                   <Icon className="w-5 h-5 text-primary shrink-0 mt-0.5" />

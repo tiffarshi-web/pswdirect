@@ -4,16 +4,16 @@ const configs: Record<string, HighConvertPageConfig> = {
   "home-care-after-hospital-discharge": {
     slug: "home-care-after-hospital-discharge",
     title: "Home Care After Hospital Discharge | Vetted PSW | PSW Direct",
-    description: "Need home care after hospital discharge in Ontario? PSW Direct accepts requests for vetted personal support workers for post-discharge recovery care from $50/hr.",
+    description: "Need home care after hospital discharge in Ontario? PSW Direct accepts requests for vetted personal support workers for post-discharge recovery care. Hospital discharge is $50/hour plus HST.",
     headline: "Home Care After Hospital Discharge",
-    subheadline: "Your loved one is being discharged and needs care at home. PSW Direct provides vetted personal support workers for post-hospital recovery — transport home, medication management, and daily care.",
+    subheadline: "Your loved one is being discharged and needs care at home. PSW Direct provides vetted personal support workers for post-hospital recovery — medication reminders, and daily care.",
     breadcrumbTrail: [
       { name: "Home Care", url: "/home-care" },
       { name: "After Hospital Discharge", url: "/home-care-after-hospital-discharge" },
     ],
     faqs: [
       { question: "Can I arrange home care before hospital discharge?", answer: "Yes. Many families book PSW Direct before discharge so a vetted caregiver is ready on arrival. " },
-      { question: "What does post-discharge home care include?", answer: "Services include transport home, medication reminders, wound care support, meal preparation, mobility assistance, personal hygiene help, and companionship during recovery." },
+      { question: "What does post-discharge home care include?", answer: "Services include medication reminders, meal preparation, mobility assistance, personal hygiene help, and companionship during recovery." },
       { question: "How long does post-discharge care last?", answer: "As long as needed. PSW Direct is contract-free — book a few days of recovery support or ongoing daily care. Adjust anytime." },
     ],
   },
@@ -36,7 +36,7 @@ const configs: Record<string, HighConvertPageConfig> = {
   "psw-after-surgery": {
     slug: "psw-after-surgery",
     title: "PSW After Surgery | Post-Surgery Home Care Ontario | PSW Direct",
-    description: "Need a PSW after surgery in Ontario? Vetted personal support workers provide post-surgery home care — mobility help, wound care support, meals, and daily assistance from $40/hr.",
+    description: "Need a PSW after surgery in Ontario? Vetted personal support workers provide post-surgery home care — mobility help, meals, and daily assistance from $40/hr.",
     headline: "Post-Surgery Home Care with a Personal Support Worker",
     subheadline: "Recovering from surgery requires professional support. PSW Direct provides vetted personal support workers who assist with mobility, personal care, medication reminders, and daily living during your recovery.",
     breadcrumbTrail: [
@@ -46,7 +46,7 @@ const configs: Record<string, HighConvertPageConfig> = {
     faqs: [
       { question: "What can a PSW help with after surgery?", answer: "A PSW assists with mobility (getting in/out of bed, walking), personal hygiene, meal preparation, medication reminders, light housekeeping, and companionship during recovery." },
       { question: "How soon after surgery can I book a PSW?", answer: "You can book before surgery so care is ready when you return home. Short-notice post-surgery requests can be submitted but are not guaranteed." },
-      { question: "Do I need a doctor's referral?", answer: "No referral needed. PSW Direct is a private-pay service. Book directly online — select your surgery recovery needs and a vetted PSW will be matched to you." },
+      { question: "Do I need a doctor's referral?", answer: "No referral needed. PSW Direct is a private-pay service. Book directly online — select your surgery recovery needs and your request is confirmed only after a suitable caregiver accepts." },
     ],
   },
   "hospital-discharge-care-ontario": {
@@ -60,7 +60,7 @@ const configs: Record<string, HighConvertPageConfig> = {
       { name: "Hospital Discharge Care", url: "/hospital-discharge-care-ontario" },
     ],
     faqs: [
-      { question: "What is hospital discharge care?", answer: "Hospital discharge care includes transport home from hospital, help following discharge instructions, medication management, personal care, meal preparation, and ongoing recovery support at home." },
+      { question: "What is hospital discharge care?", answer: "Hospital discharge care includes help following discharge instructions, medication reminders, personal care, meal preparation, and ongoing recovery support at home." },
       { question: "Is hospital discharge care available across Ontario?", answer: "PSW Direct serves Ontario only. Coverage for your exact address and caregiver acceptance are confirmed during booking." },
       { question: "Can I book discharge care for the same day?", answer: "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
     ],

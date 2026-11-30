@@ -21,7 +21,7 @@ const HomeCareLanguagePage = ({ language, slug }: Props) => {
       { question: `Can I book a ${language}-speaking PSW?`, answer: `Yes. PSW Direct has ${language}-speaking personal support workers available across Ontario. Select your language preference when booking and we'll match you accordingly.` },
       { question: `How much does ${language}-speaking home care cost?`, answer: `The same transparent rate as all PSW Direct services — starting at $40/hr. There is no premium for language-specific matching.` },
       { question: `What services do ${language}-speaking PSWs provide?`, answer: `All standard home care services: personal care, companionship, meal preparation, medication reminders, mobility assistance, doctor escorts, and specialized care for dementia and post-surgery recovery.` },
-      { question: "Do I need a contract?", answer: "No. PSW Direct is completely contract-free. Book by the hour and cancel anytime." },
+      { question: "Do I need a contract?", answer: "No. PSW Direct is completely contract-free. Book by the hour; cancellations are non-refundable." },
     ],
   };
 

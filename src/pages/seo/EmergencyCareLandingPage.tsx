@@ -28,7 +28,7 @@ const EmergencyCareLandingPage = ({ city, slug, variant }: EmergencyCarePageProp
     },
     {
       q: `How much does ${typeLabel.toLowerCase()} cost?`,
-      a: `Home care through PSW Direct starts at $40 per hour with no contracts or cancellation fees. Traditional agencies typically charge $55+ per hour.`,
+      a: `Home care through PSW Direct starts at $40 per hour with no contracts.`,
     },
     {
       q: "What services are available on short notice?",
@@ -150,7 +150,7 @@ const EmergencyCareLandingPage = ({ city, slug, variant }: EmergencyCarePageProp
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
-              <p className="text-muted-foreground text-sm">Starting rate — agencies charge $55+</p>
+              <p className="text-muted-foreground text-sm">Starting rate, booked in two-hour increments</p>
             </div>
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">Vetted</p>
@@ -158,7 +158,7 @@ const EmergencyCareLandingPage = ({ city, slug, variant }: EmergencyCarePageProp
             </div>
             <div className="text-center p-6">
               <p className="text-primary text-3xl font-bold mb-2">No Contract</p>
-              <p className="text-muted-foreground text-sm">Book by the hour — cancel anytime</p>
+              <p className="text-muted-foreground text-sm">Book by the hour; cancellations are non-refundable</p>
             </div>
           </div>
         </section>

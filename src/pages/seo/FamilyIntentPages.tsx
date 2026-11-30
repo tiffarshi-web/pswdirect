@@ -14,7 +14,7 @@ const configs: Record<string, HighConvertPageConfig> = {
     faqs: [
       { question: "How can I get help for my elderly parent at home?", answer: "Book a personal support worker through PSW Direct. Our vetted PSWs assist with bathing, meals, medication reminders, companionship, and mobility — all in your parent's home." },
       { question: "Is it safe to have a caregiver come to my parent's home?", answer: "Yes. Every PSW on our platform is credential-verified, police background-checked, and reviewed before activation. Your parent's safety is our top priority." },
-      { question: "How much does elderly home care cost?", answer: "Care starts at $40/hr with PSW Direct — significantly less than agency rates of $55+/hr. No contracts, no hidden fees. Pay only for the hours you need." },
+      { question: "How much does elderly home care cost?", answer: "Care starts at $40/hr with PSW Direct. No contracts, no hidden fees. Pay only for the hours you need." },
     ],
   },
   "care-for-aging-parents": {
@@ -76,7 +76,7 @@ const configs: Record<string, HighConvertPageConfig> = {
       { name: "Post-Hospital Care", url: "/care-for-elderly-after-hospital" },
     ],
     faqs: [
-      { question: "What care is available after hospital discharge?", answer: "PSW Direct provides transport home from hospital, assistance with discharge instructions, medication management, wound care support, mobility assistance, meal preparation, and ongoing recovery support." },
+      { question: "What care is available after hospital discharge?", answer: "PSW Direct provides assistance with discharge instructions, medication reminders, mobility assistance, meal preparation, and ongoing recovery support." },
       { question: "How soon after discharge can care begin?", answer: "You can request a preferred time, including same day, but it is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts." },
       { question: "How long will my parent need post-hospital care?", answer: "Recovery timelines vary. PSW Direct is contract-free, so you can book care for as long as needed — from a few days to ongoing support — and adjust anytime." },
     ],

@@ -103,7 +103,7 @@ const serviceContent: Record<string, {
     ],
     faqs: [
       { question: "What PSW services are available?", answer: "PSW Direct offers personal care, companionship, mobility support, doctor escorts, overnight care, dementia care, post-surgery support, and hospital discharge care." },
-      { question: "How do I book PSW services?", answer: "Visit pswdirect.ca, enter your location, select your service type and schedule, and book online in under 2 minutes. A vetted PSW will be matched to your area." },
+      { question: "How do I book PSW services?", answer: "Visit pswdirect.ca, enter your location, select your service type and schedule, and submit a request online; the visit is confirmed only after a suitable caregiver accepts. A vetted PSW will be matched to your area." },
     ],
   },
   "home-care-in": {
@@ -124,7 +124,7 @@ const serviceContent: Record<string, {
       "Services include personal care, companionship, meal preparation, medication reminders, mobility support, doctor escorts, and specialized care for dementia and post-surgery recovery.",
     ],
     faqs: [
-      { question: "What is private home care?", answer: "Private home care means hiring a caregiver directly rather than through a traditional agency. PSW Direct facilitates this connection with vetted PSWs at $40/hr — vs $55+/hr at agencies." },
+      { question: "What is private home care?", answer: "Private home care means hiring a caregiver directly rather than through a traditional agency. PSW Direct facilitates this connection with vetted PSWs at $40/hr." },
       { question: "Is private home care safe?", answer: "Yes. PSW Direct verifies every PSW's credentials, government ID, and police background check. GPS tracking is active during every shift for additional safety." },
     ],
   },
@@ -213,7 +213,7 @@ const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props)
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://pswdirect.ca/">
               <Button size="lg" className="text-lg px-8 py-6 w-full sm:w-auto">
-                Book Home Care Online in Minutes — No Contracts
+                Request Home Care Online — No Contracts
               </Button>
             </a>
             <a href={`tel:${BUSINESS_CONTACT.phoneRaw}`}>
@@ -241,7 +241,7 @@ const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props)
             </div>
             <div>
               <p className="text-primary text-2xl font-bold">No Contract</p>
-              <p className="text-xs text-muted-foreground mt-1">Cancel anytime</p>
+              <p className="text-xs text-muted-foreground mt-1">Cancellations are non-refundable</p>
             </div>
           </div>
         </section>
@@ -265,7 +265,7 @@ const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props)
               `Transparent pricing from $${rate}/hr — no agency markup`,
               "No contracts, no minimum commitments",
               "GPS tracking and care documentation on every shift",
-              "Book online in under 2 minutes",
+              "Request Care Online",
               "Request-based booking — confirmed when a caregiver accepts",
               "Available across 50+ Ontario communities",
             ].map((item, i) => (
@@ -285,7 +285,7 @@ const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props)
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { step: "1", title: "Book Online", desc: `Visit pswdirect.ca and tell us what care you need in ${city}. Select your service type, date, and time — it takes under 2 minutes.` },
+                { step: "1", title: "Book Online", desc: `Visit pswdirect.ca and tell us what care you need in ${city}. Select your service type, date, and time then submit your request online.` },
                 { step: "2", title: "Get Matched with a PSW", desc: `A vetted personal support worker in the ${city} area accepts your request. You can view their profile, credentials, and experience.` },
                 { step: "3", title: "Care Begins Quickly", desc: "Your PSW arrives on time. GPS tracking is active during every shift, and a care sheet is documented after each visit." },
               ].map(({ step, title: t, desc }) => (
@@ -346,7 +346,7 @@ const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props)
             Book {serviceLabel} in {city} Today
           </h2>
           <p className="text-muted-foreground mb-8">
-            Get started in minutes. No contracts, no hidden fees — just quality home care.
+            Request care online. No contracts; visits are confirmed only after a suitable caregiver accepts.
           </p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">

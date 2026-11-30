@@ -57,8 +57,7 @@ const ExtraContent = () => (
 
     <h3 className="text-xl md:text-2xl font-semibold mt-8 mb-3">Why Families Choose PSW Direct for Overnight Care</h3>
     <p className="text-muted-foreground leading-relaxed mb-4">
-      Most overnight care in Ontario is locked behind agency contracts, minimum-week commitments, and
-      hourly rates that climb past $45–$55. PSW Direct is built differently:
+      PSW Direct keeps overnight requests simple:
     </p>
     <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
       <li><strong>From $40/hour</strong>, including overnight shifts — no nighttime surcharge.</li>
@@ -111,13 +110,13 @@ const ExtraContent = () => (
       <div className="bg-card border border-border rounded-xl p-5">
         <Heart className="w-6 h-6 text-primary mb-2" />
         <h4 className="font-semibold mb-1">No Contracts</h4>
-        <p className="text-sm text-muted-foreground">Book one night or every night. Adjust or cancel anytime — no penalties.</p>
+        <p className="text-sm text-muted-foreground">Book one night or every night. Cancellations are non-refundable.</p>
       </div>
     </div>
 
     <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-center my-8">
       <h3 className="text-xl md:text-2xl font-bold mb-2">Ready for a peaceful night?</h3>
-      <p className="text-muted-foreground mb-5">Book a vetted overnight PSW in under 2 minutes. Care can start tonight.</p>
+      <p className="text-muted-foreground mb-5">Submit a request online; the visit and its timing are confirmed only after a suitable caregiver accepts.</p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link to="/">
           <Button size="lg" className="px-8">Book Care Now <ArrowRight className="w-4 h-4 ml-2" /></Button>
@@ -133,9 +132,9 @@ const ExtraContent = () => (
 const config: HighConvertPageConfig = {
   slug: "overnight-home-care",
   title: "Overnight Home Care Services in Ontario | Awake Overnight PSW from $40/hr",
-  description: "Overnight home care across Ontario from $40/hr. Awake overnight PSWs for seniors, dementia, fall prevention & post-hospital recovery. Timing confirmed when a caregiver accepts; no contracts.",
+  description: "Overnight home care across Ontario from $40/hr. Awake overnight PSWs for seniors, dementia-related routines & help after a hospital stay. Timing confirmed when a caregiver accepts; no contracts.",
   headline: "Overnight Home Care Services in Ontario",
-  subheadline: "Awake, vetted personal support workers through the night — for fall prevention, dementia supervision, toileting, and family peace of mind. Book a verified overnight PSW in under 2 minutes.",
+  subheadline: "Awake, vetted personal support workers through the night — for fall-risk awareness, dementia supervision, toileting, and family peace of mind. Book a verified overnight PSW online.",
   breadcrumbTrail: [
     { name: "Home Care Services", url: "/home-care-services" },
     { name: "Overnight Home Care", url: "/overnight-home-care" },
@@ -143,11 +142,11 @@ const config: HighConvertPageConfig = {
   extraContent: <ExtraContent />,
   faqs: [
     { question: "What is overnight home care and how is it different from 24-hour care?", answer: "Overnight home care places one awake PSW in the home for an 8–12 hour night shift (typically 9 PM – 7 AM). 24-hour care uses rotating awake PSWs across the full day. Overnight is ideal when daytime is manageable but nights are unsafe." },
-    { question: "How much does overnight home care cost in Ontario?", answer: "Overnight home care through PSW Direct starts at $40/hr — the same as our daytime rate, with no nighttime surcharge. A 10-hour overnight shift runs about $400, significantly less than agency overnight rates of $450–$550." },
+    { question: "How much does overnight home care cost in Ontario?", answer: "Overnight home care through PSW Direct starts at $40/hr — the same as our daytime rate, with no nighttime surcharge. A 10-hour overnight shift is $400 before any applicable tax, and the total is shown before you submit." },
     { question: "Will the PSW stay awake all night?", answer: "Yes. Our overnight caregivers are awake-overnight by default. They monitor safety, respond to call bells, assist with bathroom visits, redirect dementia wandering, and document the entire shift." },
     { question: "Can I book overnight home care for tonight?", answer: "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
-    { question: "Do you offer overnight care for dementia and Alzheimer's?", answer: "Yes. Many of our PSWs are experienced with overnight dementia care including sundowning, wandering supervision, calm redirection, and fall prevention through the night." },
-    { question: "Can I book the same overnight caregiver every night?", answer: "Yes. You can request a specific PSW for recurring overnight shifts to maintain continuity, which is especially valuable for dementia and palliative clients." },
+    { question: "Do you offer overnight care for dementia and Alzheimer's?", answer: "Yes. Many of our PSWs are experienced with overnight dementia care including sundowning, wandering supervision, and calm redirection through the night, confirmed after a caregiver accepts." },
+    { question: "Can I book the same overnight caregiver every night?", answer: "Yes. You can request a specific PSW for recurring overnight shifts to maintain continuity for continuity; that caregiver must accept each shift." },
   ],
 };
 

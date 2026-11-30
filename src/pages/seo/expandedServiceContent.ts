@@ -12,7 +12,7 @@ export interface ExpandedServiceContent {
   faqs: { question: string; answer: string }[];
 }
 
-const CONTACT_LINE = "Book online in under 2 minutes or call our care team, no contracts, no agency markup.";
+const CONTACT_LINE = "Request Care Online or call our care team, no contracts, no agency markup.";
 
 export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = {
   "companion-care": {
@@ -130,9 +130,9 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
   "stroke-recovery-care": {
     label: "Stroke Recovery Care",
     category: "recovery",
-    heroDesc: "Support recovery at home after a stroke. Vetted PSWs assist with mobility, personal care and daily routines during rehabilitation.",
-    intro: "The weeks after a stroke are critical. In-home stroke recovery care helps clients regain independence safely while preventing setbacks like falls and pressure sores.",
-    detail: "Our PSWs work alongside your rehab team, encourage prescribed exercises, and provide the physical assistance and supervision families cannot always manage alone.",
+    heroDesc: "Support recovery at home after a stroke. Vetted PSWs assist with mobility, personal care and daily routines alongside the plan from your rehab team (non-clinical).",
+    intro: "The weeks after a stroke are critical. In-home stroke recovery care supports daily routines and comfort while your clinical team leads recovery. Outcomes are not guaranteed.",
+    detail: "Our PSWs follow the routines set by your rehab team, can encourage exercises the team has prescribed, and provide the physical assistance and supervision families cannot always manage alone.",
     bullets: [
       "Safe transfers and mobility support",
       "Encouragement of prescribed rehab exercises",
@@ -206,7 +206,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
   "bathing-assistance": {
     label: "Bathing Assistance",
     category: "personal-care",
-    heroDesc: "Safe, dignified bathing assistance from vetted PSWs. Prevent falls, protect skin health and preserve independence.",
+    heroDesc: "Safe, dignified bathing assistance from vetted PSWs. Support safer routines, comfort and independence.",
     intro: "Bathing is one of the highest-risk activities in the home for older adults. Trained bathing assistance reduces falls while preserving dignity and comfort.",
     detail: "Our PSWs help with showers, tub baths, sponge baths and hair washing — using safe transfer techniques and honouring the client's preferences.",
     bullets: [
@@ -348,7 +348,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     ],
     faqs: [
       { question: "How is this different from a nursing home?", answer: "Your loved one stays in their own home, keeps their routine and only pays for the hours they actually need." },
-      { question: "Can support increase later if needed?", answer: "Yes — most families start light and add hours as needs change. Full 24-hour care is available when required." },
+      { question: "Can support increase later if needed?", answer: "Yes — most families start light and add hours as needs change. Longer or overnight visits can be requested; each is confirmed only after a caregiver accepts." },
     ],
   },
   "private-caregiver": {
@@ -372,7 +372,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
   "hire-a-caregiver": {
     label: "Hire a Caregiver",
     category: "hire",
-    heroDesc: "Hire a vetted caregiver online in minutes. No contracts, no agency markup, from $40/hr.",
+    heroDesc: "Request a vetted caregiver online. No contracts; $40/hour in two-hour increments, confirmed after a caregiver accepts.",
     intro: "Hiring a caregiver used to mean weeks of agency intake, contracts and long minimums. PSW Direct makes it a two-minute booking.",
     detail: "Select your service, choose your schedule and a visit is confirmed once a vetted PSW in your area accepts.",
     bullets: [
@@ -735,7 +735,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
   "live-in-care": {
     label: "Live-In Care",
     category: "aging",
-    heroDesc: "Live-in care with a dedicated PSW who provides around-the-clock support in the client's home — safety, personal care and companionship, 24/7.",
+    heroDesc: "Live-in care requests for a PSW to support personal care and companionship in the client's home; arrangements are confirmed only after a suitable caregiver accepts.",
     intro: "Live-in care places a dedicated personal support worker in the client's home so support is available around the clock. It's the closest alternative to a retirement home while keeping the senior in their own environment.",
     detail: "Live-in schedules typically rotate between two or three PSWs so no single caregiver is on shift more than a safe number of hours. Clients get consistency; PSWs get sustainable rest.",
     bullets: [
@@ -807,8 +807,8 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
       "Caregiver acceptance confirmed during booking",
     ],
     faqs: [
-      { question: "How do I hire a caregiver?", answer: "Book online in under 2 minutes — enter your address, choose a schedule, and a visit is confirmed once a suitable vetted PSW accepts." },
-      { question: "Do caregivers sign a contract?", answer: "No contracts are required. Book by the hour with same-day cancellations up to 4 hours before the shift." },
+      { question: "How do I hire a caregiver?", answer: "Request Care Online — enter your address, choose a schedule, and a visit is confirmed once a suitable vetted PSW accepts." },
+      { question: "Do caregivers sign a contract?", answer: "No contracts are required. Book by the hour. All cancellations are non-refundable." },
       { question: "Can I choose my caregiver?", answer: "Yes — after your first booking, request the same PSW for future visits whenever their schedule allows." },
     ],
   },
@@ -875,7 +875,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
   "medication-reminder-services": {
     label: "Medication Reminder Services",
     category: "aging",
-    heroDesc: "Medication reminder services — timely prompts, safe hydration and observation from vetted PSWs. Reduce missed doses and hospitalisations.",
+    heroDesc: "Medication reminder services — timely prompts, safe hydration and observation from vetted PSWs. Reminders support routines; they do not replace pharmacist or clinician direction.",
     intro: "Medication reminders are one of the highest-impact forms of home care. Missed or doubled doses are a leading cause of avoidable hospitalisation among seniors. Our PSWs prompt, observe and document — safely and consistently.",
     detail: "PSWs do not administer medications. They remind, verify the client took the correct dose from a properly labelled blister pack or dispenser, and report any concerns immediately.",
     bullets: [
@@ -937,7 +937,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     category: "aging",
     heroDesc: "Transportation assistance for seniors — safe escorts to appointments, groceries and community outings, with a PSW at your side.",
     intro: "Transportation assistance keeps seniors mobile and connected. Our PSWs accompany clients to medical appointments, therapy, groceries, banking and social events — safely and reliably.",
-    detail: "PSWs accompany clients in the client's own vehicle (with a family driver) or in an accessible taxi/rideshare. For dedicated medical transport with our own drivers, see our Medical Escort service.",
+    detail: "PSWs accompany clients in the client's own vehicle (with a family driver) or in an accessible taxi/rideshare. Transportation is included only when that option is selected and confirmed; PSW Direct does not provide medical transport.",
     bullets: [
       "Escort to and from medical appointments",
       "Support during the appointment (note-taking, questions)",
@@ -947,7 +947,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
       "Waiting-room company",
     ],
     faqs: [
-      { question: "Do PSWs drive the client's car?", answer: "PSWs typically do not drive client vehicles. For dedicated door-to-door transport, book our Medical Escort service which includes an insured driver." },
+      { question: "Do PSWs drive the client's car?", answer: "PSWs typically do not drive client vehicles. For dedicated door-to-door transport, book our Doctor Escort service which includes an insured driver." },
       { question: "Can a PSW stay through the appointment?", answer: "Yes — the PSW waits with the client, takes notes and helps communicate with the clinician." },
       { question: "How long are transport visits?", answer: "Most transport shifts run 2-4 hours to cover travel plus the appointment." },
     ],
@@ -988,7 +988,7 @@ export const EXPANDED_SERVICE_CONTENT: Record<string, ExpandedServiceContent> = 
     ],
     faqs: [
       { question: "Do PSWs use mechanical lifts?", answer: "Yes — where the equipment is present and the PSW is trained on it. Share the equipment in the home at booking so we match a trained caregiver." },
-      { question: "Can PSWs help after a fall?", answer: "Yes — with a doctor's guidance, PSWs help with post-fall mobility, safe transfers and fall-prevention adjustments. If a fall causes injury, always call 911 first." },
+      { question: "Can PSWs help after a fall?", answer: "Yes — with a doctor's guidance, PSWs can help with mobility, safe transfers and fall-risk awareness; they cannot guarantee falls will not happen. If a fall causes injury, always call 911 first." },
       { question: "Can mobility assistance be booked short-term?", answer: "Yes — many families book it for the first few weeks after surgery or a hospital stay, then taper off." },
     ],
   },

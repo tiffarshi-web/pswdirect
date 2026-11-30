@@ -28,9 +28,9 @@ const description = "Find affordable home care across Ontario. PSW Direct connec
 
 const faqItems = [
   { q: "What is home care?", a: "Private home care is personalized in-home support provided by a personal support worker (PSW) or caregiver, hired directly rather than through a traditional agency. PSW Direct connects families with vetted caregivers across Ontario starting at $40/hr." },
-  { q: "How much does home care cost in Ontario?", a: "Private home care through PSW Direct starts at $40 per hour — nearly half the cost of traditional agencies which charge $55+. There are no contracts, sign-up fees, or hidden charges." },
+  { q: "How much does home care cost in Ontario?", a: "Private home care through PSW Direct is $40 per hour, booked in two-hour increments. There are no contracts or sign-up fees; cancellations are non-refundable." },
   { q: "Can I hire a private caregiver in Ontario?", a: "Yes. PSW Direct allows families across Ontario to hire a vetted, credential-verified personal support worker directly. All caregivers are police-checked and certified." },
-  { q: "Is private nursing care at home available?", a: "PSW Direct provides personal support workers for non-medical in-home care including personal hygiene, mobility support, meal prep, medication reminders, companionship, and post-surgery recovery." },
+  { q: "Is Private Home Care available?", a: "PSW Direct provides personal support workers for non-medical in-home care including personal hygiene, mobility support, meal prep, medication reminders, companionship, and post-surgery recovery." },
 ];
 
 const PrivateHomeCareOntarioPage = () => {
@@ -48,7 +48,7 @@ const PrivateHomeCareOntarioPage = () => {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "PSW Direct",
-    description: "Private home care services across Ontario. Vetted personal support workers for seniors, in-home caregivers, and private nursing care at home.",
+    description: "Private home care services across Ontario. Vetted personal support workers for seniors, in-home caregivers, and Private Home Care.",
     url: SITE_URL,
     telephone: "+1-249-288-4787",
     priceRange: "$40-$50",
@@ -64,7 +64,7 @@ const PrivateHomeCareOntarioPage = () => {
     url: canonicalUrl,
     telephone: "+1-249-288-4787",
     priceRange: "$40-$50",
-    serviceType: ["Private Home Care", "Personal Support Worker", "In-Home Caregiver", "Private Nursing Care at Home", "Senior Home Care"],
+    serviceType: ["Private Home Care", "Personal Support Worker", "In-Home Caregiver", "Private Home Care", "Senior Home Care"],
     areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
     provider: localBusinessJsonLd,
   };
@@ -122,7 +122,7 @@ const PrivateHomeCareOntarioPage = () => {
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
             PSW Direct connects Ontario families with vetted personal support workers and private caregivers
             for affordable, flexible home care services. Whether you need a private caregiver for a few hours
-            or full-time private nursing care at home, we make it simple — starting at $40/hr with no contracts.
+            or full-time Private Home Care, we make it simple — starting at $40/hr with no contracts.
           </p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">
@@ -146,7 +146,7 @@ const PrivateHomeCareOntarioPage = () => {
               <div className="bg-card rounded-xl p-6 border border-border text-center">
                 <Clock className="w-8 h-8 text-primary mx-auto mb-3" />
                 <h3 className="font-semibold text-foreground mb-2">Flexible Scheduling</h3>
-                <p className="text-sm text-muted-foreground">Book home care by the hour. No long-term contracts, no minimum commitments. Cancel anytime.</p>
+                <p className="text-sm text-muted-foreground">Book home care by the hour. No long-term contracts, no minimum commitments. Cancellations are non-refundable.</p>
               </div>
               <div className="bg-card rounded-xl p-6 border border-border text-center">
                 <Globe className="w-8 h-8 text-primary mx-auto mb-3" />
@@ -157,8 +157,7 @@ const PrivateHomeCareOntarioPage = () => {
             <div className="text-center mt-6">
               <p className="text-muted-foreground leading-relaxed max-w-3xl mx-auto">
                 Private home care through PSW Direct eliminates the overhead of traditional agencies.
-                Families across Ontario can hire a personal support worker online starting at $40 per hour —
-                compared to $55+ at conventional home care agencies. Our in-home caregivers provide
+                Families across Ontario can hire a personal support worker online starting at $40 per hour. Our in-home caregivers provide
                 companionship, personal hygiene assistance, meal preparation, mobility support, medication
                 reminders, post-hospital recovery care, overnight supervision, and doctor escort services.
               </p>
@@ -259,7 +258,7 @@ const PrivateHomeCareOntarioPage = () => {
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
-                <p className="text-muted-foreground text-sm">Private Home Care — agencies charge $55+</p>
+                <p className="text-muted-foreground text-sm">Private Home Care, booked in two-hour increments</p>
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
@@ -267,7 +266,7 @@ const PrivateHomeCareOntarioPage = () => {
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">No Contract</p>
-                <p className="text-muted-foreground text-sm">Book by the hour, cancel anytime</p>
+                <p className="text-muted-foreground text-sm">Book by the hour; cancellations are non-refundable</p>
               </div>
             </div>
           </div>
@@ -298,7 +297,7 @@ const PrivateHomeCareOntarioPage = () => {
         {/* CTA */}
         <section className="px-4 py-12 text-center">
           <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Hire a Private Caregiver?</h2>
-          <p className="text-muted-foreground mb-6">Book a vetted personal support worker in minutes — no agency fees, no contracts.</p>
+          <p className="text-muted-foreground mb-6">Request a vetted personal support worker online; visits are confirmed only after a caregiver accepts — no agency fees, no contracts.</p>
           <a href="https://pswdirect.ca/">
             <Button size="lg" className="text-lg px-8 py-6">Book Now — Starting at $40/hr</Button>
           </a>

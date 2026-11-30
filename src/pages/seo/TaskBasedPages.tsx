@@ -19,9 +19,9 @@ const configs: Record<string, HighConvertPageConfig> = {
   },
   "senior-transportation-services": {
     slug: "senior-transportation-services",
-    title: "Senior Transportation Services Ontario | Medical Escorts | PSW Direct",
-    description: "Senior transportation and medical escort services in Ontario. Vetted PSWs drive and accompany seniors to doctor appointments, hospitals, and errands. From $50/hr.",
-    headline: "Senior Transportation & Medical Escort Services",
+    title: "Senior Transportation Services Ontario | Doctor Escorts | PSW Direct",
+    description: "Doctor appointment escort services in Ontario. Vetted PSWs accompany seniors to doctor appointments; transportation only when selected and confirmed. Doctor escort $50/hour plus HST.",
+    headline: "Senior Appointment Escort Services",
     subheadline: "Getting to appointments shouldn't be a barrier to health care. PSW Direct provides vetted personal support workers who drive, accompany, and assist seniors with medical appointments, hospital visits, and essential errands.",
     breadcrumbTrail: [
       { name: "Home Care", url: "/home-care" },
@@ -35,17 +35,17 @@ const configs: Record<string, HighConvertPageConfig> = {
   },
   "doctor-appointment-assistance": {
     slug: "doctor-appointment-assistance",
-    title: "Doctor Appointment Assistance | Medical Escort Ontario | PSW Direct",
-    description: "Doctor appointment assistance and medical escort services in Ontario. A vetted PSW accompanies your loved one to appointments and provides door-to-door support. From $50/hr.",
+    title: "Doctor Appointment Assistance | Doctor Escort Ontario | PSW Direct",
+    description: "Doctor appointment assistance and escort services in Ontario. A vetted PSW accompanies your loved one to appointments and provides door-to-door support. From $50/hr.",
     headline: "Doctor Appointment Assistance in Ontario",
-    subheadline: "Never miss an appointment again. PSW Direct provides door-to-door medical escort — a vetted PSW drives your loved one, stays during the visit, and ensures they get home safely.",
+    subheadline: "Never miss an appointment again. PSW Direct provides door-to-door doctor escort — a vetted PSW drives your loved one, stays during the visit, and ensures they get home safely.",
     breadcrumbTrail: [
       { name: "Home Care", url: "/home-care" },
       { name: "Doctor Appointment Assistance", url: "/doctor-appointment-assistance" },
     ],
     faqs: [
       { question: "What does doctor appointment assistance include?", answer: "A PSW picks up your loved one, drives them to the appointment, assists with check-in and mobility, stays during the visit, takes notes, and provides safe transport home." },
-      { question: "How far in advance should I book?", answer: "We recommend booking at least 24 hours in advance for medical escorts, short-notice requests are not guaranteed and are confirmed when a caregiver accepts." },
+      { question: "How far in advance should I book?", answer: "We recommend booking at least 24 hours in advance for doctor escorts, short-notice requests are not guaranteed and are confirmed when a caregiver accepts." },
       { question: "Can the PSW communicate with the doctor?", answer: "Yes. With your consent, the PSW can relay information to medical staff, take notes on instructions, and report back to family members after the appointment." },
     ],
   },

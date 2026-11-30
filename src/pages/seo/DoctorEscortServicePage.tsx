@@ -2,10 +2,10 @@ import HighConvertLandingPage, { type HighConvertPageConfig } from "./HighConver
 
 const config: HighConvertPageConfig = {
   slug: "doctor-escort-service",
-  title: "Doctor Escort Service in Ontario | PSW Medical Escort from $50/hr | PSW Direct",
+  title: "Doctor Escort Service in Ontario | PSW Escort $50/hr plus HST | PSW Direct",
   description: "Doctor escort service across Ontario. A vetted PSW transports your loved one to medical appointments, waits, and brings them home safely. $50/hour plus applicable HST — book online.",
   headline: "Doctor Escort Service Across Ontario",
-  subheadline: "A vetted personal support worker accompanies your loved one to doctor appointments — pickup, transport, waiting, and safe return home. Book in under 2 minutes.",
+  subheadline: "A vetted personal support worker accompanies your loved one to doctor appointments — check-in, waiting and the return trip in transport you arrange or select and confirm. Request care online; a visit is confirmed only after a suitable caregiver accepts.",
   breadcrumbTrail: [
     { name: "Home Care Services", url: "/home-care-services" },
     { name: "Doctor Escort Service", url: "/doctor-escort-service" },

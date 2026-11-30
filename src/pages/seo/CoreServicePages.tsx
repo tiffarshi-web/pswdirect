@@ -12,7 +12,7 @@ const configs: Record<string, HighConvertPageConfig> = {
     faqs: [
       { question: "What home care services do you offer?", answer: "PSW Direct provides personal care (bathing, dressing, grooming), companionship, meal preparation, medication reminders, mobility assistance, doctor escorts, and hospital discharge support." },
       { question: "How quickly can I get home care?", answer: "Submit a request online or by phone. Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
-      { question: "How much does home care cost?", answer: "Home care starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hr. No agency fees, no contracts, no hidden charges." },
+      { question: "How much does home care cost?", answer: "Home care starts at $40/hr for personal care and companionship. Doctor escort starts at $50/hour plus HST. No agency fees, no contracts, no hidden charges." },
     ],
   },
   "personal-support-worker": {

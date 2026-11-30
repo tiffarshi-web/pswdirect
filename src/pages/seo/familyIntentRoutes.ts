@@ -17,7 +17,7 @@ export const FAMILY_INTENT_CONFIGS: Record<string, HighConvertPageConfig> = {
     faqs: [
       { question: "What is a private caregiver?", answer: "A private caregiver is hired directly by the family rather than through a traditional agency. You pay less, the caregiver earns more, and you get better consistency of care." },
       { question: "How do I find a private caregiver near me?", answer: "Enter your address, choose a schedule and submit your request online. Coverage and caregiver acceptance are confirmed during booking. Timing is not guaranteed; a visit is confirmed only when a suitable caregiver accepts." },
-      { question: "How much does a private caregiver cost in Ontario?", answer: "Private caregivers on PSW Direct start at $40/hr — well below the $55+/hr typical of agencies. No hidden fees, no minimums." },
+      { question: "How much does a private caregiver cost in Ontario?", answer: "Private caregivers on PSW Direct start at $40/hr. No hidden fees, no minimums." },
       { question: "Are private caregivers safe?", answer: "Yes — every PSW on PSW Direct is credential-verified with police background checks and government ID. Shifts are GPS-tracked for extra safety." },
     ],
   },
@@ -60,7 +60,7 @@ export const FAMILY_INTENT_CONFIGS: Record<string, HighConvertPageConfig> = {
     title: "Help for Mom at Home | Home Care & PSW Support in Ontario | PSW Direct",
     description: "Get help for mom at home from vetted PSWs. Personal care, meals, companionship and safety support. From $40/hr; timing confirmed when a caregiver accepts.",
     headline: "Help for Mom, in the Home She Loves",
-    subheadline: "Bathing, meals, companionship and safety supervision — from a vetted PSW you can trust. Book online in minutes.",
+    subheadline: "Bathing, meals, companionship and safety supervision — from a vetted PSW you can trust. Request care online.",
     breadcrumbTrail: [
       { name: "Home Care Ontario", url: "/home-care-ontario" },
       { name: "Help for Mom at Home", url: "/help-for-mom-at-home" },

@@ -31,7 +31,7 @@ const META_DESC =
   "Book private home care in Toronto with no contracts. Verified PSWs for senior care, companionship, post-surgery recovery & more — starting at $40/hr.";
 
 const faqs = [
-  { question: "How much does home care cost in Toronto?", answer: "Home care through PSW Direct in Toronto starts at $40/hr — about half the cost of traditional agencies ($55+). No contracts, no hidden fees." },
+  { question: "How much does home care cost in Toronto?", answer: "Home care through PSW Direct in Toronto is $40/hour, booked in two-hour increments. No long-term contract; cancellations are non-refundable." },
   { question: "What home care services are available in Toronto?", answer: "PSW Direct offers personal care, companionship, mobility support, meal preparation, medication reminders, post-hospital care, overnight care, and 24-hour home care across Toronto, North York, Scarborough, and Etobicoke." },
   { question: "Can I book same-day home care in Toronto?", answer: "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
   { question: "How do I book home care in Toronto?", answer: "Visit pswdirect.ca, select your service, choose a time, and submit your request. The visit is confirmed once a vetted PSW in Toronto accepts." },
@@ -45,12 +45,12 @@ const services = [
   { icon: ChefHat, title: "Meal Preparation", desc: "Nutritious meal planning and cooking tailored to dietary needs and cultural preferences." },
   { icon: Pill, title: "Medication Reminders", desc: "Timely medication prompts to keep health routines on track — with documentation for family peace of mind." },
   { icon: Move, title: "Mobility Assistance", desc: "Safe transfers, walking support, fall prevention, and wheelchair assistance throughout the home." },
-  { icon: Stethoscope, title: "Post-Surgery Care", desc: "Recovery support after surgery including wound monitoring, medication management, and gradual mobility rebuilding." },
+  { icon: Stethoscope, title: "Post-Surgery Care", desc: "Recovery support after surgery including medication reminders, mobility help and daily routines (non-clinical)." },
   { icon: Building2, title: "Hospital Discharge Support", desc: "Seamless transition from hospital to home with a PSW ready at discharge to help settle in safely." },
 ];
 
 const whyReasons = [
-  { icon: Zap, text: "Book in under 2 minutes" },
+  { icon: Zap, text: "Request Care Online" },
   { icon: Clock, text: "No long-term contracts" },
   { icon: Star, text: "Flexible hourly care" },
   { icon: Shield, text: "Verified & police-checked caregivers" },

@@ -25,7 +25,7 @@ const CANONICAL = `${SITE_URL}/personal-support-worker-near-me`;
 const TITLE =
   "Personal Support Worker Near Me | Find a PSW in Ontario | PSW Direct";
 const DESCRIPTION =
-  "Find a personal support worker near you in Ontario. PSW Direct connects families with vetted PSWs for in-home care from $40/hr. Book in under 2 minutes.";
+  "Find a personal support worker near you in Ontario. PSW Direct connects families with vetted PSWs for in-home care from $40/hr. Request care online; a visit is confirmed only after a suitable caregiver accepts.";
 
 const FAQS = [
   {
@@ -36,7 +36,7 @@ const FAQS = [
   {
     question: "Do I need a contract?",
     answer:
-      "No. All services are pay-as-you-go. Book by the hour, use the service when you need it, and cancel anytime — no long-term commitments.",
+      "No. All services are pay-as-you-go. Book by the hour, use the service when you need it; cancellations are non-refundable — no long-term commitments.",
   },
   {
     question: "Are PSWs qualified?",
@@ -150,7 +150,7 @@ const PersonalSupportWorkerNearMePage = () => {
             Personal Support Worker Near Me · Ontario
           </div>
           <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
-            Find a Personal Support Worker Near You — Book in Under 2 Minutes
+            Find a Personal Support Worker Near You — Request Care Online
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-6">
             Looking for a personal support worker near you? PSW Direct connects
@@ -158,7 +158,7 @@ const PersonalSupportWorkerNearMePage = () => {
           </p>
           <p className="text-base text-foreground font-medium mb-8">
             Starting at $40/hour · No contracts · Book
-            in under 2 minutes
+            online
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/">
@@ -371,7 +371,7 @@ const PersonalSupportWorkerNearMePage = () => {
             ))}
           </div>
           <p className="text-sm text-muted-foreground text-center mt-6">
-            That's it—no calls, no waiting.
+            Your visit is confirmed only after a suitable caregiver accepts.
           </p>
         </section>
 
@@ -399,8 +399,8 @@ const PersonalSupportWorkerNearMePage = () => {
             Book a Personal Support Worker Near You Today
           </h2>
           <p className="text-muted-foreground mb-8">
-            Getting help at home shouldn't be complicated. Book your PSW in
-            under 2 minutes and get the support you need—fast.
+            Getting help at home shouldn't be complicated. Submit a request online;
+            your visit is confirmed only after a suitable caregiver accepts.
           </p>
           <Link to="/">
             <Button size="lg" className="text-lg px-8 py-6">

@@ -13,9 +13,9 @@ const description = "Find trusted senior care near you in Ontario. PSW Direct co
 
 const faqs = [
   { question: "How do I find senior care near me?", answer: "PSW Direct connects Ontario families with vetted personal support workers who specialize in senior care. Visit PSWDIRECT.CA to find caregivers in your area — no contracts required." },
-  { question: "How much does senior home care cost?", answer: "Senior home care through PSW Direct starts at $40/hr. Traditional agencies charge $55+. No hidden fees or long-term commitments." },
+  { question: "How much does senior home care cost?", answer: "Senior home care through PSW Direct starts at $40/hr. No hidden fees or long-term commitments." },
   { question: "What does a senior caregiver do?", answer: "Senior caregivers provide companionship, personal care, mobility support, medication reminders, meal preparation, and accompaniment to medical appointments." },
-  { question: "Can I hire a private caregiver for my elderly parent?", answer: "Yes. PSW Direct lets you hire vetted, credential-verified caregivers directly — no agency middleman. Book online in minutes." },
+  { question: "Can I hire a private caregiver for my elderly parent?", answer: "Yes. PSW Direct lets you hire vetted, credential-verified caregivers directly — no agency middleman. Request care online." },
 ];
 
 const topCities = SEO_CITIES.slice(0, 25);

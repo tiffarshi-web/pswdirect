@@ -53,7 +53,7 @@ const HOME_CARE: SemanticCluster = {
     { term: "Hospital discharge", desc: "help getting home and settled after an ER visit, surgery or inpatient stay, when a caregiver accepts the request ($50/hour plus applicable HST).", href: "/services/hospital-discharge" },
     { term: "Doctor escort", desc: "accompaniment to appointments, including note-taking and communication back to family." },
     { term: "Overnight care", desc: "an awake PSW through the night for wandering, incontinence or medication timing.", href: "/services/overnight-care" },
-    { term: "24-hour care", desc: "continuous coverage using rotating PSWs when someone cannot safely be left alone." },
+    { term: "24-hour care", desc: "a request for several PSW shifts; each shift is confirmed only after a caregiver accepts." },
   ],
   closing:
     "Because these needs overlap, PSW Direct treats them as one service — home care — and matches a PSW whose training and experience already cover the specific combination a family needs.",
@@ -87,7 +87,7 @@ const POST_SURGERY: SemanticCluster = {
     { term: "Meal preparation", desc: "soft, nutrient-dense meals that respect post-op restrictions." },
     { term: "Fall prevention", desc: "removing hazards, adding lighting cues and staying within arm's reach on transfers." },
     { term: "Companionship", desc: "presence and reassurance while pain and fatigue peak in the first 72 hours." },
-    { term: "Rehabilitation", desc: "reinforcement of physiotherapy exercises between formal PT visits." },
+    { term: "Rehabilitation", desc: "non-clinical encouragement of exercises your physiotherapist has prescribed." },
   ],
   closing:
     "PSWs supporting post-surgery clients typically layer several of these tasks in a single shift, which is why we scope visits by need rather than by strict category.",
@@ -142,7 +142,7 @@ const RESPITE: SemanticCluster = {
     { term: "Medication reminders", desc: "on-time prompts so a break doesn't disrupt the medication plan." },
     { term: "Dementia support", desc: "familiar cues and structured routine for clients living with cognitive change." },
     { term: "Overnight care", desc: "an awake PSW so the primary caregiver can sleep through the night." },
-    { term: "24-hour care", desc: "continuous coverage across weekends or vacations." },
+    { term: "24-hour care", desc: "extended shift requests over weekends or vacations, each confirmed after a caregiver accepts." },
   ],
   closing:
     "Respite bookings can be one-off, weekly, or block bookings around a caregiver's own health appointments and travel.",
@@ -163,7 +163,7 @@ const OVERNIGHT: SemanticCluster = {
     "Overnight care isn't sleeping in the guest room. An overnight PSW is awake, positioned nearby, and available for toileting, repositioning, medication timing and any wandering or confusion that comes up between dusk and dawn.",
   concepts: [
     { term: "Awake overnight care", desc: "the PSW stays awake for the duration of the shift." },
-    { term: "24-hour care", desc: "rotating PSWs across a 24-hour window when someone cannot be left alone." },
+    { term: "24-hour care", desc: "requests for several shifts across a day; continuous coverage is not guaranteed." },
     { term: "Dementia support", desc: "calm reorientation for sundowning and nighttime confusion." },
     { term: "Fall prevention", desc: "supervised bathroom trips and safe transfers during the night." },
     { term: "Medication reminders", desc: "night-time doses given on schedule." },
@@ -194,7 +194,7 @@ const HOSPITAL_DISCHARGE: SemanticCluster = {
     { term: "Medication reminders", desc: "new prescription schedules reinforced from day one." },
     { term: "Meal preparation", desc: "soft, appropriate meals that match discharge instructions." },
     { term: "Fall prevention", desc: "removing hazards in the return-home environment." },
-    { term: "Rehabilitation", desc: "supporting home-based physiotherapy exercises." },
+    { term: "Rehabilitation", desc: "non-clinical encouragement of home exercises your physiotherapist has prescribed." },
     { term: "Doctor escort", desc: "getting to the first follow-up appointment safely." },
   ],
   closing:
@@ -246,7 +246,7 @@ const PALLIATIVE: SemanticCluster = {
     { term: "Companionship", desc: "quiet presence, familiar music, hand-holding." },
     { term: "Medication reminders", desc: "supporting the schedule set by the palliative team." },
     { term: "Overnight care", desc: "continuous presence overnight so family can rest." },
-    { term: "24-hour care", desc: "rotating PSWs so someone is always in the room." },
+    { term: "24-hour care", desc: "a request for several PSW shifts; each is confirmed only after a caregiver accepts." },
     { term: "Respite", desc: "planned relief for the primary family caregiver." },
     { term: "Hospital discharge", desc: "smooth transition home from a palliative unit or hospice." },
   ],
