@@ -1323,7 +1323,7 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
             </button>
 
             <p className="text-center text-xs sm:text-sm text-white/40 pt-2">
-              ⚡ Book care in under 2 minutes · No contracts · Cancellations are non-refundable.
+              ⚡ Submit your care request online · No contracts · Cancellations are non-refundable.
             </p>
           </CardContent>
         </Card>
