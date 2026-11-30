@@ -71,9 +71,8 @@ const ExtraContent = () => (
 
     <h2 className="text-2xl md:text-3xl font-bold mb-4">Why Choose PSW Direct for Private Home Care in Ontario</h2>
     <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
-      Traditional home care agencies in Ontario charge $50–$60 per hour, lock families into multi-month
-      contracts, and pass only a fraction of that fee to the actual caregiver. PSW Direct rebuilt the
-      model from scratch so families pay less and PSWs earn more.
+      PSW Direct keeps pricing simple: home care is $40 per hour in two-hour increments, and doctor escort
+      and hospital discharge are $50 per hour plus HST, with no long-term contract.
     </p>
     <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
       <li><strong>by-request booking</strong> — request a vetted PSW online in under two minutes, 24/7.</li>

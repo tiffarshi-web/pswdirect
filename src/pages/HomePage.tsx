@@ -289,15 +289,18 @@ const HomePage = () => {
         <div className="flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
           <div className="bg-card rounded-xl p-5 shadow-card border border-border flex-1 min-w-[200px]">
             <h4 className="font-semibold text-foreground text-lg">Home Service</h4>
-            <p className="text-primary text-2xl font-bold mt-1">from $40</p>
+            <p className="text-primary text-2xl font-bold mt-1">$40/hour</p>
+            <p className="text-muted-foreground text-sm mt-1">in two-hour increments</p>
           </div>
           <div className="bg-card rounded-xl p-5 shadow-card border border-border flex-1 min-w-[200px]">
             <h4 className="font-semibold text-foreground text-lg">Doctor Escort</h4>
-            <p className="text-primary text-2xl font-bold mt-1">from $50</p>
+            <p className="text-primary text-2xl font-bold mt-1">$50/hour</p>
+            <p className="text-muted-foreground text-sm mt-1">plus HST</p>
           </div>
           <div className="bg-card rounded-xl p-5 shadow-card border border-border flex-1 min-w-[200px]">
             <h4 className="font-semibold text-foreground text-lg">Hospital Discharge</h4>
-            <p className="text-primary text-2xl font-bold mt-1">from $50</p>
+            <p className="text-primary text-2xl font-bold mt-1">$50/hour</p>
+            <p className="text-muted-foreground text-sm mt-1">plus HST</p>
           </div>
         </div>
       </div>
@@ -310,7 +313,7 @@ const HomePage = () => {
               Help with Everyday Life at Home
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Arrange personal care, companionship and daily living support for a parent, partner or loved one. Home care starts at $40 per hour; suitability, address coverage and the requested schedule must be confirmed.
+              Arrange personal care, companionship and daily living support for a parent, partner or loved one. Home care is $40 per hour in two-hour increments; suitability, address coverage and the requested schedule must be confirmed.
             </p>
           </div>
 
@@ -429,7 +432,7 @@ const HomePage = () => {
               </div>
               <h4 className="font-semibold text-foreground mb-2">Transparent & Affordable Pricing</h4>
               <p className="text-sm text-muted-foreground">
-                Traditional Toronto home care agencies often charge around $55 per hour. PSW Direct PSW services start at $40 per hour, with doctor escort visits from $50.
+                PSW Direct home care is $40 per hour in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST.
               </p>
             </div>
           </div>
@@ -459,7 +462,7 @@ const HomePage = () => {
           <p className="text-sm text-muted-foreground/70 leading-relaxed">
             Families searching for home care near me, private home care Ontario, senior home care,
             in-home care services, or elderly care at home trust PSW Direct for affordable, contract-free
-            personal support from $40/hr, subject to address coverage and caregiver acceptance.
+            personal support at $40/hour in two-hour increments, subject to address coverage and caregiver acceptance.
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-4">
             <Link to="/home-care-ontario" className="text-xs text-primary hover:underline">Home Care Services in Ontario</Link>

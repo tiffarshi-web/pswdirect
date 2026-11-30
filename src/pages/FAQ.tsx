@@ -18,7 +18,7 @@ const faqJsonLd = {
       "name": "How much does home care cost in Toronto and the GTA?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Traditional Toronto home care agencies often charge around $55 per hour, though rates vary depending on care level and provider. PSW Direct private home care starts at $40 per hour. Doctor escort services start at $50. PSW Direct's platform model reduces traditional agency overhead, allowing more affordable pricing. Rates vary by provider, care complexity, and service type."
+        "text": "Home care rates in Toronto vary by provider and care needs. PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST."
       }
     },
     {
@@ -34,7 +34,7 @@ const faqJsonLd = {
       "name": "Can insurance help pay for home care services?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Extended health benefits through employer plans may cover some home care costs. Long-term care insurance policies and disability policies can also help offset the expense of in-home caregiving in Ontario."
+        "text": "Possibly. Some extended health, long-term care or disability plans may reimburse part of home care costs, but reimbursement depends on your individual plan and is not guaranteed. Check with your insurer before booking."
       }
     },
     {
@@ -82,10 +82,10 @@ const FAQ = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Home Care & Personal Support Worker FAQ | Toronto, GTA & Ontario | PSW Direct</title>
-        <meta name="description" content="Learn about Toronto home care costs, PSW hourly rates, insurance coverage, doctor escort services, and affordable caregiver options across the GTA and Ontario. Home care starting at $50/hour." />
+        <meta name="description" content="Learn about Toronto home care costs, PSW hourly rates, insurance reimbursement questions, doctor escort services, and affordable caregiver options across the GTA and Ontario. Home care $40/hour in two-hour increments." />
         <link rel="canonical" href="https://pswdirect.ca/faq" />
         <meta property="og:title" content="Home Care & Personal Support Worker FAQ | Toronto, GTA & Ontario | PSW Direct" />
-        <meta property="og:description" content="Learn about Toronto home care costs, PSW hourly rates, insurance coverage, doctor escort services, and affordable caregiver options across the GTA and Ontario. Home care starting at $50/hour." />
+        <meta property="og:description" content="Learn about Toronto home care costs, PSW hourly rates, insurance reimbursement questions, doctor escort services, and affordable caregiver options across the GTA and Ontario. Home care $40/hour in two-hour increments." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://pswdirect.ca/faq" />
         
@@ -174,9 +174,7 @@ const FAQ = () => {
             coverage continues to expand as more verified caregivers join our network across the province.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            Toronto home care agencies typically charge around $55 per hour, though rates vary by provider and care 
-            complexity. PSW Direct private home care starts at just $40 per hour, and Doctor escort services start at $50. Our 
-            technology-driven platform eliminates traditional agency overhead, passing those savings directly to families.
+            Home care rates vary by provider and care needs. PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST.
           </p>
           <p className="text-foreground font-semibold text-lg">
             Book an affordable Personal Support Worker near you today.
@@ -191,14 +189,11 @@ const FAQ = () => {
               How much does home care cost in Toronto and the GTA?
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Traditional Toronto home care agencies often charge around $55 per hour for personal support worker services. 
-              However, the Toronto home care cost varies depending on the level of care required, the provider, and 
-              service type. PSW hourly rates in Toronto can range significantly between agencies.
+              Toronto home care cost varies depending on the level of care required, the provider, and 
+              service type.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              PSW Direct offers affordable home care in Toronto starting at $50 per hour. Doctor escort services start at 
-              $40. Our platform model connects clients directly with verified caregivers, reducing the overhead costs 
-              associated with traditional agencies and passing those savings on to families across Ontario.
+              PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST. You see the total before you submit a request.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               The personal support worker cost in Ontario depends on factors including care complexity, scheduling 
@@ -242,14 +237,12 @@ const FAQ = () => {
               Can insurance help pay for home care services?
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Yes—home care insurance in Ontario can significantly reduce out-of-pocket costs. Many employer-sponsored 
-              extended health benefit plans include coverage for caregiver insurance in Toronto and the GTA, which may 
-              reimburse a portion of personal support worker fees.
+              Possibly. Some employer-sponsored extended health plans may reimburse part of personal support worker 
+              fees, but reimbursement depends on your individual plan and is not guaranteed.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Long-term care insurance policies are specifically designed to cover extended caregiving needs, including 
-              in-home support. Disability insurance policies may also provide benefits that can be applied toward home 
-              care costs, depending on the terms of your coverage.
+              Long-term care or disability insurance policies may also help with in-home support, depending entirely on 
+              the terms of your coverage. Confirm eligibility with your insurer before booking.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               We recommend speaking with a licensed insurance advisor to understand your options. For professional 
