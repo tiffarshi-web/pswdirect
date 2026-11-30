@@ -35,7 +35,7 @@ const buildLocalIntro = (city: string, nearby: string[]): string => {
   const variation = getIntro(city, nearby);
   const nearbyPhrase =
     nearby.length > 0
-      ? `Requests are also accepted from ${nearby.slice(0, 4).join(", ")} and other surrounding ${city}-area communities, ; requests from these areas are reviewed for exact-address coverage.`
+      ? `We also accept requests from nearby communities; exact-address coverage is checked for each request.`
       : `Whether you live in central ${city} or one of its surrounding neighbourhoods, you can request a vetted personal support worker; timing is confirmed when a caregiver accepts.`;
   return `${variation} Every personal support worker (PSW) on our platform is credential-verified, police-checked, and reviewed before being approved on the platform. ${nearbyPhrase} From a few hours of companionship to non-clinical dementia-related daily support, you submit a request; exact-address coverage and care suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Overnight or extended shifts can be requested; each is confirmed separately and continuous coverage is not guaranteed. Home care is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit, and customer support is available 24/7.`;
 };
@@ -82,7 +82,7 @@ const defaultFaqs = (city?: string): { question: string; answer: string }[] => {
     },
     {
       question: "Do you accept insurance or veterans benefits?",
-      answer: "Some plans, including Veterans Affairs Canada (VAC) and private insurance, may reimburse eligible services. Coverage depends on your plan; you can add payer details during booking.",
+      answer: "Some plans, including Veterans Affairs Canada (VAC) and private insurance, may reimburse eligible services, but reimbursement is not guaranteed and depends on the insurer or program's approval. You can add payer details during booking.",
     },
     {
       question: `How much does home care cost in ${loc}?`,
