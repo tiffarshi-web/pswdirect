@@ -48,15 +48,15 @@ export const getCityFAQs = (city: string) => [
   },
   {
     question: `Can I book overnight PSW care in ${city}?`,
-    answer: `Yes, PSW Direct offers overnight care and 24-hour home care in ${city}. You can book a PSW for nighttime supervision, bathroom assistance, repositioning, and emergency response through our online platform.`,
+    answer: `You can request overnight or extended visits in ${city} for non-clinical help such as nighttime supervision, bathroom assistance and repositioning. Each shift must be confirmed by a suitable caregiver accepting it, and continuous coverage is not guaranteed. In an emergency, call 911.`,
   },
   {
-    question: `Is dementia care available 24 hours in ${city}?`,
-    answer: `Yes, PSW Direct provides 24-hour dementia care and Alzheimer's care in ${city}. Our trained PSWs offer structured routines, cognitive stimulation, safety monitoring, and compassionate personal care around the clock.`,
+    question: `Can I request extended dementia-related support in ${city}?`,
+    answer: `You can request non-clinical dementia-related daily support in ${city}, such as routines, companionship and personal care, including longer or overnight visits. Suitability is checked for each request, each shift is confirmed only after a caregiver accepts, and continuous coverage is not guaranteed. Customer support is available 24/7.`,
   },
   {
     question: `How do I book a Personal Support Worker in ${city}?`,
-    answer: `Booking a PSW in ${city} through PSW Direct is simple: 1) Visit PSWDIRECT.CA and post your care needs, 2) Get matched with a vetted PSW in your area, 3) Care begins at your scheduled time. No contracts required.`,
+    answer: `1) Visit PSWDIRECT.CA and submit a request with your exact ${city} address, care needs and preferred time, 2) we check address coverage and suitability, 3) your visit is confirmed only after a suitable caregiver accepts. No contracts required; cancellations are non-refundable.`,
   },
 ];
 
@@ -70,11 +70,11 @@ export const getServiceFAQs = (serviceLabel: string, city: string) => [
   },
   {
     question: `How much does ${serviceLabel.toLowerCase()} cost in ${city}?`,
-    answer: `${serviceLabel} through PSW Direct in ${city} starts at $40 per hour. There are no agency fees, contracts, or hidden charges. Visits are confirmed only after a suitable caregiver accepts.`,
+    answer: `Home care in ${city} is $40 per hour in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST. Your final total is shown before you submit. Availability is not guaranteed; a visit is confirmed only if a suitable caregiver accepts.`,
   },
   {
     question: `Can I book ${serviceLabel.toLowerCase()} for my parent in ${city}?`,
-    answer: `Yes, you can book ${serviceLabel.toLowerCase()} for a family member in ${city} through PSW Direct. Simply visit PSWDIRECT.CA, select "Someone Else," and provide the care details. All PSWs are vetted and police-checked.`,
+    answer: `Yes, you can request ${serviceLabel.toLowerCase()} for a family member in ${city} through PSW Direct. Simply visit PSWDIRECT.CA, select "Someone Else," and provide the care details. The visit is confirmed only after a suitable caregiver accepts. All PSWs are vetted and police-checked.`,
   },
 ];
 

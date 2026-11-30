@@ -147,7 +147,7 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
         body={[
           "Medical appointments are where language gaps do the most damage. A specialist speaks quickly, changes a medication, mentions a follow-up test — and an elder who nods politely walks out unsure what any of it meant. Our escorts accompany your parent from their front door to the clinic and back, keep the conversation clear, and write down instructions, prescriptions and follow-up dates for the family.",
           "Escorts cover family doctor visits, specialist consultations, dialysis, chemotherapy, cataract and day-surgery appointments, imaging, blood work and physiotherapy across Ontario. The caregiver waits during the appointment, helps with mobility and washrooms, and can pick up prescriptions on the way home when the family asks.",
-          "Doctor escort is $50/hour plus HST, and the visit is documented in the app so relatives can read exactly what the doctor said. Service is provided in Ontario, Canada only.",
+          "Doctor escort is $50/hour plus HST. Appointment accompaniment is non-clinical: the PSW provides companionship and practical support but does not interpret medical advice or record a clinical summary. Service is provided in Ontario, Canada only.",
         ]}
         related={[
           { to: "/doctor-escort-service", label: "Doctor escort service in Ontario" },
