@@ -35,7 +35,7 @@ const ExtraContent = () => (
       <li><strong>Seniors with dementia or Alzheimer's</strong> who experience sundowning, wandering, or sleep reversal.</li>
       <li><strong>Post-surgery and post-hospital patients</strong> who need help repositioning, toileting, or managing pain through the night.</li>
       <li><strong>Adults with mobility limitations</strong> — Parkinson's, stroke recovery, or advanced arthritis — who can't safely transfer alone.</li>
-      <li><strong>Palliative and end-of-life care</strong> situations where the family needs uninterrupted presence and dignity.</li>
+      <li><strong>Palliative and end-of-life care</strong> situations where the family wants to request non-clinical overnight presence (each shift confirmed separately; continuous coverage is not guaranteed).</li>
       <li><strong>Exhausted family caregivers</strong> who are burning out and simply need to sleep through the night, even just twice a week.</li>
     </ul>
 

@@ -142,11 +142,11 @@ const LocalAuthorityExtras = ({ city, serviceLabel, service: serviceKey }: Props
             {[
               {
                 t: "Tell us what you need",
-                b: `Book online in about two minutes or call our office. Share the address in ${city}, the type of support required, and preferred visit times. No long intake forms.`,
+                b: `Submit a request online or call our office. Share the address in ${city}, the type of support required, and preferred visit times. No long intake forms.`,
               },
               {
-                t: "We match a vetted PSW near you",
-                b: `PSW Direct dispatches from the closest available Personal Support Worker in the ${city} area. Every caregiver is verified with a valid PSW certificate, government-issued ID, and a recent police background check.`,
+                t: "Coverage checked, caregiver accepts",
+                b: `Address coverage and suitability in ${city} are checked, and the visit is confirmed only after a suitable Personal Support Worker accepts. Every caregiver is verified with a valid PSW certificate, government-issued ID, and a recent police background check.`,
               },
               {
                 t: "Care plan confirmed before the first visit",

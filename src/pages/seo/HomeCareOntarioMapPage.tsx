@@ -223,7 +223,7 @@ const HomeCareOntarioMapPage = () => (
         <div className="space-y-6">
           <div>
             <h3 className="font-semibold text-foreground mb-2">How fast can I book home care in Ontario?</h3>
-            <p className="text-muted-foreground">Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request. Simply book online and get matched with a vetted Personal Support Worker in minutes.</p>
+            <p className="text-muted-foreground">Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request. Submit a request online; address coverage and suitability are checked first. Customer support is available 24/7.</p>
           </div>
           <div>
             <h3 className="font-semibold text-foreground mb-2">Is home care available in my city?</h3>

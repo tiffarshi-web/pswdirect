@@ -92,7 +92,7 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
     extraContent: <HubExtra />,
     faqs: [
       { question: "Does PSW Direct provide care in Islamabad, Pakistan?", answer: "No. PSW Direct is an Ontario, Canada platform. These pages are for Ontario families with roots in Islamabad who want Urdu- or Punjabi-speaking caregivers here in Ontario." },
-      { question: "Can I request an Urdu-speaking caregiver?", answer: "Yes. Language preference is part of booking, and we match Urdu- and Punjabi-speaking personal support workers wherever they are available in your area." },
+      { question: "Can I request an Urdu-speaking caregiver?", answer: "Yes. Language preference is part of booking, and an Urdu- or Punjabi-speaking caregiver is confirmed only if a suitable caregiver who speaks the language accepts." },
       { question: "Will the caregiver prepare halal meals?", answer: "Yes. Many of our caregivers routinely prepare halal meals and follow the kitchen rules your family sets, including separate utensils and cookware." },
       { question: "Can I ask for a female caregiver for my mother?", answer: "Yes. Same-gender personal care is a standard request and you can specify it when you book." },
       { question: "How much does culturally matched home care cost?", answer: "Personal care starts at $40/hr and doctor escorts at $50/hour plus HST. There are no contracts, agency minimums or hidden fees." },

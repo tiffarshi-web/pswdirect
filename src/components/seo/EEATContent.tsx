@@ -231,10 +231,10 @@ const EEATContent = ({ city, serviceLabel, canonicalUrl }: Props) => {
             transfers — is visible before care starts, not after.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            Where a booking calls for a Registered Nurse (RN) or Registered
-            Practical Nurse (RPN) — for example, medication administration or
-            wound care — we match a nurse whose current registration is
-            verified on the College of Nurses of Ontario public register.
+            PSW Direct home care is non-clinical. Nursing tasks such as
+            medication administration or wound care are not part of PSW
+            visits and should be arranged with a regulated health
+            professional.
           </p>
         </div>
       </section>

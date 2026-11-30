@@ -75,7 +75,7 @@ const ExtraContent = () => (
       and hospital discharge are $50 per hour plus HST, with no long-term contract.
     </p>
     <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
-      <li><strong>by-request booking</strong> — request a vetted PSW online in under two minutes, 24/7.</li>
+      <li><strong>by-request booking</strong> — submit a request online any time; 24/7 customer support, with visits confirmed only after a suitable caregiver accepts.</li>
       <li><strong>Affordable, transparent pricing</strong> — personal care from $40/hour, doctor escort $50/hour plus HST. No agency markup. No setup fees.</li>
       <li><strong>No contracts, ever</strong> — book one visit or a recurring weekly schedule. Cancellations are non-refundable.</li>
       <li><strong>Fully vetted PSWs</strong> — every worker is credential-verified, ID-checked, and police-background-checked before activation.</li>
@@ -100,11 +100,10 @@ const ExtraContent = () => (
 
     <h2 className="text-2xl md:text-3xl font-bold mb-4">How to Book Home Care Services</h2>
     <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-      Booking takes about two minutes. Tell us who the care is for, choose your service type, pick a
-      start time, and add any special instructions. A vetted PSW in your area will accept the job —
-      typically once a suitable caregiver accepts — and you'll receive their name, photo, and arrival ETA. Care begins at
-      the scheduled time, and you only pay for the hours actually worked. It's the simplest way to
-      arrange dignified, professional in-home care anywhere in Ontario.
+      Tell us who the care is for, choose your service type, pick a requested
+      start time, and add any special instructions. Address coverage and suitability are checked, and the
+      visit is confirmed only after a suitable caregiver accepts. Your total is shown before you submit;
+      customer support is available 24/7.
     </p>
 
     <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8 mb-2">

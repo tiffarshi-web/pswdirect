@@ -8,7 +8,7 @@ import { Clock } from "lucide-react";
 
 const recentActivityPhrases = [
   "Recently served clients",
-  "Families recently matched with caregivers",
+  "Families recently submitted care requests",
   "Home care bookings completed",
   "Clients connected with PSWs",
 ];
