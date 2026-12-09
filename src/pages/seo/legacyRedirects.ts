@@ -45,6 +45,10 @@ for (const city of cityKeys) {
   addRedirect(`overnight-psw-${city}`, `overnight-care-${city}`);
 }
 
+// Legacy punctuation variants of the registry's canonical St. Thomas slug.
+addRedirect("home-care-st.thomas", "home-care-st-thomas");
+addRedirect("home-care-st.-thomas", "home-care-st-thomas");
+
 /** Slug -> canonical slug (both without a leading slash). */
 export const SEO_REDIRECTS: ReadonlyMap<string, string> = redirects;
 

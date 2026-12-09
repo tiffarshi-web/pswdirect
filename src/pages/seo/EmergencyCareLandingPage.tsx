@@ -73,7 +73,7 @@ const EmergencyCareLandingPage = ({ city, slug, variant }: EmergencyCarePageProp
         <script type="application/ld+json">
           {JSON.stringify(buildBreadcrumbList([
             { name: "Home", url: SITE_URL },
-            { name: `Home Care in ${city}`, url: `${SITE_URL}/home-care-${city.toLowerCase().replace(/\s+/g, "-")}` },
+            { name: `Home Care in ${city}`, url: `${SITE_URL}/home-care-${city.toLowerCase().replace(/[\s.]+/g, "-")}` },
             { name: typeLabel, url: canonicalUrl },
           ]))}
         </script>

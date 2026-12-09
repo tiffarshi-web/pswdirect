@@ -1,6 +1,8 @@
 # Task Roadmap
 
 ## In Progress
+- [x] Search Console source repair: eligible recruitment pages retain self-canonicals; punctuated St. Thomas aliases consolidate to the valid canonical page, its breadcrumb link is repaired, and preview/sitemap/robots outcomes were checked without tests, validation, or publishing.
+- [blocked] Live HTTP 301 for the dotted St. Thomas URLs: hosting returns 404 before the app redirect can run; a hosting-level redirect is required before validating that category. The other 15 duplicate examples also require the owner's URL list for individual classification.
 - [x] Ontario municipality home-care pages: 309 → 607 city planning pages (+298 census municipalities), sitemap 14,042 → 14,340, no removals; preview checked; published.
 - [x] Expanded reviewed Ontario catalog planning pages: 10,191 → 14,042 URLs (+3,851, no removals); existing duplicate/language/privacy/booking gates preserved; sitemap, automatic compilation and rendered desktop/mobile checks passed; no tests/publication. Details: docs/ontario-catalog-customer-seo-2026-11-23.md.
 - [x] Ontario customer local/task expansion: 8,735 → 10,191 sitemap URLs; 64 strict-inventory localities, 1,472 additions/16 stale exclusions; generated sitemap and desktop/mobile preview checked; no tests/publication. Details: docs/ontario-customer-seo-expansion-2026-11-23.md.
