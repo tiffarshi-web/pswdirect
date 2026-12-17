@@ -29,7 +29,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useServiceTasks } from "@/hooks/useServiceTasks";
 import { CareConditionsChecklist } from "@/components/client/CareConditionsChecklist";
 import { StripePaymentForm } from "@/components/client/StripePaymentForm";
-import { formatPostalCode } from "@/lib/postalCodeUtils";
+import { formatPostalCode, normalizeCanadianPostalCode } from "@/lib/postalCodeUtils";
 import { formatCanadianPhone } from "@/lib/phoneUtils";
 import { getRatesForCategory, type CategoryRateConfig } from "@/lib/pricingConfigStore";
 import type { ServiceCategory } from "@/lib/taskConfig";
@@ -92,6 +92,8 @@ export const ManualOrderCreation = ({ open, onOpenChange, onOrderCreated }: MOCP
   const [clientPhone, setClientPhone] = useState("");
   const [serviceAddress, setServiceAddress] = useState("");
   const [postalCode, setPostalCode] = useState("");
+  const [postalTouched, setPostalTouched] = useState(false);
+  const postalValidation = normalizeCanadianPostalCode(postalCode);
   const [serviceDate, setServiceDate] = useState("");
   const [startTime, setStartTime] = useState("");
   const [duration, setDuration] = useState("1");
@@ -215,6 +217,7 @@ export const ManualOrderCreation = ({ open, onOpenChange, onOrderCreated }: MOCP
     setClientPhone("");
     setServiceAddress("");
     setPostalCode("");
+    setPostalTouched(false);
     setServiceDate("");
     setStartTime("");
     setDuration("1");
@@ -298,7 +301,14 @@ export const ManualOrderCreation = ({ open, onOpenChange, onOrderCreated }: MOCP
     if (!clientLastName.trim()) return toast.error("Client last name is required");
     if (!clientPhone.trim()) return toast.error("Client phone is required");
     if (!serviceAddress.trim()) return toast.error("Service address is required");
-    if (!postalCode.trim()) return toast.error("Postal code is required");
+    if (postalValidation.error) {
+      setPostalTouched(true);
+      return toast.error(postalValidation.error);
+    }
+    if (isTransport && pickupPostalCode.trim()) {
+      const pickupValidation = normalizeCanadianPostalCode(pickupPostalCode);
+      if (pickupValidation.error) return toast.error(`Pickup postal code: ${pickupValidation.error}`);
+    }
     if (!serviceDate) return toast.error("Service date is required");
     if (!startTime) return toast.error("Start time is required");
 
@@ -389,7 +399,18 @@ export const ManualOrderCreation = ({ open, onOpenChange, onOrderCreated }: MOCP
       });
 
       if (fnError || result?.error) {
-        throw new Error(fnError?.message || result?.error || "Failed to create booking");
+        // Non-2xx responses put the useful validation message in the response
+        // body, not in the generic invocation error. Keep the form intact.
+        let responseError = result;
+        if (fnError && "context" in fnError && fnError.context instanceof Response) {
+          try {
+            responseError = await fnError.context.clone().json();
+          } catch {
+            // Fall back to the invocation message for non-JSON responses.
+          }
+        }
+        toast.error(responseError?.message || fnError?.message || result?.error || "Failed to create booking");
+        return;
       }
 
       const bookingCode = result.booking_code;
@@ -835,7 +856,10 @@ export const ManualOrderCreation = ({ open, onOpenChange, onOrderCreated }: MOCP
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="moc-postal">Postal Code *</Label>
-                <Input id="moc-postal" value={postalCode} onChange={e => setPostalCode(e.target.value)} onBlur={() => setPostalCode(formatPostalCode(postalCode))} placeholder="M5V 3L9" />
+                <Input id="moc-postal" value={postalCode} onChange={e => setPostalCode(e.target.value)} onBlur={() => { setPostalTouched(true); setPostalCode(formatPostalCode(postalCode)); }} aria-invalid={postalTouched && !!postalValidation.error} aria-describedby={postalTouched && postalValidation.error ? "moc-postal-error" : undefined} placeholder="M5V 3L9" />
+                {postalTouched && postalValidation.error && (
+                  <p id="moc-postal-error" role="alert" className="text-sm text-destructive">{postalValidation.error}</p>
+                )}
               </div>
             </div>
             <div className="space-y-1.5">
