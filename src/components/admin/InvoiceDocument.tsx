@@ -132,8 +132,13 @@ const generateInsuranceSection = (data: InvoiceData): string => {
 };
 
 export const generateInvoiceHtml = (data: InvoiceData): string => {
-  const status = statusLabel(data.documentStatus);
-  const netPaid = data.total - (data.refundAmount || 0);
+  const refundAmount = Number(data.refundAmount);
+  const hasRefund = Number.isFinite(refundAmount) && refundAmount > 0;
+  const printableStatus = !hasRefund && (data.documentStatus === "refunded" || data.documentStatus === "partially_refunded")
+    ? "paid"
+    : data.documentStatus;
+  const status = statusLabel(printableStatus);
+  const netPaid = data.total - (hasRefund ? refundAmount : 0);
   const isThirdParty = data.thirdPartyPayerMode && data.thirdPartyPayerMode !== "private-pay";
 
   return `<!DOCTYPE html>
@@ -218,7 +223,7 @@ export const generateInvoiceHtml = (data: InvoiceData): string => {
 
   ${data.specialNotes && String(data.specialNotes).trim() ? `
   <div class="section-title" style="margin-top:18px;">Special Notes</div>
-  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;white-space:pre-line;color:#334155;">${esc(String(data.specialNotes).trim())}</div>
+  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;white-space:pre-line;color:#334155;">${esc(String(data.specialNotes))}</div>
   ` : ""}
 
   <hr class="divider" />
@@ -236,8 +241,8 @@ export const generateInvoiceHtml = (data: InvoiceData): string => {
         : `<tr><td>HST</td><td>Non-taxable ($0.00)</td></tr>`
     }
     <tr class="total"><td>Total ${isThirdParty ? "Amount" : "Charged"}</td><td>$${(Number(data.total)||0).toFixed(2)} ${esc(data.currency)}</td></tr>
-    ${data.refundAmount && data.refundAmount > 0 ? `
-    <tr class="refund"><td>Refund Applied${data.refundDate ? ` (${new Date(data.refundDate).toLocaleDateString("en-CA")})` : ""}</td><td>-$${data.refundAmount.toFixed(2)}</td></tr>
+    ${hasRefund ? `
+    <tr class="refund"><td>Refund Applied${data.refundDate ? ` (${new Date(data.refundDate).toLocaleDateString("en-CA")})` : ""}</td><td>-$${refundAmount.toFixed(2)}</td></tr>
     <tr class="net"><td>Net Paid</td><td>$${netPaid.toFixed(2)} ${esc(data.currency)}</td></tr>
     ` : ""}
   </table>
@@ -245,7 +250,7 @@ export const generateInvoiceHtml = (data: InvoiceData): string => {
   <div class="payment-box">
     <div class="row"><span>Payment Status</span><span>${data.paymentStatus === "paid" ? "✅ Paid" : data.paymentStatus === "invoice-pending" ? "⏳ Pending" : esc(data.paymentStatus)}</span></div>
     ${data.stripePaymentIntentId ? `<div class="row"><span>Transaction Ref</span><span style="font-size:11px;color:#9ca3af;">${esc(data.stripePaymentIntentId)}</span></div>` : ""}
-    ${data.refundStatus ? `<div class="row"><span>Refund Status</span><span>${esc(data.refundStatus)}</span></div>` : ""}
+    ${hasRefund && data.refundStatus ? `<div class="row"><span>Refund Status</span><span>${esc(data.refundStatus)}</span></div>` : ""}
     ${data.payerName && isThirdParty ? `<div class="row"><span>Billed To</span><span>${esc(data.payerName)}</span></div>` : ""}
   </div>
 
@@ -287,12 +292,14 @@ export const buildInvoiceDataFromBooking = (
   invoice?: any
 ): InvoiceData => {
   const serviceTypeLabel = (booking.service_type || []).join(", ") || "Home Care";
+  const refundAmount = Number(booking.refund_amount);
+  const hasRefund = Number.isFinite(refundAmount) && refundAmount > 0;
   
   let documentStatus: InvoiceData["documentStatus"] = "paid";
   if (booking.status === "cancelled") documentStatus = "cancelled";
   else if (booking.payment_status === "invoice-pending") documentStatus = "invoice-pending";
-  else if (booking.was_refunded && booking.refund_amount >= booking.total) documentStatus = "refunded";
-  else if (booking.was_refunded) documentStatus = "partially_refunded";
+  else if (hasRefund && refundAmount >= booking.total) documentStatus = "refunded";
+  else if (hasRefund) documentStatus = "partially_refunded";
 
   return {
     invoiceNumber: invoice?.invoice_number || booking.booking_code,
@@ -326,9 +333,9 @@ export const buildInvoiceDataFromBooking = (
     currency: invoice?.currency || "CAD",
     paymentStatus: booking.payment_status,
     stripePaymentIntentId: booking.stripe_payment_intent_id,
-    refundAmount: booking.refund_amount || 0,
-    refundStatus: booking.was_refunded ? (booking.refund_amount >= booking.total ? "Full Refund" : "Partial Refund") : undefined,
-    refundDate: booking.refunded_at || undefined,
+    refundAmount: hasRefund ? refundAmount : 0,
+    refundStatus: hasRefund ? (refundAmount >= booking.total ? "Full Refund" : "Partial Refund") : undefined,
+    refundDate: hasRefund ? (booking.refunded_at || undefined) : undefined,
     // Third-party payer metadata
     payerType: booking.payer_type || undefined,
     payerName: booking.payer_name || undefined,
