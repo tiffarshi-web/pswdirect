@@ -1173,9 +1173,8 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
               Cancellation Policy
             </h4>
             <ul className="text-sm text-amber-700 dark:text-amber-300 space-y-1">
-              <li>• <strong>4+ hours notice:</strong> Full refund available</li>
-              <li>• <strong>Less than 4 hours:</strong> No refund (non-refundable)</li>
-              <li>• <strong>ASAP bookings:</strong> Always non-refundable</li>
+              <li>• Cancellations are non-refundable, including ASAP bookings.</li>
+              <li>• Cancelling an order does not create a refund.</li>
             </ul>
             <p className="text-xs text-amber-600 dark:text-amber-400 mt-2">
               To cancel, call our office or contact us through your account.
@@ -2206,7 +2205,7 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
                   }}
                 />
                 <Label htmlFor="agreePolicy" className={`text-sm cursor-pointer ${!agreedToPolicy && validationErrors.length > 0 ? 'text-destructive' : 'text-muted-foreground'}`}>
-                  I agree to the cancellation policy. Cancellations within 4 hours and ASAP bookings are non-refundable.
+                  I agree to the cancellation policy. Cancellations are non-refundable, including ASAP bookings.
                 </Label>
               </div>
               <TermsOfServiceDialog />

@@ -157,7 +157,7 @@ Booking Details:
 
 Your PSW will arrive at your location at the scheduled time.
 
-IMPORTANT: Cancellations within 4 hours are non-refundable.
+IMPORTANT: Cancellations are non-refundable.
 
 Questions or need to reschedule? Call our office at {{office_number}}
 

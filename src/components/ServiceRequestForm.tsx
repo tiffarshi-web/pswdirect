@@ -572,32 +572,15 @@ export const ServiceRequestForm = ({ onBack }: ServiceRequestFormProps) => {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Refund Policy */}
+              {/* Cancellation Policy */}
               <div className="bg-muted rounded-xl p-5 space-y-4">
                 <h3 className="font-semibold text-foreground flex items-center gap-2">
                   <AlertCircle className="w-5 h-5 text-primary" />
-                  Cancellation & Refund Policy
+                  Cancellation Policy
                 </h3>
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3 p-3 bg-role-client-light rounded-lg">
-                    <Check className="w-5 h-5 text-role-client shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-foreground">Full Refund</p>
-                      <p className="text-sm text-muted-foreground">
-                        Cancel <span className="font-semibold text-foreground">4+ hours before</span> the scheduled service time
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-3 bg-destructive/10 rounded-lg">
-                    <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-foreground">Full Charge</p>
-                      <p className="text-sm text-muted-foreground">
-                        Cancel <span className="font-semibold text-foreground">less than 4 hours before</span> the scheduled service time
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <p className="text-sm text-muted-foreground">
+                  Cancellations are non-refundable. Cancelling an order does not create a refund.
+                </p>
               </div>
 
               {/* Documentation Notice */}
@@ -626,7 +609,7 @@ export const ServiceRequestForm = ({ onBack }: ServiceRequestFormProps) => {
                       I understand and agree to the cancellation policy
                     </Label>
                     <p className="text-sm text-muted-foreground">
-                      By checking this box, you acknowledge the refund terms stated above
+                      By checking this box, you acknowledge the cancellation terms stated above
                     </p>
                   </div>
                 </div>

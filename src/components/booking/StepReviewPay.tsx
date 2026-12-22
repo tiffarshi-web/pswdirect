@@ -195,7 +195,7 @@ export const StepReviewPay = ({
             onCheckedChange={(checked) => onAgreedChange(checked as boolean)}
           />
           <Label htmlFor="agreePolicy" className="text-sm text-muted-foreground cursor-pointer">
-            I agree to the cancellation policy. Cancellations within 4 hours and ASAP bookings are non-refundable.
+            I agree to the cancellation policy. Cancellations are non-refundable, including ASAP bookings.
           </Label>
         </div>
         <TermsOfServiceDialog />

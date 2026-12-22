@@ -505,36 +505,16 @@ export const calculateMultiServicePrice = (
   };
 };
 
-// Check if cancellation qualifies for refund
-export const checkCancellationRefund = (
-  shiftDate: string,
-  shiftStartTime: string,
-  isAsapBooking: boolean = false
-): { eligible: boolean; message: string } => {
-  // ASAP bookings are never refundable
-  if (isAsapBooking) {
-    return {
-      eligible: false,
-      message: "Immediate service requests are non-refundable. Please call the office for special circumstances.",
-    };
-  }
-
-  const shiftStart = new Date(`${shiftDate}T${shiftStartTime}:00`);
-  const now = new Date();
-  const hoursUntilShift = (shiftStart.getTime() - now.getTime()) / (1000 * 60 * 60);
-
-  if (hoursUntilShift >= CANCELLATION_THRESHOLD_HOURS) {
-    return {
-      eligible: true,
-      message: "Cancellation confirmed. Your refund is being processed.",
-    };
-  }
-
-  return {
-    eligible: false,
-    message: "Cancellations within 4 hours are non-refundable. Please call the office for special circumstances.",
-  };
-};
+// Client-facing cancellation wording.
+// A cancellation never creates or promises a refund. Refund decisions are made
+// by the office for a specific order and are kept in internal records; the
+// client only hears about a refund once the office has approved one.
+export const CANCELLATION_POLICY_TEXT =
+  "Cancellations are non-refundable. Cancelling an order does not create a refund.";
+export const CANCELLATION_CONFIRMED_TEXT =
+  "Your appointment has been cancelled. If you have any questions about this order, please call our office.";
+export const CANCELLATION_FAILED_TEXT =
+  "We couldn't cancel this appointment online. Please call our office and we'll take care of it.";
 
 // PSW policy text
 export const PSW_POLICY_TEXT = {

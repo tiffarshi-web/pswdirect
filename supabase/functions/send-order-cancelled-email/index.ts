@@ -30,6 +30,14 @@ function formatTime(time: string): string {
   return `${hr12}:${m} ${period}`;
 }
 
+// True only when the office explicitly approved a refund for this order
+// ("refunded" decision in the cancellation record) or a refund amount was
+// actually issued. The legacy "already refunded" boolean alone is never enough.
+function isRefundApproved(booking: { cancellation_refund_decision?: string | null; refund_amount?: number | string | null }): boolean {
+  const amount = Number(booking.refund_amount);
+  return booking.cancellation_refund_decision === "refunded" || (Number.isFinite(amount) && amount > 0);
+}
+
 serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -51,7 +59,7 @@ serve(async (req: Request) => {
 
     const { data: booking } = await supabase
       .from("bookings")
-      .select("id, booking_code, client_email, client_name, client_first_name, scheduled_date, start_time, cancellation_reason, cancellation_note, was_refunded")
+      .select("id, booking_code, client_email, client_name, client_first_name, scheduled_date, start_time, cancellation_reason, cancellation_refund_decision, refund_amount")
       .eq("id", booking_id)
       .maybeSingle();
 
@@ -95,7 +103,13 @@ serve(async (req: Request) => {
     const clientFirst = (booking.client_first_name || booking.client_name || "").split(" ")[0] || "there";
     const scheduledDate = formatDate(booking.scheduled_date);
     const scheduledTime = formatTime(booking.start_time);
-    const reason = booking.cancellation_note || booking.cancellation_reason || "";
+    // Office notes on the cancellation are internal records and are never sent
+    // to the client; only the selected cancellation reason is shown.
+    const reason = booking.cancellation_reason || "";
+    // Refund wording is included ONLY when the office explicitly approved a
+    // refund for this specific order, or a refund was actually issued. A
+    // cancellation on its own never mentions a refund.
+    const refundApproved = isRefundApproved(booking);
 
     const subject = `Your booking has been cancelled – ${booking.booking_code}`;
     const html = `
@@ -105,7 +119,7 @@ serve(async (req: Request) => {
   <p>Hi ${clientFirst},</p>
   <p>We're writing to confirm that your booking <strong>${booking.booking_code}</strong> scheduled for ${scheduledDate} at ${scheduledTime} has been cancelled.</p>
   ${reason ? `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:20px 0;"><p style="margin:0;"><strong>Reason:</strong> ${reason}</p></div>` : ""}
-  ${booking.was_refunded ? `<p>A refund has been issued and you'll receive a separate confirmation shortly.</p>` : ""}
+  ${refundApproved ? `<p>Our office has approved a refund for this order. You'll receive a separate confirmation once it has been issued.</p>` : ""}
   <p>If you'd like to rebook, just reply to this email or visit <a href="https://pswdirect.ca">pswdirect.ca</a>.</p>
   <p>Need help? Contact us at <a href="mailto:hello@psadirect.ca">hello@psadirect.ca</a>.</p>
   <p style="margin-top:32px;color:#64748b;font-size:13px;">— The PSW Direct Team</p>

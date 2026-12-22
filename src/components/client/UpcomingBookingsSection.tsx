@@ -21,11 +21,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { toast } from "sonner";
-import { checkCancellationRefund, formatServiceType } from "@/lib/businessConfig";
+import {
+  CANCELLATION_CONFIRMED_TEXT,
+  CANCELLATION_FAILED_TEXT,
+  CANCELLATION_POLICY_TEXT,
+  formatServiceType,
+} from "@/lib/businessConfig";
 import { cancelBooking } from "@/lib/bookingStore";
 import { Booking } from "@/hooks/useClientBookings";
-import { supabase } from "@/integrations/supabase/client";
 import { BookingStatusIcon } from "@/components/ui/BookingStatusIcon";
 import { BUSINESS_CONTACT } from "@/lib/contactConfig";
 
@@ -60,7 +63,7 @@ export const UpcomingBookingsSection = ({ upcomingBookings = [], onRefetch }: Up
   const [bookings, setBookings] = useState<Booking[]>(upcomingBookings);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
-  const [cancellationResult, setCancellationResult] = useState<{ eligible: boolean; message: string } | null>(null);
+  const [cancellationResult, setCancellationResult] = useState<{ cancelled: boolean; message: string } | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
   // Sync with prop changes
@@ -78,47 +81,22 @@ export const UpcomingBookingsSection = ({ upcomingBookings = [], onRefetch }: Up
     if (!selectedBooking) return;
 
     setIsProcessing(true);
-    
-    const result = checkCancellationRefund(
-      selectedBooking.scheduled_date,
-      selectedBooking.start_time,
-      selectedBooking.is_asap
-    );
-    
-    setCancellationResult(result);
 
-    // If eligible for refund, call the process-refund edge function
-    if (result.eligible) {
-      const isDryRun = localStorage.getItem("stripe_dry_run") === "true";
-      
-      try {
-        const { data, error } = await supabase.functions.invoke("process-refund", {
-          body: {
-            bookingCode: selectedBooking.booking_code,
-            reason: "Client self-service cancellation (4+ hours notice)",
-            processedBy: "client-self-service",
-            isDryRun,
-          }
-        });
-        
-        if (error) {
-          console.error("Refund processing error:", error);
-          toast.error("Refund request submitted. Please contact support if not processed within 5 business days.");
-        } else {
-          console.log("Refund processed:", data);
-          toast.success("Refund processed successfully!");
-        }
-      } catch (err) {
-        console.error("Failed to process refund:", err);
-      }
+    // Cancelling only records the cancellation. It never requests, creates or
+    // promises a refund — that decision belongs to the office for this order.
+    const cancelled = await cancelBooking(selectedBooking.id);
+
+    if (!cancelled) {
+      setCancellationResult({ cancelled: false, message: CANCELLATION_FAILED_TEXT });
+      setIsProcessing(false);
+      return;
     }
 
-    // Cancel the booking in database
-    await cancelBooking(selectedBooking.id, result.eligible);
-    
+    setCancellationResult({ cancelled: true, message: CANCELLATION_CONFIRMED_TEXT });
+
     // Remove from local state
     setBookings(prev => prev.filter(b => b.id !== selectedBooking.id));
-    
+
     // Refresh parent data
     onRefetch?.();
     setIsProcessing(false);
@@ -141,27 +119,22 @@ export const UpcomingBookingsSection = ({ upcomingBookings = [], onRefetch }: Up
           Upcoming Appointments
         </h3>
         
-        {/* Refund Policy Link */}
+        {/* Cancellation Policy Link */}
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="ghost" size="sm" className="text-primary text-xs h-auto p-1">
               <Info className="w-3.5 h-3.5 mr-1" />
-              Refund Policy
+              Cancellation Policy
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Cancellation & Refund Policy</DialogTitle>
+              <DialogTitle>Cancellation Policy</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 text-sm text-muted-foreground">
+              <p>{CANCELLATION_POLICY_TEXT}</p>
               <p>
-                <strong className="text-foreground">Full refund:</strong> Cancellations made 4+ hours before the scheduled start time.
-              </p>
-              <p>
-                <strong className="text-foreground">No refunds:</strong> Cancellations within 4 hours of the appointment, or for ASAP/immediate service requests.
-              </p>
-              <p>
-                Contact admin for special circumstances or manual reviews.
+                If you have questions about a specific order, please call our office.
               </p>
             </div>
           </DialogContent>
@@ -344,7 +317,7 @@ export const UpcomingBookingsSection = ({ upcomingBookings = [], onRefetch }: Up
                 </AlertDialogAction>
               </AlertDialogFooter>
             </>
-          ) : cancellationResult.eligible ? (
+          ) : cancellationResult.cancelled ? (
             <>
               <AlertDialogHeader>
                 <div className="mx-auto w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-2">
@@ -367,20 +340,20 @@ export const UpcomingBookingsSection = ({ upcomingBookings = [], onRefetch }: Up
                 <div className="mx-auto w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mb-2">
                   <AlertCircle className="w-6 h-6 text-amber-600" />
                 </div>
-                <AlertDialogTitle className="text-center">Non-Refundable Cancellation</AlertDialogTitle>
+                <AlertDialogTitle className="text-center">Appointment Not Cancelled</AlertDialogTitle>
                 <AlertDialogDescription className="text-center space-y-3">
                   <p>{cancellationResult.message}</p>
                   <a 
                     href={`tel:${BUSINESS_CONTACT.phoneInternational}`}
                     className="inline-block text-primary underline font-medium"
                   >
-                    Contact Office
+                    Call Office
                   </a>
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter className="sm:justify-center">
                 <AlertDialogAction onClick={handleCloseResult}>
-                  Understood
+                  Close
                 </AlertDialogAction>
               </AlertDialogFooter>
             </>

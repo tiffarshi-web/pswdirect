@@ -538,12 +538,10 @@ export const getActiveBookings = async (): Promise<BookingData[]> => {
 };
 
 // Cancel a booking
-export const cancelBooking = async (id: string, refund: boolean = false): Promise<BookingData | null> => {
-  return updateBooking(id, { 
-    status: "cancelled",
-    wasRefunded: refund,
-    paymentStatus: refund ? "refunded" : "invoice-pending"
-  });
+// Cancelling never touches payment or refund fields: refunds are decided and
+// recorded by the office for a specific order, not by the act of cancelling.
+export const cancelBooking = async (id: string): Promise<BookingData | null> => {
+  return updateBooking(id, { status: "cancelled" });
 };
 
 // Assign PSW to booking
