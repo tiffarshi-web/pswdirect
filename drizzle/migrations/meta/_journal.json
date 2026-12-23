@@ -64,6 +64,13 @@
       "when": 1795720355786,
       "tag": "0008_restrict_service_tasks_public_read",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797989984725,
+      "tag": "0009_payment_safety_and_payout_fixes",
+      "breakpoints": true
     }
   ]
 }

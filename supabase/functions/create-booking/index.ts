@@ -820,8 +820,12 @@ serve(async (req) => {
           attempted: payment_status,
           ip: clientIp,
         });
-        effectivePaymentStatusIn = "awaiting_payment";
       }
+      // Always pin public callers to the unpaid draft — including when the
+      // request leaves payment_status out. Previously an omitted value fell
+      // through to "invoice-pending", which confirmed and dispatched an
+      // order nobody had paid for.
+      effectivePaymentStatusIn = "awaiting_payment";
       if (effectivePI) {
         console.warn("[create-booking] ignoring client-supplied stripe_payment_intent_id (non-admin)", {
           attempted: effectivePI,
@@ -1335,7 +1339,8 @@ serve(async (req) => {
     }
 
     // ── Auto-generate invoice for admin-created orders (no Stripe webhook) ──
-    const effectivePaymentStatus = payment_status || "invoice-pending";
+    // Use the server-decided value, never the raw request field.
+    const effectivePaymentStatus = effectivePaymentStatusIn || "invoice-pending";
     if (!effectivePI) {
       try {
         // Generate proper invoice number

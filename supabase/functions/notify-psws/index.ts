@@ -4,6 +4,7 @@ import { sendProgressierPush } from "../_shared/progressierPush.ts";
 import { sendNativePush } from "../_shared/fcmPush.ts";
 import { resilientGeocode, isGeocodeSuccess, extractCity } from "../_shared/resilientGeocode.ts";
 import { getQaBookingInfo, resolveQaRecipient, qaSafeContent } from "../_shared/qaIsolation.ts";
+import { isPaymentCleared } from "../_shared/paymentSafety.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -153,17 +154,25 @@ serve(async (req) => {
     // ── Resolve booking_code from booking_id when not supplied ──
     // Prevents broken deep links like /psw/jobs/undefined on admin-triggered pings.
     let booking_code: string | undefined = bookingCodeRaw;
-    if (!booking_code && booking_id) {
-      try {
-        const { data: bRow } = await supabase
-          .from("bookings")
-          .select("booking_code")
-          .eq("id", booking_id)
-          .maybeSingle();
+    if (booking_id) {
+      const { data: bRow, error: bErr } = await supabase
+        .from("bookings")
+        .select("booking_code, payment_status, stripe_payment_intent_id")
+        .eq("id", booking_id)
+        .maybeSingle();
+      if (bErr) console.warn("⚠️ booking lookup failed:", bErr.message);
+      if (!booking_code) {
         booking_code = bRow?.booking_code || undefined;
         if (booking_code) console.log(`🔗 Resolved booking_code=${booking_code} from booking_id=${booking_id}`);
-      } catch (e) {
-        console.warn("⚠️ booking_code lookup failed:", e);
+      }
+      // ── Payment safety: never broadcast an order that is not paid ──
+      // (office invoice orders with no card payment attached are allowed).
+      if (bRow && !isPaymentCleared(bRow.payment_status, bRow.stripe_payment_intent_id)) {
+        console.warn(`⛔ [${booking_code}] not broadcast — payment not cleared (${bRow.payment_status})`);
+        return new Response(
+          JSON.stringify({ sent: false, blocked: true, reason: "PAYMENT_NOT_CLEARED", targeted_count: 0 }),
+          { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
       }
     }
 

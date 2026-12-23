@@ -41,7 +41,12 @@ interface EntryStatus {
   remaining_amount: number;
   status: string;
   requires_admin_review: boolean;
+  earning_status: string | null;
 }
+
+/** A payout may only be recorded against an earning the office has approved. */
+export const isApprovedForManualPayment = (e: { earning_status: string | null; requires_admin_review: boolean }) =>
+  !e.requires_admin_review && e.earning_status === "approved_for_manual_payment";
 
 interface PayoutRow {
   id: string;
@@ -167,14 +172,21 @@ export const ManualPayoutsSection = () => {
       return;
     }
     setLoading(true);
-    const [{ data: entryData, error: entryErr }, { data: hist }, { data: sum }] = await Promise.all([
+    const [{ data: entryData, error: entryErr }, { data: hist }, { data: sum }, { data: approvalRows, error: approvalErr }] = await Promise.all([
       supabase.rpc("get_psw_entry_payment_status", { p_psw_id: selectedPswId }),
       supabase.from("payouts").select("*").eq("psw_id", selectedPswId).order("paid_at", { ascending: false }),
       supabase.rpc("get_psw_payout_summary", { p_psw_id: selectedPswId }),
+      supabase.from("payroll_entries").select("id, earning_status").eq("psw_id", selectedPswId),
     ]);
     if (entryErr) console.error("[ManualPayouts] entry status load failed", entryErr);
+    // Fail closed: if approval states cannot be read, nothing is offered for payout.
+    if (approvalErr) console.error("[ManualPayouts] approval status load failed", approvalErr);
+    const approvalById = new Map<string, string | null>(
+      ((approvalRows ?? []) as any[]).map(r => [r.id as string, (r.earning_status ?? null) as string | null]),
+    );
     setEntries(((entryData ?? []) as any[]).map(e => ({
       ...e,
+      earning_status: approvalById.get(e.entry_id) ?? null,
       total_owed: Number(e.total_owed),
       paid_amount: Number(e.paid_amount),
       remaining_amount: Number(e.remaining_amount),
@@ -196,7 +208,7 @@ export const ManualPayoutsSection = () => {
 
   // Earnings still owing money (remaining > 0 and approved)
   const owingEntries = useMemo(
-    () => entries.filter(e => !e.requires_admin_review && e.remaining_amount > 0.005),
+    () => entries.filter(e => isApprovedForManualPayment(e) && e.remaining_amount > 0.005),
     [entries]
   );
 
@@ -371,6 +383,7 @@ export const ManualPayoutsSection = () => {
   const renderStatusBadge = (e: EntryStatus) => {
     if (e.requires_admin_review) return <Badge variant="outline">Needs review</Badge>;
     if (e.remaining_amount <= 0.005) return <Badge className="bg-emerald-500/20 text-emerald-700">Fully paid</Badge>;
+    if (!isApprovedForManualPayment(e)) return <Badge variant="outline">Awaiting approval</Badge>;
     if (e.paid_amount > 0.005) return <Badge className="bg-blue-500/20 text-blue-700">Partial</Badge>;
     return <Badge className="bg-amber-500/20 text-amber-700">Unpaid</Badge>;
   };

@@ -8,6 +8,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { authorizeCronCaller } from "../_shared/authorizeBookingCaller.ts";
 import { sendProgressierPush } from "../_shared/progressierPush.ts";
+import { isPaymentCleared } from "../_shared/paymentSafety.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -144,12 +145,10 @@ Deno.serve(async (req) => {
       }
     }
 
-    // Filter: only process paid or admin-created (no stripe PI) orders
-    const eligible = allCandidates.filter((b: any) => {
-      if (b.payment_status === "paid") return true;
-      if (!b.stripe_payment_intent_id) return true; // admin/invoice-later
-      return false;
-    });
+    // Filter: only paid orders, or office invoice orders with no card payment attached
+    const eligible = allCandidates.filter((b: any) =>
+      isPaymentCleared(b.payment_status, b.stripe_payment_intent_id),
+    );
 
     if (eligible.length === 0) {
       return new Response(JSON.stringify({ escalated: 0, message: "No bookings need escalation" }), {

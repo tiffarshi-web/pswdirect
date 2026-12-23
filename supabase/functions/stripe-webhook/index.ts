@@ -8,7 +8,14 @@ import {
   assertEventMatchesMode,
   assertRecordMatchesMode,
   getStripeSecretKey,
+  StripeModeError,
 } from "../_shared/stripeMode.ts";
+import {
+  amountMatchesOrderTotal,
+  isPermanentFinalizeError,
+  webhookRetryDecision,
+  WEBHOOK_IN_FLIGHT_MS,
+} from "../_shared/paymentSafety.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -155,17 +162,49 @@ serve(async (req) => {
         });
 
       if (dedupErr) {
-        // 23505 = unique_violation → already processed
+        // 23505 = unique_violation → this event id was delivered before. Only a
+        // fully PROCESSED event is skipped. An earlier attempt that failed or
+        // stalled is taken over and run again, so a Stripe retry can finish it.
         if ((dedupErr as any).code === "23505") {
-          console.log(`⏭️ Duplicate Stripe event ${event.id} (${event.type}) — already processed, returning 200`);
-          return new Response(JSON.stringify({ received: true, duplicate: true, event_id: event.id }), {
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-          });
-        }
+          const cutoffIso = new Date(Date.now() - WEBHOOK_IN_FLIGHT_MS).toISOString();
+          // Atomic take-over: only one concurrent delivery can win this update.
+          const { data: claimed, error: claimErr } = await supabase
+            .from("stripe_webhook_events")
+            .update({ status: "received", received_at: new Date().toISOString(), error_message: null })
+            .eq("event_id", event.id)
+            .neq("status", "processed")
+            .or(`status.in.(error,failed),received_at.lt."${cutoffIso}"`)
+            .select("event_id");
+          if (claimErr) throw new Error(`webhook_retry_claim_failed: ${claimErr.message}`);
+
+          if (!claimed || claimed.length === 0) {
+            const { data: existing } = await supabase
+              .from("stripe_webhook_events")
+              .select("status, received_at")
+              .eq("event_id", event.id)
+              .maybeSingle();
+            const decision = webhookRetryDecision(existing?.status, existing?.received_at, Date.now());
+            if (decision === "skip") {
+              console.log(`⏭️ Duplicate Stripe event ${event.id} (${event.type}) — already processed, returning 200`);
+              return new Response(JSON.stringify({ received: true, duplicate: true, event_id: event.id }), {
+                headers: { ...corsHeaders, "Content-Type": "application/json" },
+              });
+            }
+            // Another delivery is working on it right now — ask Stripe to try again later.
+            console.log(`⏳ Stripe event ${event.id} is already being processed — asking Stripe to retry`);
+            return new Response(JSON.stringify({ received: false, in_flight: true, event_id: event.id }), {
+              status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" },
+            });
+          }
+          console.log(`🔁 Re-processing Stripe event ${event.id} (${event.type}) after an earlier failed attempt`);
+        } else {
         // Non-unique error: log but continue (don't block webhook)
         console.warn("⚠️ Could not record webhook event for dedup (continuing):", dedupErr.message);
+        }
       }
     } catch (dedupEx) {
+      // A failed retry take-over must not be swallowed: let Stripe retry.
+      if (dedupEx instanceof Error && dedupEx.message.startsWith("webhook_retry_claim_failed")) throw dedupEx;
       console.warn("⚠️ Dedup insert exception (continuing):", dedupEx);
     }
 
@@ -588,6 +627,25 @@ serve(async (req) => {
           });
         }
 
+        // ── Amount verification BEFORE anything is marked paid ──
+        // The captured amount must equal the group total stored on the server.
+        const { data: groupRow } = await supabase
+          .from("booking_groups").select("total").eq("id", groupId).maybeSingle();
+        const groupReceived = (paymentIntent.amount_received ?? paymentIntent.amount ?? null) as number | null;
+        if (!amountMatchesOrderTotal(groupRow?.total, groupReceived)) {
+          const expectedCents = Math.round(Number(groupRow?.total ?? 0) * 100);
+          console.error(`[stripe:amount_mismatch] group=${groupId} expected=${expectedCents} received=${groupReceived}`);
+          await recordUnreconciledPayment({
+            paymentIntent,
+            reason: `amount_mismatch: expected=${expectedCents} received=${groupReceived}`,
+            eventId: event.id,
+          });
+          await markWebhookEvent(supabase, event.id, "failed", "amount_mismatch");
+          return new Response(JSON.stringify({ received: true, error: "amount_mismatch", recorded: "unreconciled" }), {
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+
         // ── One atomic, idempotent finalization for the WHOLE group ──
         // Marks every live visit paid, freezes each visit's allocated value and
         // creates exactly ONE grouped invoice. No child invoices are issued.
@@ -715,6 +773,13 @@ serve(async (req) => {
         console.log(`[stripe:payment_intent_succeeded] RPC ok booking=${finalizeResult?.booking_code} invoice=${finalizeResult?.invoice_number} already_finalized=${finalizeResult?.already_finalized}`);
       } catch (rpcErr: any) {
         console.error(`[stripe:error] admin_finalize_paid_booking_from_stripe FAILED for PI ${piId}:`, rpcErr?.message || rpcErr);
+        // A temporary failure (database busy, timeout) must be retried: throw so
+        // the handler answers 500 and Stripe delivers the event again. Only
+        // failures a retry cannot fix (e.g. the captured amount does not match
+        // the order total) are parked for the office and acknowledged.
+        if (!isPermanentFinalizeError(rpcErr?.message)) {
+          throw new Error(`finalize_rpc_failed: ${rpcErr?.message || "unknown"}`);
+        }
         await recordUnreconciledPayment({
           paymentIntent,
           reason: `finalize_rpc_failed: ${rpcErr?.message || "unknown"}`,
