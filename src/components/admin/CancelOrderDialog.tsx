@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { AlertTriangle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -47,6 +48,7 @@ export const CancelOrderDialog = ({
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   const [refundDecision, setRefundDecision] = useState<RefundDecision | "">("");
+  const [refundNeeded, setRefundNeeded] = useState(false);
   const [cancelling, setCancelling] = useState(false);
 
   const requiresRefundDecision = paymentStatus === "paid";
@@ -91,6 +93,20 @@ export const CancelOrderDialog = ({
         .eq("id", bookingId);
 
       if (bookingError) throw bookingError;
+
+      // 1a. Office-only "Refund needed" marker. This is an internal note: it
+      // does not issue a refund and nothing about it is sent to the client.
+      if (refundNeeded) {
+        const { error: markerErr } = await supabase.rpc("admin_set_refund_needed", {
+          p_booking_id: bookingId,
+          p_needed: true,
+          p_note: note || null,
+        });
+        if (markerErr) {
+          console.error("Refund-needed marker failed (order still cancelled):", markerErr);
+          toast.warning("Order cancelled, but the \"Refund needed\" marker was not saved — add it from Refund Decisions.");
+        }
+      }
 
       // 1b. If refund chosen, trigger Stripe refund via existing edge function
       if (requiresRefundDecision && refundDecision === "refunded") {
@@ -150,6 +166,7 @@ export const CancelOrderDialog = ({
       setReason("");
       setNote("");
       setRefundDecision("");
+      setRefundNeeded(false);
       onOpenChange(false);
       onCancelled();
     } catch (err: any) {
@@ -205,6 +222,21 @@ export const CancelOrderDialog = ({
               </Select>
             </div>
           )}
+
+          <div className="flex items-start gap-2 rounded-md border border-border p-3">
+            <Checkbox
+              id="refund-needed"
+              checked={refundNeeded}
+              onCheckedChange={(v) => setRefundNeeded(v === true)}
+              className="mt-0.5"
+            />
+            <div className="space-y-1">
+              <Label htmlFor="refund-needed" className="cursor-pointer">Refund needed (office only)</Label>
+              <p className="text-xs text-muted-foreground">
+                Internal marker for follow-up. It does not issue a refund and the client is not told anything about a refund.
+              </p>
+            </div>
+          </div>
 
           <div className="space-y-2">
             <Label>Admin Notes (optional)</Label>

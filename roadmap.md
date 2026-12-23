@@ -1,3 +1,6 @@
+- [x] Audit remaining items (Dec 23): office-only "Refund needed" marker; working client cancellation (no refund); care report review/resend queue (63 since Sept 14, 131 older without a delivery record; nothing sent); payment amount from stored total only; payment reference attach verified; server-calculated check-in/sign-out distance; completion trigger no longer pre-stamps care reports. Database rules live; app and backend functions not published/deployed.
+- [ ] Office: review the Care Reports queue and decide resend / do not resend per report
+- [ ] Deploy of create-payment-intent changes pending owner approval (payment-link page must be published with it)
 # Task Roadmap
 
 ## In Progress

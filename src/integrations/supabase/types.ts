@@ -1059,6 +1059,46 @@ export type Database = {
         }
         Relationships: []
       }
+      care_report_resend_reviews: {
+        Row: {
+          booking_id: string
+          decided_at: string
+          decided_by: string | null
+          decision: string
+          note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          decided_at?: string
+          decided_by?: string | null
+          decision: string
+          note?: string | null
+        }
+        Update: {
+          booking_id?: string
+          decided_at?: string
+          decided_by?: string | null
+          decision?: string
+          note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "care_report_resend_reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "care_report_resend_reviews_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "psw_safe_booking_view"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       care_sheet_audit_log: {
         Row: {
           booking_id: string
@@ -2053,6 +2093,49 @@ export type Database = {
           user_email?: string
         }
         Relationships: []
+      }
+      order_refund_markers: {
+        Row: {
+          booking_id: string
+          marked_at: string
+          marked_by: string | null
+          note: string | null
+          refund_needed: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          marked_at?: string
+          marked_by?: string | null
+          note?: string | null
+          refund_needed?: boolean
+          updated_at?: string
+        }
+        Update: {
+          booking_id?: string
+          marked_at?: string
+          marked_by?: string | null
+          note?: string | null
+          refund_needed?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_refund_markers_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_refund_markers_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "psw_safe_booking_view"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       overtime_charges: {
         Row: {
@@ -5194,6 +5277,27 @@ export type Database = {
           targeted_count: number
         }[]
       }
+      admin_care_report_resend_queue: {
+        Args: { p_since?: string }
+        Returns: {
+          booking_code: string
+          booking_id: string
+          care_sheet: Json
+          care_sheet_submitted_at: string
+          client_email: string
+          client_name: string
+          decided_at: string
+          decided_by: string
+          decision: string
+          decision_note: string
+          delivery_attempts: number
+          delivery_error: string
+          delivery_status: string
+          order_status: string
+          psw_first_name: string
+          scheduled_date: string
+        }[]
+      }
       admin_clear_payout: { Args: { p_request_id: string }; Returns: undefined }
       admin_correct_manual_payout: {
         Args: {
@@ -5573,6 +5677,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_set_care_report_resend_decision: {
+        Args: {
+          p_booking_id: string
+          p_do_not_resend: boolean
+          p_note?: string
+        }
+        Returns: Json
+      }
       admin_set_earning_status: {
         Args: {
           p_entry_id: string
@@ -5704,6 +5816,10 @@ export type Database = {
         Args: { p_psw_id: string; p_summary: string }
         Returns: undefined
       }
+      admin_set_refund_needed: {
+        Args: { p_booking_id: string; p_needed: boolean; p_note?: string }
+        Returns: Json
+      }
       admin_set_verification_status: {
         Args: { p_booking_id: string; p_reason?: string; p_status: string }
         Returns: undefined
@@ -5775,6 +5891,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      client_cancel_booking: { Args: { p_booking_id: string }; Returns: Json }
       client_push_tokens_for_booking: {
         Args: { _booking_id: string }
         Returns: {
@@ -5917,6 +6034,10 @@ export type Database = {
       generate_invoice_number: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      geo_distance_m: {
+        Args: { lat1: number; lat2: number; lng1: number; lng2: number }
+        Returns: number
       }
       get_city_coverage_public: {
         Args: { p_lat: number; p_lng: number; p_radius_km?: number }

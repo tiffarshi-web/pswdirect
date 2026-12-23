@@ -540,8 +540,26 @@ export const getActiveBookings = async (): Promise<BookingData[]> => {
 // Cancel a booking
 // Cancelling never touches payment or refund fields: refunds are decided and
 // recorded by the office for a specific order, not by the act of cancelling.
-export const cancelBooking = async (id: string): Promise<BookingData | null> => {
-  return updateBooking(id, { status: "cancelled" });
+// Client cancels their own upcoming order (by its database id).
+// The server checks the order belongs to the signed-in client and has not
+// started, keeps the record, and marks it cancelled by the client. It never
+// creates, requests or promises a refund — the office decides that separately.
+export type CancelBookingResult =
+  | { ok: true }
+  | { ok: false; reason: "not_cancellable" | "not_found" | "not_authenticated" | "error" };
+
+export const cancelBooking = async (bookingUuid: string): Promise<CancelBookingResult> => {
+  const { data, error } = await supabase.rpc("client_cancel_booking", { p_booking_id: bookingUuid });
+  if (error) {
+    console.error("Error cancelling booking:", error);
+    return { ok: false, reason: "error" };
+  }
+  const res = (data || {}) as { success?: boolean; error?: string };
+  if (res.success) return { ok: true };
+  const reason = res.error === "not_cancellable" || res.error === "not_found" || res.error === "not_authenticated"
+    ? res.error
+    : "error";
+  return { ok: false, reason };
 };
 
 // Assign PSW to booking

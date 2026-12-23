@@ -84,9 +84,9 @@ export const UpcomingBookingsSection = ({ upcomingBookings = [], onRefetch }: Up
 
     // Cancelling only records the cancellation. It never requests, creates or
     // promises a refund — that decision belongs to the office for this order.
-    const cancelled = await cancelBooking(selectedBooking.id);
+    const result = await cancelBooking(selectedBooking.id);
 
-    if (!cancelled) {
+    if (!result.ok) {
       setCancellationResult({ cancelled: false, message: CANCELLATION_FAILED_TEXT });
       setIsProcessing(false);
       return;

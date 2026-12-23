@@ -20,6 +20,8 @@ interface StripePaymentFormProps {
     bookingId?: string;
     bookingUuid?: string;
     bookingGroupId?: string;
+    /** Office payment-link token; the server reads the amount from that stored order. */
+    paymentLinkToken?: string;
     serviceDate?: string;
     serviceTime?: string;
     serviceType?: string | string[];

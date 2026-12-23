@@ -71,6 +71,27 @@
       "when": 1797989984725,
       "tag": "0009_payment_safety_and_payout_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798026707509,
+      "tag": "0010_refund_marker_client_cancel_care_report_review_attendance_distance",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798026760368,
+      "tag": "0011_care_report_not_stamped_on_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798026932170,
+      "tag": "0012_client_cancel_passes_client_guards",
+      "breakpoints": true
     }
   ]
 }

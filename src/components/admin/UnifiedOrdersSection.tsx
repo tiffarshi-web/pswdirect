@@ -2,13 +2,14 @@
 // Payment Recovery Queue into a single admin tab with sub-tabs.
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Calendar, BarChart3, List, AlertCircle, DollarSign, AlertTriangle } from "lucide-react";
+import { Calendar, BarChart3, List, AlertCircle, DollarSign, AlertTriangle, FileText } from "lucide-react";
 import { DailyOperationsCalendar } from "./DailyOperationsCalendar";
 import { OrderStatisticsSection } from "./OrderStatisticsSection";
 import { OrderListSection } from "./OrderListSection";
 import { RecoveryQueueSection } from "./RecoveryQueueSection";
 import { RefundDecisionsSection } from "./RefundDecisionsSection";
 import { IncompletePaymentsSection } from "./IncompletePaymentsSection";
+import { CareReportResendSection } from "./CareReportResendSection";
 
 export const UnifiedOrdersSection = () => {
   return (
@@ -46,6 +47,10 @@ export const UnifiedOrdersSection = () => {
             <DollarSign className="w-4 h-4" />
             Refund Decisions
           </TabsTrigger>
+          <TabsTrigger value="care-reports" className="gap-1.5">
+            <FileText className="w-4 h-4" />
+            Care Reports
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="calendar" className="mt-4">
@@ -70,6 +75,10 @@ export const UnifiedOrdersSection = () => {
 
         <TabsContent value="refunds" className="mt-4">
           <RefundDecisionsSection />
+        </TabsContent>
+
+        <TabsContent value="care-reports" className="mt-4">
+          <CareReportResendSection />
         </TabsContent>
       </Tabs>
     </div>

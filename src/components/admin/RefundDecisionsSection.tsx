@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertCircle, CheckCircle2, RefreshCw, Loader2, DollarSign, ShieldCheck } from "lucide-react";
+import { AlertCircle, CheckCircle2, RefreshCw, Loader2, DollarSign, ShieldCheck, Flag } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
@@ -59,6 +59,9 @@ export const RefundDecisionsSection = () => {
   const [decision, setDecision] = useState<Decision | "">("");
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
+  // Office-only "Refund needed" markers, keyed by order id.
+  const [markers, setMarkers] = useState<Record<string, { needed: boolean; note: string | null; by: string | null }>>({});
+  const [markingId, setMarkingId] = useState<string | null>(null);
   const { eqValue: provinceEq } = useProvinceFilter();
 
   const load = useCallback(async () => {
@@ -79,6 +82,17 @@ export const RefundDecisionsSection = () => {
       toast.error(`Failed to load: ${error.message}`);
     } else {
       setRows((data || []) as Row[]);
+      // Only active markers are needed, and there are few of them.
+      const { data: mk, error: mkErr } = await supabase
+        .from("order_refund_markers")
+        .select("booking_id, refund_needed, note, marked_by")
+        .eq("refund_needed", true)
+        .order("booking_id")
+        .limit(1000);
+      if (mkErr) toast.error(`Failed to load "Refund needed" markers: ${mkErr.message}`);
+      const map: Record<string, { needed: boolean; note: string | null; by: string | null }> = {};
+      (mk || []).forEach((m) => { map[m.booking_id] = { needed: m.refund_needed, note: m.note, by: m.marked_by }; });
+      setMarkers(map);
     }
     setLoading(false);
   }, [provinceEq]);
@@ -89,6 +103,24 @@ export const RefundDecisionsSection = () => {
 
   const pending = rows.filter((r) => (r.cancellation_refund_decision || "pending_review") === "pending_review");
   const resolved = rows.filter((r) => (r.cancellation_refund_decision || "pending_review") !== "pending_review");
+
+  // Internal marker only: never issues a refund and never notifies the client.
+  const toggleRefundNeeded = async (r: Row) => {
+    const next = !markers[r.id]?.needed;
+    setMarkingId(r.id);
+    const { error } = await supabase.rpc("admin_set_refund_needed", {
+      p_booking_id: r.id,
+      p_needed: next,
+      p_note: null,
+    });
+    setMarkingId(null);
+    if (error) {
+      toast.error(`Could not update marker: ${error.message}`);
+      return;
+    }
+    setMarkers((prev) => ({ ...prev, [r.id]: { needed: next, note: prev[r.id]?.note ?? null, by: prev[r.id]?.by ?? null } }));
+    toast.success(next ? "Marked \"Refund needed\" (office only — no refund issued)" : "\"Refund needed\" marker removed");
+  };
 
   const openResolve = (r: Row) => {
     setSelected(r);
@@ -151,6 +183,12 @@ export const RefundDecisionsSection = () => {
                   <Icon className="w-3 h-3 mr-1" />
                   {meta.label}
                 </Badge>
+                {markers[r.id]?.needed && (
+                  <Badge variant="outline" className="bg-rose-100 text-rose-800 border-rose-300">
+                    <Flag className="w-3 h-3 mr-1" />
+                    Refund needed
+                  </Badge>
+                )}
               </div>
               <p className="text-sm text-muted-foreground">
                 {r.client_name} · {r.client_email}
@@ -161,8 +199,17 @@ export const RefundDecisionsSection = () => {
                 {r.cancelled_by ? ` by ${r.cancelled_by}` : ""}
               </p>
             </div>
-            <div className="text-right">
+            <div className="text-right space-y-1">
               <p className="font-semibold text-foreground">${(r.total || 0).toFixed(2)}</p>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="block ml-auto"
+                disabled={markingId === r.id}
+                onClick={() => toggleRefundNeeded(r)}
+              >
+                {markers[r.id]?.needed ? "Remove \"Refund needed\"" : "Mark \"Refund needed\""}
+              </Button>
               <Button size="sm" variant={d === "pending_review" ? "default" : "outline"} onClick={() => openResolve(r)}>
                 {d === "pending_review" ? "Resolve" : "Update"}
               </Button>
@@ -197,6 +244,7 @@ export const RefundDecisionsSection = () => {
             </CardTitle>
             <CardDescription>
               Every cancelled, paid booking must have a financial decision: refunded, retained per policy, or pending review.
+              "Refund needed" is an office-only marker — it does not issue a refund or tell the client anything. Only the "Refunded" decision does.
             </CardDescription>
           </div>
           <Button variant="outline" size="sm" onClick={load} disabled={loading}>

@@ -237,6 +237,8 @@ const PaymentLinkPage = () => {
             bookingDetails={{
               services: order?.service_type || "",
               serviceDate: payload.serviceDate || "",
+              // The server loads the amount from this payment link's stored order.
+              paymentLinkToken: token,
             }}
             onPaymentSuccess={handlePaymentSuccess}
             onPaymentError={handlePaymentError}

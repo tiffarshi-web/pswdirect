@@ -3,6 +3,11 @@ import Stripe from "npm:stripe@14.21.0";
 import { assertNotQaBooking } from "../_shared/qaIsolation.ts";
 import { getStripeSecretKey, modeForRecord, StripeModeError } from "../_shared/stripeMode.ts";
 import { computeOrderTotals, resolveServiceCode, resolveServiceCodeStrict } from "../_shared/pricingTax.ts";
+import { authorizePaymentAttach, isUuid, resolveChargeCents } from "../_shared/paymentOrder.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const json = (body: unknown, status: number) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -68,16 +73,134 @@ serve(async (req) => {
 
     // IMPORTANT: We no longer accept cardNumber, expiry, or cvc from the client.
     // Card data is collected securely via Stripe Elements on the client side.
-    const { amount, customerEmail, bookingDetails, isLiveMode, unservedOrderId, paymentLinkToken, bookingSessionId, bookingGroupId: bookingGroupIdIn } = await req.json();
+    // NOTE: any `amount` sent by the browser is deliberately ignored. The amount
+    // charged is always the total stored on the order (see below).
+    const reqBody = await req.json();
+    const { customerEmail, isLiveMode, bookingSessionId } = reqBody;
+    const bookingDetails: Record<string, any> = { ...(reqBody.bookingDetails || {}) };
 
-    // Validate minimum amount ($20 = 2000 cents)
-    const minimumAmount = 2000;
-    if (amount < minimumAmount) {
-      return new Response(
-        JSON.stringify({ error: `Minimum payment amount is $20.00. Current amount: $${(amount / 100).toFixed(2)}` }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+    // ── ORDER RESOLUTION + AUTHORIZATION ──
+    // A payment can only be created for a real order found on the server by
+    // its private reference: the order id, the multi-day group id, or a valid
+    // office payment-link token. The sequential order number is never accepted
+    // as an identity, and no payment is created when no order is found.
+    const supaUrl0 = Deno.env.get("SUPABASE_URL");
+    const supaKey0 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!supaUrl0 || !supaKey0) {
+      return json({ error: "order_lookup_unavailable", message: "We couldn't load this order. Please try again — no card was charged." }, 503);
     }
+    const svc = createClient(supaUrl0, supaKey0);
+
+    const rawBookingUuid = bookingDetails.bookingUuid;
+    const rawGroupId = bookingDetails.bookingGroupId || reqBody.bookingGroupId;
+    const rawLinkToken = reqBody.paymentLinkToken || bookingDetails.paymentLinkToken;
+    const bookingGroupIdIn: string | null = isUuid(rawGroupId) ? rawGroupId : null;
+    const verifiedBookingUuid: string | null = !bookingGroupIdIn && isUuid(rawBookingUuid) ? rawBookingUuid : null;
+    let paymentLinkToken = "";
+    let unservedOrderId = "";
+
+    // Who is calling? (office admin / signed-in account / guest)
+    const caller = { isAdmin: false, userId: null as string | null, email: null as string | null };
+    try {
+      const bearer = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+      if (bearer) {
+        const { data: u } = await svc.auth.getUser(bearer);
+        if (u?.user) {
+          caller.userId = u.user.id;
+          caller.email = u.user.email || null;
+          const { data: roleRow } = await svc.from("user_roles").select("role")
+            .eq("user_id", u.user.id).eq("role", "admin").maybeSingle();
+          caller.isAdmin = !!roleRow;
+        }
+      }
+    } catch (_e) {
+      // Treated as a guest caller.
+    }
+
+    let chargeAmount = 0;
+    let verifiedBookingCode = "";
+    try {
+      if (bookingGroupIdIn) {
+        const { data: gRow, error: gErr } = await svc.from("booking_groups")
+          .select("id, total").eq("id", bookingGroupIdIn).maybeSingle();
+        if (gErr) throw gErr;
+        const { data: gv, error: gvErr } = await svc.from("bookings")
+          .select("user_id, client_email, payment_status, status")
+          .eq("booking_group_id", bookingGroupIdIn).limit(50);
+        if (gvErr) throw gvErr;
+        if (!gRow || !gv || gv.length === 0) {
+          return json({ error: "order_not_found", message: "We couldn't find this order. Please start your booking again — no card was charged." }, 404);
+        }
+        for (const v of gv) {
+          const d = authorizePaymentAttach(
+            { userId: v.user_id, clientEmail: v.client_email, paymentStatus: v.payment_status, status: v.status }, caller);
+          if (!d.ok) {
+            console.warn("🚫 payment refused for group", bookingGroupIdIn, d.error);
+            return json({ error: d.error, message: d.error === "already_paid"
+              ? "This booking has already been paid. We did not charge you again."
+              : "This order can't be paid from this account. Please call our office." }, d.httpStatus);
+          }
+        }
+        const c = resolveChargeCents(gRow.total);
+        if (!c.ok) {
+          return json({ error: c.error, message: "This order has no valid total on file, so it can't be charged. Please call our office." }, 400);
+        }
+        chargeAmount = c.cents;
+      } else if (verifiedBookingUuid) {
+        const { data: bRow0, error: bErr0 } = await svc.from("bookings")
+          .select("id, booking_code, total, user_id, client_email, payment_status, status")
+          .eq("id", verifiedBookingUuid).maybeSingle();
+        if (bErr0) throw bErr0;
+        if (!bRow0) {
+          return json({ error: "order_not_found", message: "We couldn't find this order. Please start your booking again — no card was charged." }, 404);
+        }
+        const d = authorizePaymentAttach(
+          { userId: bRow0.user_id, clientEmail: bRow0.client_email, paymentStatus: bRow0.payment_status, status: bRow0.status }, caller);
+        if (!d.ok) {
+          console.warn("🚫 payment refused for order", verifiedBookingUuid, d.error);
+          return json({ error: d.error, message: d.error === "already_paid"
+            ? "This booking has already been paid. We did not charge you again."
+            : "This order can't be paid from this account. Please call our office." }, d.httpStatus);
+        }
+        const c = resolveChargeCents(bRow0.total);
+        if (!c.ok) {
+          return json({ error: c.error, message: c.error === "below_minimum"
+            ? "Minimum payment amount is $20.00."
+            : "This order has no valid total on file, so it can't be charged. Please call our office." }, 400);
+        }
+        chargeAmount = c.cents;
+        verifiedBookingCode = bRow0.booking_code || "";
+      } else if (typeof rawLinkToken === "string" && rawLinkToken.length >= 16) {
+        const { data: uo, error: uoErr } = await svc.from("unserved_orders")
+          .select("id, status, pending_expires_at, full_client_payload")
+          .eq("payment_link_token", rawLinkToken).maybeSingle();
+        if (uoErr) throw uoErr;
+        const expired = uo?.pending_expires_at && new Date(uo.pending_expires_at) < new Date();
+        if (!uo || uo.status !== "PAYMENT_SENT" || expired) {
+          return json({ error: "payment_link_invalid", message: "This payment link is no longer valid. Please call our office." }, 400);
+        }
+        const payload = (uo.full_client_payload || {}) as Record<string, unknown>;
+        const c = resolveChargeCents(payload.total ?? payload.subtotal);
+        if (!c.ok) {
+          return json({ error: c.error, message: "This payment link has no valid total on file. Please call our office." }, 400);
+        }
+        chargeAmount = c.cents;
+        paymentLinkToken = rawLinkToken;
+        unservedOrderId = uo.id;
+      } else {
+        return json({ error: "order_required", message: "We couldn't find the order for this payment. Please start your booking again — no card was charged." }, 400);
+      }
+    } catch (lookupErr) {
+      // Fail closed: never fall back to a browser-supplied amount.
+      console.error("❌ order lookup failed — payment not created:", lookupErr);
+      return json({ error: "order_lookup_failed", message: "We couldn't load this order. Please try again — no card was charged." }, 503);
+    }
+
+    // From here on only server-verified identities are used.
+    bookingDetails.bookingUuid = verifiedBookingUuid || "";
+    bookingDetails.bookingCode = verifiedBookingCode;
+    bookingDetails.bookingId = verifiedBookingCode;
+    bookingDetails.bookingGroupId = bookingGroupIdIn || "";
 
     // ── HARD CONTACT GUARD ──
     // Refuse to create a PaymentIntent without an email + a 10-digit phone.
@@ -216,13 +339,10 @@ serve(async (req) => {
       );
     }
 
-    // ── SERVER-AUTHORITATIVE AMOUNT ──
-    // The browser-supplied `amount` is a hint only. When the booking row
-    // exists, the DB total (which already includes HST, surge and any
-    // admin-entered parking fee) is the single source of truth for what we
-    // charge. This closes the tampering hole and guarantees parking fees are
-    // actually collected.
-    let chargeAmount = amount;
+    // ── FROZEN-TOTAL INTEGRITY CHECK ──
+    // `chargeAmount` was already set from the stored order total above. Here
+    // the stored total is checked against the authoritative tax engine, and
+    // checkout is refused before Stripe if they disagree.
     try {
       const supaUrlA = Deno.env.get("SUPABASE_URL");
       const supaKeyA = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -288,18 +408,10 @@ serve(async (req) => {
           }
         }
 
-        const dbTotalCents = Math.round(Number(bRow?.total ?? 0) * 100);
-        if (dbTotalCents >= 2000) {
-          if (dbTotalCents !== amount) {
-            console.warn(
-              `⚠️ Amount override — client sent ${amount}¢, DB total is ${dbTotalCents}¢ (parking ${bRow?.parking_fee ?? 0}). Charging DB total.`
-            );
-          }
-          chargeAmount = dbTotalCents;
-        }
       }
     } catch (amtErr) {
-      console.warn("Server amount lookup failed, using client amount:", amtErr);
+      console.error("❌ order total integrity check failed — payment not created:", amtErr);
+      return json({ error: "order_lookup_failed", message: "We couldn't verify this order's total. Please try again — no card was charged." }, 503);
     }
 
     // ── MULTI-DAY GROUP AMOUNT ──
@@ -470,7 +582,7 @@ serve(async (req) => {
       automatic_payment_methods: { enabled: true },
       setup_future_usage: "off_session",
       metadata: {
-        booking_id: bookingDetails?.bookingUuid || bookingDetails?.bookingId || "",
+        booking_id: bookingDetails?.bookingUuid || "",
         booking_code: bookingDetails?.bookingCode || bookingDetails?.bookingId || "",
         booking_session_id: bookingSessionId || "",
         serviceDate: bookingDetails?.serviceDate || "",
@@ -533,66 +645,53 @@ serve(async (req) => {
             .eq("id", bookingGroupId);
           await supaL.from("bookings")
             .update({ stripe_payment_intent_id: paymentIntent.id })
-            .eq("booking_group_id", bookingGroupId);
+            .eq("booking_group_id", bookingGroupId)
+            .neq("payment_status", "paid");
         }
       } catch (glErr) {
         console.warn("Group PI link failed:", glErr);
       }
     }
 
-    // ── Bidirectional link: stamp the PaymentIntent id onto the booking row.
-    // If no booking row exists yet (frontend skipped the draft step), create a
-    // recovery placeholder so admins still see the attempt in Incomplete Payments.
+    // ── Attach the payment reference to the verified order only ──
+    // The order was resolved and authorized above by its private id, and this
+    // PaymentIntent was created in this same request for that order's stored
+    // total. It is attached by id only, and never onto an order that is
+    // already paid. The sequential order number is not accepted here.
     try {
-      const supaUrl = Deno.env.get("SUPABASE_URL");
-      const supaKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-      if (supaUrl && supaKey) {
-        const { createClient } = await import("npm:@supabase/supabase-js@2");
-        const supa = createClient(supaUrl, supaKey);
-        const bookingUuid = bookingDetails?.bookingUuid || "";
-        const bookingCode = bookingDetails?.bookingCode || bookingDetails?.bookingId || "";
-
-        let linked = false;
-        if (bookingUuid || bookingCode) {
-          const q = supa.from("bookings").update({
-            stripe_payment_intent_id: paymentIntent.id,
-            updated_at: new Date().toISOString(),
-          });
-          const { data, error: linkErr } = bookingUuid
-            ? await q.eq("id", bookingUuid).select("id")
-            : await q.eq("booking_code", bookingCode).select("id");
-          if (linkErr) {
-            console.warn("⚠️ Could not link PI to booking:", linkErr.message);
-          } else if (data && data.length > 0) {
-            linked = true;
-            console.log("🔗 Linked PI", paymentIntent.id, "→ booking", bookingUuid || bookingCode);
-          }
-        }
-
-        if (!linked) {
-          // No matching booking — auto-create a recovery placeholder so the
-          // payment attempt is never invisible.
-          const { data: recId, error: recErr } = await supa.rpc("create_recovery_booking_from_pi", {
-            p_payment_intent_id: paymentIntent.id,
-            p_amount: amount / 100,
-            p_client_email: customerEmail || "",
-            p_client_name: bookingDetails?.clientName || null,
-            p_client_phone: bookingDetails?.clientPhone || null,
-            p_service_type: Array.isArray(bookingDetails?.serviceType)
-              ? bookingDetails.serviceType.join(",")
-              : (bookingDetails?.serviceType || null),
-            p_service_date: bookingDetails?.serviceDate || null,
-            p_service_time: bookingDetails?.serviceTime || null,
-            p_payment_status: "awaiting_payment",
-            p_status: "awaiting_payment",
-            p_source: "create_payment_intent_no_draft",
-          });
-          if (recErr) console.warn("⚠️ Recovery booking RPC failed:", recErr.message);
-          else console.log("🩺 Recovery booking created:", recId, "for PI", paymentIntent.id);
-        }
+      if (verifiedBookingUuid) {
+        const { data, error: linkErr } = await svc.from("bookings").update({
+          stripe_payment_intent_id: paymentIntent.id,
+          updated_at: new Date().toISOString(),
+        })
+          .eq("id", verifiedBookingUuid)
+          .neq("payment_status", "paid")
+          .select("id");
+        if (linkErr) console.warn("⚠️ Could not link PI to booking:", linkErr.message);
+        else if (data && data.length > 0) console.log("🔗 Linked PI", paymentIntent.id, "→ booking", verifiedBookingUuid);
+      } else if (!bookingGroupId && paymentLinkToken) {
+        // Office payment-link orders have no booking row yet — keep the
+        // existing placeholder so the attempt is visible in Incomplete Payments.
+        const { data: recId, error: recErr } = await svc.rpc("create_recovery_booking_from_pi", {
+          p_payment_intent_id: paymentIntent.id,
+          p_amount: chargeAmount / 100,
+          p_client_email: customerEmail || "",
+          p_client_name: bookingDetails?.clientName || null,
+          p_client_phone: bookingDetails?.clientPhone || null,
+          p_service_type: Array.isArray(bookingDetails?.serviceType)
+            ? bookingDetails.serviceType.join(",")
+            : (bookingDetails?.serviceType || null),
+          p_service_date: bookingDetails?.serviceDate || null,
+          p_service_time: bookingDetails?.serviceTime || null,
+          p_payment_status: "awaiting_payment",
+          p_status: "awaiting_payment",
+          p_source: "create_payment_intent_no_draft",
+        });
+        if (recErr) console.warn("⚠️ Recovery booking RPC failed:", recErr.message);
+        else console.log("🩺 Recovery booking created:", recId, "for PI", paymentIntent.id);
       }
     } catch (linkEx) {
-      console.warn("⚠️ Bidirectional link/recovery exception (non-fatal):", linkEx);
+      console.warn("⚠️ Payment reference link exception (non-fatal):", linkEx);
     }
 
     return new Response(
