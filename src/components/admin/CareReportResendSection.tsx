@@ -45,6 +45,13 @@ export const careReportEntries = (sheet: unknown): Array<{ label: string; value:
     }));
 };
 
+export const parseFunctionReply = (data: unknown): { success?: boolean; skipped?: string; error?: string } | null => {
+  if (typeof data === "string") {
+    try { return JSON.parse(data); } catch { return null; }
+  }
+  return (data as { success?: boolean; skipped?: string; error?: string }) ?? null;
+};
+
 type QueueRow = {
   booking_id: string;
   booking_code: string;
@@ -93,8 +100,10 @@ export const CareReportResendSection = () => {
         body: { booking_id: row.booking_id, force: true },
       });
       if (error) throw new Error(error.message);
-      if (!data?.success) {
-        throw new Error(data?.skipped ? `Not sent (${data.skipped})` : data?.error || "The email was not accepted for delivery");
+      // The function replies without a JSON content type, so the body can arrive as text.
+      const res = parseFunctionReply(data);
+      if (!res?.success) {
+        throw new Error(res?.skipped ? `Not sent (${res.skipped})` : res?.error || "The email was not accepted for delivery");
       }
       return row;
     },
@@ -103,7 +112,7 @@ export const CareReportResendSection = () => {
       invalidate();
     },
     onError: (e: Error) => toast.error(`Resend failed: ${e.message}`),
-    onSettled: () => setConfirmRow(null),
+    onSettled: () => { setConfirmRow(null); invalidate(); },
   });
 
   const setDecision = useMutation({

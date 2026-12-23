@@ -6,6 +6,8 @@ import {
   resolveChargeCents,
 } from "../../../supabase/functions/_shared/paymentOrder";
 
+import { parseFunctionReply } from "@/components/admin/CareReportResendSection";
+
 const read = (p: string) => readFileSync(p, "utf8");
 const migration = read("drizzle/migrations/0010_refund_marker_client_cancel_care_report_review_attendance_distance.sql");
 const fnBody = (name: string) => {
@@ -92,6 +94,12 @@ describe("a client can cancel their own upcoming order without any refund", () =
 });
 
 describe("care reports are resent only by an office user, one at a time", () => {
+  it("reads a successful send whether the reply arrives as text or as an object", () => {
+    expect(parseFunctionReply('{"success":true}')?.success).toBe(true);
+    expect(parseFunctionReply({ success: true })?.success).toBe(true);
+    expect(parseFunctionReply('{"skipped":"care_sheet_voided"}')?.success).toBeUndefined();
+    expect(parseFunctionReply("not json")).toBeNull();
+  });
   it("sends only from the confirmed resend action", () => {
     const ui = read("src/components/admin/CareReportResendSection.tsx");
     expect(ui.match(/send-care-sheet-email/g)?.length).toBe(1);
