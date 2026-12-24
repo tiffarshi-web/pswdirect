@@ -90,6 +90,7 @@ export const ClientRecordsSection = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedClient, setSelectedClient] = useState<ClientRecord | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshVersion, setRefreshVersion] = useState(0);
   const [clientRecords, setClientRecords] = useState<ClientRecord[]>([]);
   const [careSheetToView, setCareSheetToView] = useState<{
     careSheet: CareSheetData;
@@ -208,11 +209,12 @@ export const ClientRecordsSection = () => {
       records.sort((a, b) => (b.lastServiceDate || "").localeCompare(a.lastServiceDate || ""));
 
       setClientRecords(records);
+      setSelectedClient(current => current ? records.find(record => record.id === current.id) || null : null);
       setLoading(false);
     };
 
     fetchClients();
-  }, []);
+  }, [provinceEq, refreshVersion]);
 
   // Filter clients
   const filteredClients = useMemo(() => {
@@ -295,6 +297,9 @@ export const ClientRecordsSection = () => {
           </div>
           <Button variant="outline" size="sm" onClick={() => { setSuggestedAlias(undefined); setMergeOpen(true); }}>
             Merge duplicate
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setRefreshVersion(version => version + 1)}>
+            Refresh
           </Button>
         </div>
 
@@ -595,6 +600,9 @@ export const ClientRecordsSection = () => {
           <CardDescription>
             Searchable database of all clients with order history and care sheet access.
           </CardDescription>
+          <Button variant="outline" size="sm" className="self-start" onClick={() => setRefreshVersion(version => version + 1)}>
+            Refresh
+          </Button>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Search */}
