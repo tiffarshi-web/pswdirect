@@ -165,6 +165,8 @@ export default function ApprovedHomeCareCityPage({ cityKey }: { cityKey: string 
             <li>Review the price and total, then submit your request.</li>
             <li>Address coverage, caregiver suitability and acceptance must be confirmed before relying on the visit. Agree on a reachable family contact and who resumes care after the accepted hours.</li>
           </ol>
+          <h2 className="text-2xl font-semibold mt-8 mb-4">Weekend visits in {n}</h2>
+          <p className="text-muted-foreground">You can request a Saturday or Sunday visit at your {n} address. Choose the exact hours, list the tasks that cannot wait until Monday, and say who will be home. If you are covering for a regular helper or family caregiver, leave their written routine and agree who takes over afterwards. Weekend and holiday visits are confirmed only when a suitable caregiver accepts, so keep a backup plan until then.</p>
           <div className="flex flex-wrap gap-3 mt-6"><Button asChild size="lg"><Link to="/">Book home care</Link></Button><SeoCallCta /></div>
         </section>
         <section className="border-t border-border px-4 py-8"><div className="max-w-4xl mx-auto">

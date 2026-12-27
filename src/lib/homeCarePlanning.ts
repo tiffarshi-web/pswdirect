@@ -1,4 +1,5 @@
 import { seoStartingRate } from "./seoDisplayPricing";
+import { getCityProfile, type CityTopic } from "./cityProfiles";
 
 export interface PlanningFAQ { q: string; a: string }
 
@@ -98,6 +99,8 @@ export function servicePlanningFAQs(service: string): PlanningFAQ[] {
   return TASK_PLANNING[service] ?? [];
 }
 
+const lowerFirst = (text?: string) => text && text.charAt(0).toLowerCase() + text.slice(1);
+
 /** Communication planning for actual daily tasks; never a fluency credential. */
 export function languageTaskPlanning(service: string, language: string): string {
   const prompts: Record<string, string> = {
@@ -111,7 +114,25 @@ export function languageTaskPlanning(service: string, language: string): string 
     "medication-reminder-services": "Explain how the person prefers a reminder and provide the written schedule from the pharmacy or care team. Prompts are for medication the client takes themselves; do not ask the caregiver to translate clinical advice, change a dose or administer medication.",
     "family-caregiver-relief": "Write a handover with familiar words for comfort, meals, rest and asking for help. Confirm a reachable family contact and who resumes care when the accepted hours end; language preference is not a promise of specialist dementia skills.",
   };
-  return `For a visit requested in ${language}, ${prompts[service] ?? "explain communication preferences, the agreed daily tasks and how consent or discomfort is expressed."} Confirm communication and task suitability with the accepting caregiver. Interpreting clinical advice remains outside this non-clinical visit.`;
+  return `For a visit requested in ${language}, ${lowerFirst(prompts[service]) ?? "explain communication preferences, the agreed daily tasks and how consent or discomfort is expressed."} Confirm communication and task suitability with the accepting caregiver. Interpreting clinical advice remains outside this non-clinical visit.`;
+}
+
+/** Planning advice keyed to verified city-profile topics; states no local language facts. */
+const LANGUAGE_LOCAL_PLANNING: Partial<Record<CityTopic, (city: string, language: string) => string>> = {
+  "multigenerational-households": (city, language) => `If several generations share the home in ${city}, name one main contact who can answer the caregiver's questions, and say which family members speak ${language}, English or both.`,
+  "commuter-community": (city, language) => `If the family will be at work or commuting from ${city} during the visit, leave a reachable number for someone who can speak with your loved one in ${language}.`,
+  "bilingual-care": (city, language) => `Say which language your loved one wants for everyday conversation and which one written notes should use at the ${city} home. The two are not always the same as ${language}.`,
+  "rural": (city) => `For a home outside the centre of ${city}, a language match may involve more travel. Offer more than one possible date and include clear directions.`,
+  "northern-community": (city) => `Distances around ${city} can be long. Offer more than one possible date so a language match has a better chance of being considered.`,
+  "seasonal-population": (city) => `If your loved one lives in ${city} for only part of the year, book for the home where the visit will happen.`,
+  "university-town": (city, language) => `If a relative studying or working in ${city} is the family contact, confirm when they can be reached and whether they can speak ${language} with your loved one by phone.`,
+  "aging-in-place": (city, language) => `For regular visits at a ${city} home, write the daily routine in both ${language} and English so any caregiver who accepts can follow it.`,
+};
+
+export function languageLocalPlanning(city: string, language: string): string[] {
+  if (language === "English") return []; // notes assume a language other than English
+  return (getCityProfile(city).topics ?? [])
+    .flatMap(topic => LANGUAGE_LOCAL_PLANNING[topic]?.(city, language) ?? []).slice(0, 2);
 }
 
 export function homeCareFAQs(place: string): PlanningFAQ[] {

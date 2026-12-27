@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin } from "lucide-react";
 import { cityToSlug, getNearbyCities, SEO_CITIES } from "@/lib/seoCityData";
+import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 import { EXPANDED_SERVICE_CONTENT } from "@/pages/seo/expandedServiceContent";
 
 /**
@@ -79,7 +80,8 @@ const RelatedServiceLinks = ({ city, currentServiceKey, currentServiceLabel }: P
   const seen = new Set<string>();
   const services = RELATED_SERVICES.map((s) => {
     const url = buildServiceUrl(s, citySlug);
-    if (!url) return null;
+    // Link only to pages that are open to search; never to noindex or redirecting variants.
+    if (!url || !isSitemapEligiblePath(url)) return null;
     if (currentServiceKey && s.expandedKey === currentServiceKey) return null;
     if (seen.has(url)) return null;
     seen.add(url);
@@ -98,7 +100,7 @@ const RelatedServiceLinks = ({ city, currentServiceKey, currentServiceLabel }: P
       if (pool.length >= 12) break;
     }
   }
-  const nearby = pool.slice(0, 12);
+  const nearby = pool.filter((n) => isSitemapEligiblePath(`/home-care-${cityToSlug(n)}`)).slice(0, 12);
 
   // Parent hub back-link — service-aware where an Ontario service hub exists.
   const SERVICE_HUB_MAP: Record<string, string> = {
@@ -240,7 +242,7 @@ export const PopularCityLinks = ({
           PSW Direct provides {serviceLabel.toLowerCase()} across every major Ontario city:
         </p>
         <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-          {CITIES.map((c) => {
+          {CITIES.filter((c) => isSitemapEligiblePath(build(cityToSlug(c)))).map((c) => {
             const slug = cityToSlug(c);
             return (
               <li key={c}>

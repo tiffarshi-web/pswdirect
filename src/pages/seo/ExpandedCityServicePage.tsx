@@ -6,7 +6,8 @@ import { Phone, MapPin, CheckCircle, Shield, Clock, ArrowRight } from "lucide-re
 import logo from "@/assets/logo.png";
 import { SITE_URL, OG_IMAGE, buildBreadcrumbList } from "@/lib/seoUtils";
 import { buildFAQSchema } from "@/lib/seoShared";
-import { getNearbyCities } from "@/lib/seoCityData";
+import { cityToSlug, getNearbyCities } from "@/lib/seoCityData";
+import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 import { BUSINESS_CONTACT } from "@/lib/contactConfig";
 import TrustSignals from "@/components/seo/TrustSignals";
 import ServingYourArea from "@/components/seo/ServingYourArea";
@@ -32,7 +33,8 @@ interface Props {
 const ExpandedCityServicePage = ({ city, service, serviceLabel, slug }: Props) => {
   const canonicalUrl = `${SITE_URL}/${slug}`;
   const content = EXPANDED_SERVICE_CONTENT[service];
-  const nearby = getNearbyCities(city).slice(0, 6);
+  const nearby = getNearbyCities(city)
+    .filter((n) => isSitemapEligiblePath(`/${service}-${cityToSlug(n)}`)).slice(0, 6);
   const title = `${serviceLabel} in ${city}, Ontario | PSW Direct`;
   const description = `${serviceLabel} in ${city} from vetted personal support workers, no contracts, from $40/hr. Book online with PSW Direct.`;
 

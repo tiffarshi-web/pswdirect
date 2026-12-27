@@ -1,4 +1,5 @@
 import { SEO_CITIES } from "@/lib/seoCityData";
+import { ONTARIO_CUSTOMER_CITIES } from "@/lib/ontarioCustomerCities";
 import { languageRoutes } from "./languageRoutes";
 
 /**
@@ -43,6 +44,13 @@ for (const city of cityKeys) {
   // --- C. Overnight care duplicates -> /overnight-care-{city} ---
   addRedirect(`psw-${city}-overnight-care`, `overnight-care-${city}`);
   addRedirect(`overnight-psw-${city}`, `overnight-care-${city}`);
+}
+
+// --- Weekend care is a schedule for home care, not a separate local service. The
+// home-care city page carries the weekend guidance. Cities without a canonical
+// home-care page keep their existing noindex page.
+for (const city of ONTARIO_CUSTOMER_CITIES) {
+  if (cityKeys.includes(city.key)) addRedirect(`weekend-home-care-${city.key}`, city.slug);
 }
 
 // Legacy punctuation variants of the registry's canonical St. Thomas slug.

@@ -13,6 +13,8 @@ import { languageRoutes } from "./languageRoutes";
 import { seoRoutes } from "./seoRoutes";
 import { SEO_SERVICES } from "./languageServiceCityRoutes";
 import { languageCitySlug } from "./languageCityRoutes";
+import LanguageNotListedNotice from "@/components/seo/LanguageNotListedNotice";
+import { isLanguageCityInventoryEligible, isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 
 interface Props {
   languageCode: string;
@@ -59,7 +61,13 @@ const serviceDescription = (service: string, lang: string, city: string) => {
   return descriptions[service] || descriptions["caregiver"];
 };
 
-const PSWLanguageServiceCityPage = ({
+/** Never describe a language as available where the coverage snapshot has no evidence for it. */
+const PSWLanguageServiceCityPage = (props: Props) =>
+  isLanguageCityInventoryEligible(languageCitySlug(props.languageSlug.replace("psw-language-", ""), props.citySlug.replace("psw-", "")))
+    ? <LanguageServiceCityContent {...props} />
+    : <LanguageNotListedNotice {...props} />;
+
+const LanguageServiceCityContent = ({
   languageCode, languageLabel, city, slug,
   citySlug, languageSlug, service, serviceLabel,
 }: Props) => {
@@ -336,7 +344,7 @@ const PSWLanguageServiceCityPage = ({
           </h2>
           <div className="flex flex-wrap gap-2">
             {SEO_SERVICES
-              .filter((s) => s.key !== service)
+              .filter((s) => s.key !== service && isSitemapEligiblePath(`/${langSlugClean}-${s.key}-${cityKey}`))
               .map((s) => (
                 <Link
                   key={s.key}
@@ -385,7 +393,7 @@ const PSWLanguageServiceCityPage = ({
               <p className="font-medium text-foreground text-sm">All {languageLabel} Caregivers</p>
             </Link>
             <Link
-              to="/book"
+              to="/"
               className="p-4 rounded-lg bg-card border border-border hover:border-primary/50 transition-colors text-center"
             >
               <Heart className="h-6 w-6 text-primary mx-auto mb-2" />
@@ -405,7 +413,7 @@ const PSWLanguageServiceCityPage = ({
               : `Quality ${serviceLabel.toLowerCase()} from ${languageLabel} speaking caregivers — starting at $40/hour. All caregivers are vetted and police-checked.`
             }
           </p>
-          <Link to="/book">
+          <Link to="/">
             <Button size="lg" className="px-8">{hc ? "Book Home Care" : "Request Caregiver"}</Button>
           </Link>
         </section>
