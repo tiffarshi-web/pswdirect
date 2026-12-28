@@ -5,6 +5,7 @@ export interface SeoEligibilityManifest {
   version: number;
   generatedAt: string;
   inventoryRadiusKm: number | null;
+  languageInventoryRadiusKm?: number;
   inventoryComplete: boolean;
   failedCities: string[];
   activeCityKeys: string[];

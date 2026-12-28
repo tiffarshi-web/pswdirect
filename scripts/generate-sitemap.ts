@@ -44,6 +44,9 @@ import { loadSeoPublicConfig, type SeoPublicConfig } from "./seoGenerationConfig
 const SUPABASE_FN = "https://pavibobervhqkfzwkotw.supabase.co/functions/v1/generate-sitemap";
 const SITE = "https://pswdirect.ca";
 const CHUNK_SIZE = 25000;
+// Language-and-city indexing uses a stricter evidence radius than general
+// coverage. This never changes booking, dispatch, or the live service radius.
+const LANGUAGE_CITY_MAX_RADIUS_KM = 50;
 
 type SitemapUrl = { loc: string; priority: string; freq: string };
 type CoverageInventoryRecord = { has_coverage: boolean; languages: string[] };
@@ -151,32 +154,47 @@ export async function fetchInventorySnapshot(
 
   const checkCity = async (city: (typeof SEO_CITIES)[number]) => {
     try {
-      const res = await fetcher(`${BACKEND_URL}/rest/v1/rpc/get_city_coverage_public`, {
-        signal: AbortSignal.timeout(20000),
-        method: "POST",
-        headers: {
-          apikey: PUBLISHABLE_KEY,
-          authorization: `Bearer ${PUBLISHABLE_KEY}`,
-          "content-type": "application/json",
-        },
-        body: JSON.stringify({ p_lat: city.lat, p_lng: city.lng, p_radius_km: radiusKm }),
-      });
+      const readCoverage = async (evidenceRadiusKm: number): Promise<CoverageInventoryRecord> => {
+        const res = await fetcher(`${BACKEND_URL}/rest/v1/rpc/get_city_coverage_public`, {
+          signal: AbortSignal.timeout(20000),
+          method: "POST",
+          headers: {
+            apikey: PUBLISHABLE_KEY,
+            authorization: `Bearer ${PUBLISHABLE_KEY}`,
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({ p_lat: city.lat, p_lng: city.lng, p_radius_km: evidenceRadiusKm }),
+        });
 
-      if (!res.ok) {
-        throw new Error(`Language-city inventory check failed for ${city.key}: ${res.status}`);
-      }
+        if (!res.ok) {
+          throw new Error(`Coverage inventory check failed for ${city.key}: ${res.status}`);
+        }
 
-      // Aggregate-only coverage evidence: one row, no caregiver identities.
-      const rows = (await res.json()) as CoverageInventoryRecord[];
-      const row = Array.isArray(rows) ? rows[0] : undefined;
-      if (!row || typeof row.has_coverage !== "boolean" || !Array.isArray(row.languages) ||
-        row.languages.some(code => typeof code !== "string")) {
-        throw new Error("malformed response");
-      }
-      const availableLanguageCodes = new Set<string>(row.has_coverage ? row.languages : []);
-      if (row.has_coverage) activeCityKeys.add(city.key);
+        // Aggregate-only coverage evidence: one row, no caregiver identities.
+        const rows = (await res.json()) as CoverageInventoryRecord[];
+        const row = Array.isArray(rows) ? rows[0] : undefined;
+        if (!row || typeof row.has_coverage !== "boolean" || !Array.isArray(row.languages) ||
+          row.languages.some(code => typeof code !== "string")) {
+          throw new Error("malformed response");
+        }
+        return row;
+      };
 
+      // General city coverage keeps the configured service radius. Language
+      // pages get their own aggregate lookup capped at 50 km, so a caregiver
+      // 50-75 km away can no longer open a language URL or its task variants.
+      const languageRadiusKm = Math.min(radiusKm, LANGUAGE_CITY_MAX_RADIUS_KM);
+      const [coverage, narrowerLanguageCoverage] = await Promise.all([
+        readCoverage(radiusKm),
+        languageRadiusKm === radiusKm ? Promise.resolve(null) : readCoverage(languageRadiusKm),
+      ]);
+      const languageCoverage = narrowerLanguageCoverage ?? coverage;
+      if (coverage.has_coverage) activeCityKeys.add(city.key);
+
+      const availableLanguageCodes = new Set<string>(languageCoverage.has_coverage ? languageCoverage.languages : []);
       availableLanguageCodes.forEach((code) => {
+        // A language opens only when the aggregate 50 km evidence explicitly
+        // lists its code; general city coverage alone is never sufficient.
         if (!languageByCode.has(code)) return;
         const langSlug = langSlugByCode.get(code);
         if (langSlug) indexable.add(languageCitySlug(langSlug, city.key));
@@ -276,7 +294,7 @@ function writeEligibilityManifest(snapshot: InventorySnapshot, sitemapPaths: str
   }
   const manifest = {
     version: 2,
-    ruleVersion: "ontario-catalog-planning-v5",
+    ruleVersion: "ontario-catalog-planning-v6-language-50km",
     customerPlanningCityKeys: ONTARIO_CUSTOMER_CITIES.map(city => city.key).sort(),
     municipalPlanningKeys: ONTARIO_MUNICIPAL_PLACES.map(place => place.key).sort(),
     customerPlanningPolicy: "Reviewed non-clinical catalog planning content; no local inventory or availability claim. Language and transport inventory gates unchanged.",
@@ -287,6 +305,7 @@ function writeEligibilityManifest(snapshot: InventorySnapshot, sitemapPaths: str
     verifiedRosterCityKeys: APPROVED_HOME_CARE_CITIES.map(city => city.key).sort(),
     generatedAt: new Date().toISOString(),
     inventoryRadiusKm: snapshot.radiusKm,
+    languageInventoryRadiusKm: Math.min(snapshot.radiusKm, LANGUAGE_CITY_MAX_RADIUS_KM),
     inventoryComplete: snapshot.complete,
     failedCities: [...snapshot.failedCities].sort(),
     activeCityKeys: [...snapshot.activeCityKeys].sort(),
