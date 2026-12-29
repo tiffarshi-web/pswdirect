@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, Heart, Search, TrendingUp } from "lucide-react";
 import { getNearbyCities, cityToSlug, SEO_CITIES } from "@/lib/seoCityData";
+import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 
 /**
  * Reusable internal-linking block for SEO city/service pages.
@@ -19,7 +20,7 @@ interface CityInternalLinksProps {
   nearbyPathPrefix?: string;
 }
 
-const FALLBACK_NEARBY = SEO_CITIES.slice(0, 5).map((c) => c.label);
+const FALLBACK_NEARBY = SEO_CITIES.slice(0, 12).map((c) => c.label);
 
 const SERVICES = [
   { label: "Home Care", to: "/home-care-services" },
@@ -48,7 +49,7 @@ const ALSO_SEARCHED: { to: string; variants: string[] }[] = [
   },
   {
     to: "/overnight-home-care",
-    variants: ["Overnight home care", "Overnight caregiver service", "Nighttime home care", "24-hour overnight care"],
+    variants: ["Overnight home care", "Overnight caregiver service", "Nighttime home care", "Overnight caregiver requests"],
   },
   {
     to: "/companionship-for-seniors",
@@ -70,6 +71,7 @@ const CityInternalLinks = ({ city, nearbyPathPrefix = "/home-care-" }: CityInter
   const nearbyRaw = city ? getNearbyCities(city) : [];
   const nearby = (nearbyRaw.length > 0 ? nearbyRaw : FALLBACK_NEARBY)
     .filter((n) => !city || n.toLowerCase() !== city.toLowerCase())
+    .filter((n) => isSitemapEligiblePath(`${nearbyPathPrefix}${cityToSlug(n)}`))
     .slice(0, 5);
 
   const seed = hashStr(city ?? "ontario");

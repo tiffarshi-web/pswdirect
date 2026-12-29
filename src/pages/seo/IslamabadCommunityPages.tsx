@@ -33,7 +33,7 @@ const HubExtra = () => (
       <li><Link className="text-primary underline font-medium" to="/islamabad-community-home-care-ontario">Home care and personal support</Link> — bathing, dressing, meals, medication reminders and companionship in Urdu.</li>
       <li><Link className="text-primary underline font-medium" to="/islamabad-community-doctor-escort-ontario">Doctor appointment escorts</Link> — a caregiver who accompanies your parent and helps them understand the visit.</li>
       <li><Link className="text-primary underline font-medium" to="/islamabad-community-hospital-discharge-care-ontario">Hospital discharge care</Link> — safe return home after a hospital stay, with the first days covered.</li>
-      <li><Link className="text-primary underline font-medium" to="/islamabad-community-overnight-care-ontario">Overnight care</Link> — an awake caregiver through the night for dementia, fall risk and post-surgery recovery.</li>
+      <li><Link className="text-primary underline font-medium" to="/islamabad-community-overnight-care-ontario">Overnight care</Link> — overnight hours can be requested. Each night is confirmed separately when a caregiver accepts.</li>
     </ul>
 
     <h3 className="text-xl md:text-2xl font-semibold mt-8 mb-3">What Cultural Matching Really Means</h3>
@@ -197,10 +197,10 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
   },
   "islamabad-community-overnight-care-ontario": {
     slug: "islamabad-community-overnight-care-ontario",
-    title: "Urdu-Speaking Overnight Caregiver in Ontario | Awake Night Care | PSW Direct",
-    description: "Awake overnight caregivers who speak Urdu or Punjabi, across Ontario. Night supervision for dementia, fall risk and recovery from $40/hr with no night surcharge.",
-    headline: "Overnight Care in Urdu Across Ontario",
-    subheadline: "An awake, vetted caregiver in the home through the night — for dementia wandering, fall prevention, toileting and post-hospital recovery — so the whole household can finally sleep.",
+    title: "Urdu-Speaking Overnight Caregiver Requests | PSW Direct",
+    description: "Request overnight hours at home in Ontario and add an Urdu or Punjabi language preference. $40/hour in 2-hour increments. Each night is confirmed separately.",
+    headline: "Overnight Care Requests in Urdu",
+    subheadline: "Ask for help at home during the night, with a caregiver who speaks Urdu or Punjabi if one is able to accept. A language match and overnight coverage are not guaranteed.",
     breadcrumbTrail: [
       { name: "Islamabad Community Care", url: "/islamabad-community-care-ontario" },
       { name: "Overnight Care", url: "/islamabad-community-overnight-care-ontario" },
@@ -209,9 +209,9 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
       <ServiceExtra
         heading="Nights Are the Hardest Part — You Do Not Have to Cover Them Alone"
         body={[
-          "In multi-generational homes, the night shift usually falls on a daughter or daughter-in-law who still works in the morning. Sundowning, bathroom trips, pain and confusion do not wait for daylight, and months of broken sleep quietly break the family caregiver first. An awake overnight caregiver takes that shift, in the language your parent responds to at 3 a.m.",
-          "Overnight shifts typically run eight to twelve hours. The caregiver stays awake for the full shift, monitors safety, assists with toileting and repositioning, gives medication reminders on schedule, calmly redirects dementia wandering, prepares a light halal snack when needed, and documents the night so the morning handover takes two minutes.",
-          "There is no nighttime surcharge — overnight care starts at $40/hr, the same as daytime, with no contract. Families often begin with two nights a week for respite and add nights as needed. Care is provided in Ontario, Canada only.",
+          "In multi-generational homes, the night shift usually falls on a daughter or daughter-in-law who still works in the morning. Sundowning, bathroom trips, pain and confusion do not wait for daylight, and months of broken sleep quietly break the family caregiver first. You can request a caregiver for those hours and ask for the language your parent is most comfortable with.",
+          "Describe the night clearly: start and end times, how often your parent gets up, what help they need, and whether the caregiver must stay awake. Confirm these points with the caregiver who accepts. This is non-clinical help, not medical monitoring, and it cannot guarantee that a fall or wandering will be prevented.",
+          "Overnight hours use the home-care rate of $40/hour in 2-hour increments, and your total is shown before you submit. Each night is a separate visit that needs a caregiver to accept it. Care is provided in Ontario, Canada only.",
         ]}
         related={[
           { to: "/overnight-home-care", label: "Overnight home care in Ontario" },
@@ -221,10 +221,10 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
       />
     ),
     faqs: [
-      { question: "Does the overnight caregiver stay awake?", answer: "Yes. Overnight shifts are awake-overnight by default, with active monitoring, scheduled check-ins and full documentation of the night." },
-      { question: "Is overnight care more expensive?", answer: "No. Overnight care starts at $40/hr, the same rate as daytime, with no nighttime surcharge." },
-      { question: "Can we book only two nights a week?", answer: "Yes. Many families start with one or two respite nights a week and adjust as needs change. There is no contract." },
-      { question: "Do caregivers have dementia experience?", answer: "Many of our overnight caregivers work regularly with dementia and Alzheimer's clients, including sundowning, wandering supervision and calm redirection." },
+      { question: "Does the overnight caregiver stay awake?", answer: "Do not assume it. Say in the request that you need someone awake, and confirm it with the caregiver who accepts before you rely on the night." },
+      { question: "Is overnight care more expensive?", answer: "Overnight hours use the home-care rate of $40/hour. Requests marked ASAP may include a rush fee. Your total is shown before you submit." },
+      { question: "Can we book only two nights a week?", answer: "Yes, you can request particular nights. Each one is confirmed separately, and there is no long-term contract." },
+      { question: "Do caregivers have dementia experience?", answer: "We do not promise specialist dementia training. Describe your parent's needs in the request so the caregiver can judge whether they are the right fit." },
     ],
   },
 };

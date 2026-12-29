@@ -1,22 +1,6 @@
 import HighConvertLandingPage, { type HighConvertPageConfig } from "./HighConvertLandingPage";
 
 const configs: Record<string, HighConvertPageConfig> = {
-  "help-with-bathing-elderly": {
-    slug: "help-with-bathing-elderly",
-    title: "Help with Bathing Elderly | Bathing Assistance Ontario | PSW Direct",
-    description: "Professional bathing assistance for elderly loved ones in Ontario. Vetted PSWs provide dignified personal hygiene support at home. From $40/hr.",
-    headline: "Bathing Assistance for Your Elderly Loved One",
-    subheadline: "Bathing can become difficult and dangerous as we age. PSW Direct provides compassionate, trained personal support workers who assist with bathing, grooming, and personal hygiene — safely and with dignity.",
-    breadcrumbTrail: [
-      { name: "Home Care", url: "/home-care" },
-      { name: "Bathing Assistance", url: "/help-with-bathing-elderly" },
-    ],
-    faqs: [
-      { question: "What does bathing assistance include?", answer: "A PSW assists with sponge baths, shower supervision, hair washing, skin care, oral hygiene, dressing, and grooming — all tailored to your loved one's comfort and needs." },
-      { question: "Can I request a female or male PSW?", answer: "Yes. PSW Direct allows you to specify a gender preference during booking to ensure your loved one's comfort and dignity." },
-      { question: "Is bathing assistance covered by insurance?", answer: "Many private insurance plans and Veterans Affairs Canada (VAC) cover personal care services including bathing assistance. PSW Direct supports insurance billing during booking." },
-    ],
-  },
   "senior-transportation-services": {
     slug: "senior-transportation-services",
     title: "Senior Transportation Services Ontario | Doctor Escorts | PSW Direct",
@@ -49,22 +33,6 @@ const configs: Record<string, HighConvertPageConfig> = {
       { question: "Can the PSW communicate with the doctor?", answer: "Yes. With your consent, the PSW can relay information to medical staff, take notes on instructions, and report back to family members after the appointment." },
     ],
   },
-  "companionship-for-seniors": {
-    slug: "companionship-for-seniors",
-    title: "Companionship for Seniors | Senior Companion Care | PSW Direct",
-    description: "Companionship services for seniors in Ontario. Vetted PSWs provide conversation, activities, walks, and social engagement to combat isolation. From $40/hr.",
-    headline: "Companionship Care for Seniors in Ontario",
-    subheadline: "Loneliness affects health as much as smoking 15 cigarettes a day. PSW Direct provides warm, engaging companionship for your elderly loved one — conversation, activities, walks, and genuine human connection.",
-    breadcrumbTrail: [
-      { name: "Home Care", url: "/home-care" },
-      { name: "Companionship for Seniors", url: "/companionship-for-seniors" },
-    ],
-    faqs: [
-      { question: "What does a companionship visit include?", answer: "Companionship visits include conversation, board games, card games, walks, reading, watching shows together, meal sharing, light outings, and general social engagement." },
-      { question: "Can companionship visits include personal care?", answer: "Yes. PSWs can combine companionship with personal care tasks like meal preparation, medication reminders, and light housekeeping during the same visit." },
-      { question: "How often should I book companionship visits?", answer: "Most families book 2-3 visits per week. However, PSW Direct is fully flexible — book daily visits or weekly check-ins based on your loved one's needs." },
-    ],
-  },
   "meal-preparation-for-seniors": {
     slug: "meal-preparation-for-seniors",
     title: "Meal Preparation for Seniors | Senior Nutrition Help | PSW Direct",
@@ -83,8 +51,6 @@ const configs: Record<string, HighConvertPageConfig> = {
   },
 };
 
-export const BathingAssistancePage = () => <HighConvertLandingPage config={configs["help-with-bathing-elderly"]} />;
 export const SeniorTransportPage = () => <HighConvertLandingPage config={configs["senior-transportation-services"]} />;
 export const DoctorAppointmentPage = () => <HighConvertLandingPage config={configs["doctor-appointment-assistance"]} />;
-export const CompanionshipPage = () => <HighConvertLandingPage config={configs["companionship-for-seniors"]} />;
 export const MealPrepPage = () => <HighConvertLandingPage config={configs["meal-preparation-for-seniors"]} />;

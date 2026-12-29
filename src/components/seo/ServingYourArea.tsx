@@ -1,4 +1,4 @@
-import { MapPin, Zap, Users, Network } from "lucide-react";
+import { MapPin, Users, Network } from "lucide-react";
 import { getNearbyCities } from "@/lib/seoCityData";
 
 interface ServingYourAreaProps {
@@ -47,11 +47,11 @@ const CITY_LANDMARKS: Record<string, { landmark: string; region: string }> = {
 
 const PARAGRAPH_VARIANTS = [
   (city: string, lm: string, region: string, nearby: string) =>
-    `We proudly provide home care services across ${city}, including areas near ${lm}, and surrounding communities such as ${nearby}, supporting families throughout ${region}.`,
+    `Families can request home care in ${city}, including homes near ${lm}. Requests from nearby communities such as ${nearby} are checked address by address.`,
   (city: string, lm: string, region: string, nearby: string) =>
-    `Our network of vetted personal support workers serves ${city} and the surrounding communities of ${nearby}, near ${lm} and across ${region}.`,
+    `Requests from ${city} and nearby communities such as ${nearby} are checked for the exact address, the timing and a caregiver who can accept.`,
   (city: string, lm: string, region: string, nearby: string) =>
-    `Families in ${city} — including those discharged from ${lm} — can book a trusted PSW once a suitable caregiver accepts. We also cover nearby towns like ${nearby} across ${region}.`,
+    `Coming home to ${city} after a stay at ${lm}? Share the written discharge instructions with your request. Coverage is confirmed for your exact address.`,
   (city: string, lm: string, region: string, nearby: string) =>
     `From neighbourhoods near ${lm} to the wider ${region}, families can request in-home care in ${city}; address coverage and caregiver acceptance are confirmed during booking.`,
 ];
@@ -79,14 +79,9 @@ const ServingYourArea = ({ city }: ServingYourAreaProps) => {
   );
 
   const bullets = [
-    { icon: Zap, text: `Fast response times in ${city} — most requests matched once a suitable caregiver accepts` },
-    { icon: Users, text: `Local PSWs available who know ${city} neighbourhoods` },
-    {
-      icon: Network,
-      text: nearbyList.length > 0
-        ? `Coverage in nearby towns: ${nearbyList.slice(0, 3).join(", ")}`
-        : `Coverage across ${meta.region}`,
-    },
+    { icon: MapPin, text: `Give the full ${city} address, unit number and entry instructions` },
+    { icon: Users, text: "A visit is confirmed only when a suitable caregiver accepts" },
+    { icon: Network, text: nearbyList.length > 0 ? `Planning for someone nearby? See ${nearbyList.slice(0, 3).join(", ")}` : "Offer a second date if your address is rural or remote" },
   ];
 
   return (
@@ -97,7 +92,7 @@ const ServingYourArea = ({ city }: ServingYourAreaProps) => {
       <div className="max-w-4xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 flex items-center gap-2">
           <MapPin className="w-6 h-6 text-primary" />
-          Serving Your Area in {city}
+          Requesting care in {city}
         </h2>
         <p className="text-base text-muted-foreground leading-relaxed mb-6">
           {paragraph}

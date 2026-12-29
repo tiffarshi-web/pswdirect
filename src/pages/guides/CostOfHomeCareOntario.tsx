@@ -3,64 +3,61 @@ import GuideLayout from "./GuideLayout";
 const CostOfHomeCareOntario = () => (
   <GuideLayout
     title="Cost of Home Care in Ontario"
-    metaTitle="Cost of Home Care in Ontario (2026) | PSW Direct"
-    metaDescription="How much does home care cost in Ontario? Compare agency rates vs. PSW Direct pricing. Home care starts at $40/hour with no contracts."
+    metaTitle="Home Care Costs in Ontario: How to Plan a Budget | PSW Direct"
+    metaDescription="Plan a home care budget in Ontario: work out the hours, price a week and compare quotes fairly. PSW Direct home care is $40/hour in 2-hour increments."
     slug="cost-of-home-care-ontario"
   >
     <section>
-      <h2 className="text-2xl font-bold text-foreground mb-3">Introduction</h2>
+      <h2 className="text-2xl font-bold text-foreground mb-3">Start with hours, not services</h2>
       <p>
-        Understanding the cost of home care in Ontario helps families plan ahead and make informed decisions. Whether you need a few hours of weekly companionship or daily personal support, knowing what to expect financially can reduce stress during an already challenging time.
+        The hourly rate matters less than how many hours you really need. Write down the tasks that have become difficult, group them into visits, and then price those visits. A clear task list is also what you need to compare one provider with another.
       </p>
     </section>
 
     <section>
-      <h2 className="text-2xl font-bold text-foreground mb-3">Average Home Care Costs in Ontario</h2>
+      <h2 className="text-2xl font-bold text-foreground mb-3">PSW Direct prices</h2>
+      <ul className="list-disc list-inside space-y-2 mt-3">
+        <li><strong>Home care:</strong> $40 per hour, booked in 2-hour increments</li>
+        <li><strong>Doctor escort:</strong> $50 per hour plus HST</li>
+        <li><strong>Hospital discharge support:</strong> $50 per hour plus HST</li>
+      </ul>
+      <p className="mt-3">Your total, including any applicable tax or rush fee, is shown before you submit. Cancellations are non-refundable.</p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl font-bold text-foreground mb-3">What a week can cost</h2>
+      <ul className="list-disc list-inside space-y-2 mt-3">
+        <li><strong>One 2-hour visit:</strong> $80</li>
+        <li><strong>Two 2-hour visits:</strong> $160</li>
+        <li><strong>Three 4-hour visits:</strong> $480</li>
+      </ul>
+      <p className="mt-3">These are examples at the home-care rate before any applicable tax. Each visit is confirmed when a suitable caregiver accepts.</p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl font-bold text-foreground mb-3">Compare quotes for the same visit</h2>
+      <p>Prices differ between providers, so ask each one for a written total for the same tasks, day and hours. Check these points:</p>
+      <ul className="list-disc list-inside space-y-2 mt-3">
+        <li>The shortest visit you can book</li>
+        <li>Tax, travel, rush, evening or holiday fees</li>
+        <li>What happens if you cancel or the caregiver cannot come</li>
+        <li>How caregivers are screened, and who records the visit</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 className="text-2xl font-bold text-foreground mb-3">Ask about publicly funded home care</h2>
       <p>
-        Home care costs vary depending on the type of service, location, and provider. Here's a general breakdown:
+        If the person qualifies, the Ontario government pays for home care arranged through Ontario Health atHome. Call 1-833-515-1234 to ask for an assessment, or read the{" "}
+        <a href="https://www.ontario.ca/page/home-community-care" target="_blank" rel="noopener" className="text-primary hover:underline">Ontario government's guide to home and community care</a>.
+        Families can use public and private visits together.
       </p>
-      <ul className="list-disc list-inside space-y-2 mt-3">
-        <li><strong>Traditional home care agencies:</strong> $45–$65 per hour</li>
-        <li><strong>Private PSW hire (independent):</strong> $20–$40 per hour (unvetted, no backup coverage)</li>
-        <li><strong>PSW Direct platform:</strong> Starting at $40 per hour with vetted caregivers</li>
-        <li><strong>Doctor escort services:</strong> Starting at $50 per hour</li>
-        <li><strong>Hospital discharge support:</strong> Starting at $50 per hour</li>
-      </ul>
     </section>
 
     <section>
-      <h2 className="text-2xl font-bold text-foreground mb-3">What Affects Pricing?</h2>
-      <ul className="list-disc list-inside space-y-2 mt-3">
-        <li><strong>Type of care:</strong> Personal care and mobility support cost more than companionship-only visits</li>
-        <li><strong>Location:</strong> Urban areas like Toronto may have slightly different availability than rural regions</li>
-        <li><strong>Duration:</strong> Longer shifts and recurring bookings may offer better value</li>
-        <li><strong>Time of day:</strong> Overnight or weekend care may carry a premium with some agencies</li>
-        <li><strong>Agency overhead:</strong> Traditional agencies include administrative costs, supervision fees, and markup</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2 className="text-2xl font-bold text-foreground mb-3">Government-Funded Home Care</h2>
+      <h2 className="text-2xl font-bold text-foreground mb-3">Insurance, benefits and tax</h2>
       <p>
-        Ontario's Home and Community Care program (through Ontario Health) provides some publicly funded home care services. However, wait times can be long and hours are often limited. Many families supplement government support with private PSW services for more flexible, immediate coverage.
-      </p>
-    </section>
-
-    <section>
-      <h2 className="text-2xl font-bold text-foreground mb-3">Tips to Manage Home Care Costs</h2>
-      <ul className="list-disc list-inside space-y-2 mt-3">
-        <li>Start with the minimum hours needed and adjust as required</li>
-        <li>Use a platform like PSW Direct to avoid agency markups</li>
-        <li>Check if private insurance or veterans' benefits cover home care</li>
-        <li>Ask about the Medical Expense Tax Credit (METC) for eligible care costs</li>
-        <li>Combine family caregiver support with professional PSW visits</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2 className="text-2xl font-bold text-foreground mb-3">Why PSW Direct Is More Affordable</h2>
-      <p>
-        PSW Direct eliminates traditional agency overhead. Families pay transparent hourly rates starting at $40 per hour — significantly less than the $55+ charged by most Toronto home care agencies. All PSWs are credential-verified, and booking takes minutes online.
+        PSW Direct cannot confirm that a plan will cover or repay home care. Ask your insurer or benefits program before you book, and ask a tax professional whether any of your care costs can be claimed.
       </p>
     </section>
   </GuideLayout>

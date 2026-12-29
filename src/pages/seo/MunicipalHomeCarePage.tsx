@@ -8,6 +8,7 @@ import { seoStartingRate } from "@/lib/seoDisplayPricing";
 import { buildBreadcrumbList } from "@/lib/seoUtils";
 import { homeCareFAQs, type PlanningFAQ } from "@/lib/homeCarePlanning";
 import PublicPswCityCards from "@/components/seo/PublicPswCityCards";
+import CareNeedLinks from "@/components/seo/CareNeedLinks";
 import HomeCarePlanningFAQs from "@/components/seo/HomeCarePlanningFAQs";
 import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 import { ONTARIO_MUNICIPAL_PLACES, municipalCommunityLinks, municipalNeighbours, type MunicipalPlace } from "@/lib/ontarioMunicipalPlaces";
@@ -54,8 +55,8 @@ export default function MunicipalHomeCarePage({ placeKey }: { placeKey: string }
   const setting = settingOf(p);
   const plan = SETTING_PLAN[setting];
   const where = p.regionLabel === "Ontario" ? "Ontario" : `${p.regionLabel}, Ontario`;
-  const title = `Home Care in ${n}, Ontario – In-Home PSW Help | PSW Direct`;
-  const description = `Plan in-home PSW support in ${n} (${p.regionLabel === "Ontario" ? "Ontario" : p.regionLabel}). $40/hour in 2-hour increments; address coverage and caregiver acceptance are confirmed at booking.`;
+  const title = `Home Care in ${n}, Ontario: Private PSW Help | PSW Direct`;
+  const description = `Private home care in ${n}${p.regionLabel === "Ontario" ? ", Ontario" : `, ${p.regionLabel}`}: how to request a PSW visit at your address. $40/hour in 2-hour increments; coverage confirmed first.`;
   const canonical = `${SITE_ORIGIN}/${p.slug}`;
   const rate = seoStartingRate("home-care");
   const communities = municipalCommunityLinks(p.key).filter(c => isSitemapEligiblePath(`/${c.slug}`));
@@ -116,12 +117,10 @@ export default function MunicipalHomeCarePage({ placeKey }: { placeKey: string }
           <div className="flex flex-wrap gap-3 mt-6"><Button asChild size="lg"><Link to="/">Book home care</Link></Button><SeoCallCta /></div>
         </section>
         <section className="border-t border-border px-4 py-8"><div className="max-w-4xl mx-auto">
-          <h2 className="text-xl font-semibold mb-4">Support for different family needs</h2>
+          <div className="mb-10"><CareNeedLinks heading="Find the right kind of help" /></div>
           <ul className="space-y-3 text-primary mb-8">
-            <li><Link to="/post-surgery-care-ontario" className="hover:underline">Planning non-clinical support at home after surgery</Link></li>
-            <li><Link to="/dementia-care-ontario" className="hover:underline">Dementia-related daily support and family respite planning</Link></li>
-            <li><Link to="/respite-care-ontario" className="hover:underline">Respite at home: planning a break and family handover</Link></li>
-            <li><Link to="/guides/cost-of-home-care-ontario" className="hover:underline">Planning home-care costs in Ontario</Link></li>
+            <li><Link to="/private-home-care" className="hover:underline">How private home care works in Ontario</Link></li>
+            <li><Link to="/home-care-cost-ontario" className="hover:underline">Home care costs per hour in Ontario</Link></li>
           </ul>
           {neighbours.length > 0 && <><h2 className="text-xl font-semibold mb-4">Other places in {p.regionLabel === "Ontario" ? "Ontario" : p.regionLabel}</h2>
           <ul className="grid sm:grid-cols-2 gap-3 text-primary">{neighbours.map(x => <li key={x.key}><Link to={`/${x.slug}`} className="hover:underline">Home care in {x.name}</Link></li>)}</ul></>}

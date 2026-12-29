@@ -236,10 +236,10 @@ export const PopularCityLinks = ({
     >
       <div className="max-w-4xl mx-auto">
         <h2 className="text-2xl font-bold text-foreground mb-2">
-          {serviceLabel} in Popular Ontario Cities
+          Plan home care by city
         </h2>
         <p className="text-muted-foreground mb-6">
-          PSW Direct provides {serviceLabel.toLowerCase()} across every major Ontario city:
+          City pages help you plan a request. Coverage is confirmed for your exact address.
         </p>
         <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {CITIES.filter((c) => isSitemapEligiblePath(build(cityToSlug(c)))).map((c) => {
@@ -251,7 +251,7 @@ export const PopularCityLinks = ({
                   className="text-primary hover:underline inline-flex items-center gap-1.5 text-sm"
                 >
                   <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span>{serviceLabel} in {c}</span>
+                  <span>{build(slug).startsWith("/home-care-") ? `Home care in ${c}` : `${serviceLabel} in ${c}`}</span>
                 </Link>
               </li>
             );

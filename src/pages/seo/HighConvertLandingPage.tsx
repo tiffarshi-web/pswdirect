@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Phone, CheckCircle, Clock, Shield, Users, Heart, Stethoscope, ArrowRight, MapPin, Moon, Building2, Zap } from "lucide-react";
+import { Phone, CheckCircle, Clock, Shield, Users, Heart, Stethoscope, ArrowRight, MapPin, Zap } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { SITE_URL, OG_IMAGE, buildBreadcrumbList, getNearbyCities } from "@/lib/seoUtils";
 import { buildFAQSchema } from "@/lib/seoShared";
@@ -21,7 +21,9 @@ import {
   getCtaCopy,
   getFaqs,
 } from "@/lib/cityContentVariation";
-import { SEO_CITIES } from "@/lib/seoCityData";
+import { SEO_CITIES, cityToSlug } from "@/lib/seoCityData";
+import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
+import CareNeedLinks from "@/components/seo/CareNeedLinks";
 
 /** Static fallback neighborhoods/regions when no nearby cities are mapped */
 const STATIC_NEARBY_FALLBACK = [
@@ -81,8 +83,8 @@ const defaultFaqs = (city?: string): { question: string; answer: string }[] => {
       answer: "Yes. You can book care for a parent, spouse, or any loved one. Select \"Someone Else\" during booking and provide their details.",
     },
     {
-      question: "Do you accept insurance or veterans benefits?",
-      answer: "Some plans, including Veterans Affairs Canada (VAC) and private insurance, may reimburse eligible services, but reimbursement is not guaranteed and depends on the insurer or program's approval. You can add payer details during booking.",
+      question: "Will my insurance or benefits pay for this?",
+      answer: "Care is paid for privately. We cannot confirm coverage or repayment under any insurance or benefit plan, so ask your plan before you book.",
     },
     {
       question: `How much does home care cost in ${loc}?`,
@@ -149,7 +151,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
           const slugMatch = SEO_CITIES.find((c) => c.label.toLowerCase() === name.toLowerCase());
           return slugMatch ? { name: slugMatch.label, slug: slugMatch.key } : null;
         })
-        .filter((x): x is { name: string; slug: string } => x !== null);
+        .filter((x): x is { name: string; slug: string } => x !== null && isSitemapEligiblePath(`/home-care-${x.slug}`));
     }
     return [];
   })();
@@ -359,7 +361,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
         <section className="px-4 py-10 bg-primary/5">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">{dynamicCta?.heading || "Request Care Online"}</h2>
-            <p className="text-muted-foreground mb-6">{dynamicCta?.body || "Tell us what you need and we check address coverage and suitability; your visit is confirmed only after a suitable caregiver accepts ."}</p>
+            <p className="text-muted-foreground mb-6">{dynamicCta?.body || "Tell us what you need and we check address coverage and suitability; your visit is confirmed only after a suitable caregiver accepts."}</p>
             <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">
                 Book Care Now <ArrowRight className="w-5 h-5 ml-2" />
@@ -469,30 +471,10 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
           </div>
         </section>
 
-        {/* Popular Services */}
-        <section className="bg-muted/50 px-4 py-12 md:py-16 border-y border-border">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
-              Popular Home Care Services
-            </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[
-                { label: "Dementia Care at Home", to: "/dementia-care-at-home", icon: Heart },
-                { label: "Hospital Discharge Support", to: "/home-care-after-hospital-discharge", icon: Building2 },
-                { label: "Help for Elderly Parents", to: "/help-for-elderly-parents-at-home", icon: Users },
-                { label: "Post-Surgery Care", to: "/post-surgery-care-at-home", icon: Stethoscope },
-                { label: "Overnight Senior Care", to: "/overnight-care-for-seniors", icon: Moon },
-                { label: "Alzheimer's Care", to: "/alzheimers-care-at-home", icon: Shield },
-              ].map(({ label, to, icon: Icon }) => (
-                <Link key={to} to={to} className="flex items-center gap-3 bg-card rounded-lg p-4 border border-border hover:shadow-md transition-shadow group">
-                  <Icon className="w-5 h-5 text-primary shrink-0" />
-                  <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{label}</span>
-                  <ArrowRight className="w-4 h-4 text-muted-foreground ml-auto shrink-0 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Help by situation: open pages only */}
+        <div className="bg-muted/50 px-4 py-12 md:py-16 border-y border-border"><div className="max-w-4xl mx-auto">
+          <CareNeedLinks heading={city ? `Find the right kind of help in ${city}` : "Find help by situation"} cityKey={city ? cityToSlug(city) : undefined} cityName={city} excludePath={`/${slug}`} />
+        </div></div>
 
         {/* Bottom CTA */}
         <section className="px-4 py-12 md:py-16 bg-secondary text-secondary-foreground">

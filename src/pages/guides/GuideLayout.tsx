@@ -66,14 +66,14 @@ const GuideLayout = ({ title, metaTitle, metaDescription, slug, children }: Guid
             <h2 className="text-2xl font-bold text-foreground mb-4">Find Personal Support Workers Near You</h2>
             <div className="flex flex-wrap gap-3">
               {[
-                { label: "Toronto", path: "/psw-toronto" },
-                { label: "Mississauga", path: "/psw-mississauga" },
-                { label: "Brampton", path: "/psw-brampton" },
-                { label: "Hamilton", path: "/psw-hamilton" },
-                { label: "Ottawa", path: "/psw-ottawa" },
+                { label: "Toronto", path: "/personal-support-worker-toronto" },
+                { label: "Mississauga", path: "/personal-support-worker-mississauga" },
+                { label: "Brampton", path: "/personal-support-worker-brampton" },
+                { label: "Hamilton", path: "/personal-support-worker-hamilton" },
+                { label: "Ottawa", path: "/personal-support-worker-ottawa" },
               ].map(({ label, path }) => (
                 <Link key={path} to={path} className="text-primary font-medium hover:underline text-sm">
-                  PSWs in {label} →
+                  Hire a PSW in {label} →
                 </Link>
               ))}
             </div>

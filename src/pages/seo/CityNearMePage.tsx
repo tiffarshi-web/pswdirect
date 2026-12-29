@@ -1,3 +1,4 @@
+import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 import PublicPswCityCards from "@/components/seo/PublicPswCityCards";
 import HighConvertLandingPage, { type HighConvertPageConfig } from "./HighConvertLandingPage";
 
@@ -11,8 +12,8 @@ const variantConfig: Record<string, (city: string, slug: string) => HighConvertP
   "home-care": (city, slug) => ({
     slug,
     city,
-    title: `Home Care Near Me in ${city}, Ontario | PSW Direct`,
-    description: `Planning home care near you in ${city}? Request a personal support worker for non-clinical daily help at $40/hour, booked in two-hour increments. 24/7 customer support.`,
+    title: `Home Care Near Me in ${city}: Check Your Address | PSW Direct`,
+    description: `Is home care available near you in ${city}? How to check your exact address, what to include in a request and what it costs. $40/hour in 2-hour increments.`,
     headline: `Home Care Near You in ${city}`,
     subheadline: `Request non-clinical home care at your ${city} address — personal care, companionship, mobility help and household tasks at $40/hour in two-hour increments. Exact-address availability and caregiver acceptance are confirmed during booking.`,
     breadcrumbTrail: [
@@ -70,9 +71,9 @@ const CityNearMePage = ({ city, slug, variant }: Props) => {
     <nav aria-label={`More home care planning for ${city}`} className="max-w-4xl mx-auto px-4 py-8">
       <h2 className="text-xl font-semibold mb-3">Plan care in {city}</h2>
       <ul className="grid gap-2 sm:grid-cols-2 list-disc pl-5">
-        <li><a className="underline" href={`/home-care-${cityKey}`}>Home care in {city}</a></li>
-        <li><a className="underline" href={`/personal-support-worker-${cityKey}`}>Personal support worker in {city}</a></li>
-        <li><a className="underline" href="/home-care-ontario">Home care across Ontario</a></li>
+        {isSitemapEligiblePath(`/home-care-${cityKey}`) && <li><a className="underline" href={`/home-care-${cityKey}`}>Home care in {city}</a></li>}
+        {isSitemapEligiblePath(`/personal-support-worker-${cityKey}`) && <li><a className="underline" href={`/personal-support-worker-${cityKey}`}>Hire a personal support worker in {city}</a></li>}
+        <li><a className="underline" href="/private-home-care">How private home care works</a></li>
         <li><a className="underline" href="/home-care-near-me">Find home care near me</a></li>
       </ul>
     </nav>

@@ -26,8 +26,6 @@ const CITY_LANDMARKS: Record<string, { hospitals: string[]; areas: string[]; reg
   Etobicoke: { hospitals: ["Etobicoke General Hospital"], areas: ["Mimico", "Long Branch", "Rexdale"], region: "west Toronto" },
 };
 
-const FALLBACK = { hospitals: ["the local hospital and community health centre"], areas: ["surrounding neighbourhoods"], region: "the region" };
-
 const hashStr = (s: string): number => {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
@@ -60,23 +58,22 @@ const HELP_ITEMS = [
 ];
 
 const WHO_ITEMS = [
-  { icon: Users, title: "Seniors living alone", desc: "Older adults who want to age in place safely with help during the day, evening, or overnight." },
+  { icon: Users, title: "Seniors living alone", desc: "Older adults who want to stay at home with help during the day, evening, or overnight." },
   { icon: HeartHandshake, title: "Families needing support", desc: "Adult children juggling work, kids, and caregiving who want to request help with a parent's daily routine." },
-  { icon: ShieldCheck, title: "Post-surgery patients", desc: "Anyone recovering from surgery or a hospital stay who needs short-term help with mobility, hygiene, and meals." },
-  { icon: Heart, title: "Dementia & Alzheimer's clients", desc: "Loved ones who benefit from structured routines, safety supervision, and patient, trained caregivers." },
+  { icon: ShieldCheck, title: "People recovering at home", desc: "Anyone recovering from surgery or a hospital stay who needs short-term help with mobility, hygiene, and meals." },
+  { icon: Heart, title: "Dementia & Alzheimer's clients", desc: "Loved ones who benefit from structured routines, familiar company. Specialist dementia training is not promised." },
 ];
 
 const LongFormSEOContent = ({ city, service }: Props) => {
   const loc = city || "Ontario";
-  const meta = (city && CITY_LANDMARKS[city]) || FALLBACK;
+  const meta = city ? CITY_LANDMARKS[city] : undefined;
   const seed = hashStr(loc + (service ?? ""));
-  const intro = INTRO_VARIANTS[seed % INTRO_VARIANTS.length](loc, meta.hospitals[0]);
-  const local = LOCAL_VARIANTS[seed % LOCAL_VARIANTS.length](
-    loc,
-    meta.hospitals.slice(0, 2).join(" and "),
-    meta.areas.join(", "),
-    meta.region,
-  );
+  const intro = meta
+    ? INTRO_VARIANTS[seed % INTRO_VARIANTS.length](loc, meta.hospitals[0])
+    : `Ask for help with the tasks that have become difficult, at an address in ${loc}. Personal support workers help with washing, dressing, meals, moving around the home and company. Exact-address coverage is checked, and the visit is confirmed only after a suitable caregiver accepts.`;
+  const local = meta
+    ? LOCAL_VARIANTS[seed % LOCAL_VARIANTS.length](loc, meta.hospitals.slice(0, 2).join(" and "), meta.areas.join(", "), meta.region)
+    : null;
 
   return (
     <section className="px-4 py-10 md:py-14 max-w-4xl mx-auto space-y-10">
@@ -121,10 +118,10 @@ const LongFormSEOContent = ({ city, service }: Props) => {
       </div>
 
       {/* Local relevance */}
-      <div>
+      {local && <div>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Serving {loc} &amp; Surrounding Areas</h2>
         <p className="text-base md:text-lg text-muted-foreground leading-relaxed">{local}</p>
-      </div>
+      </div>}
     </section>
   );
 };

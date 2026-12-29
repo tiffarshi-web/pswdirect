@@ -1,3 +1,5 @@
+import { DIRECTORY_SERVICES, openCities } from "@/lib/careIntents";
+import CareNeedLinks from "@/components/seo/CareNeedLinks";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Phone, MapPin } from "lucide-react";
@@ -74,24 +76,9 @@ const regions = [
 
 const allCities = regions.flatMap((r) => r.cities);
 
-const services = [
-  { key: "personal-care", label: "Personal Care" },
-  { key: "companionship", label: "Companionship" },
-  { key: "dementia-care", label: "Dementia Care" },
-  { key: "alzheimers-care", label: "Alzheimer's Care" },
-  { key: "overnight-care", label: "Overnight Care" },
-  { key: "24-hour-home-care", label: "24-Hour Home Care" },
-  { key: "post-surgery-care", label: "Post-Surgery Care" },
-  { key: "palliative-care", label: "Palliative Care" },
-  { key: "respite-care", label: "Respite Care" },
-  { key: "senior-home-care", label: "Senior Home Care" },
-  { key: "mobility-support", label: "Mobility Support" },
-  { key: "doctor-escort", label: "Doctor Escort" },
-];
-
 const title = "Ontario PSW Locations | Find Personal Support Workers Near You";
 const description =
-  "Browse all Ontario cities served by PSW Direct. Find vetted Personal Support Workers in Toronto, Mississauga, Barrie, Hamilton, Ottawa, and 35+ communities across Ontario.";
+  "Choose an Ontario city to plan a PSW home-care request by need: senior care, dementia, respite or after hospital. $40/hour in 2-hour increments.";
 const canonicalUrl = `${SITE_URL}/ontario-psw-locations`;
 
 const OntarioPSWLocationsHub = () => (
@@ -126,7 +113,7 @@ const OntarioPSWLocationsHub = () => (
             "@type": "ListItem",
             position: i + 1,
             name: `Personal Support Workers in ${c.label}`,
-            url: `${SITE_URL}/psw-${c.key}`,
+            url: `${SITE_URL}/personal-support-worker-${c.key}`,
           })),
         })}
       </script>
@@ -155,9 +142,8 @@ const OntarioPSWLocationsHub = () => (
           Ontario PSW Locations
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-          PSW Direct serves 40+ communities across Ontario with vetted, credential-verified
-          Personal Support Workers. Select your city below to find caregivers near you —
-          personal care, companionship, dementia support, and more starting at $40/hour.
+          Choose your city to plan a home-care request. Home care is $40/hour, booked in 2-hour increments.
+          A city page is not proof of coverage. Your exact address is confirmed when a caregiver accepts.
         </p>
       </section>
 
@@ -166,23 +152,23 @@ const OntarioPSWLocationsHub = () => (
         <section key={region.name} className="px-4 pb-10 max-w-6xl mx-auto">
           <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4">{region.name}</h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {region.cities.map((city) => (
+            {openCities("personal-support-worker", region.cities).map((city) => (
               <Link
                 key={city.key}
-                to={`/psw-${city.key}`}
+                to={`/personal-support-worker-${city.key}`}
                 className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border hover:shadow-md hover:border-primary/30 transition-all"
               >
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                 <div>
                   <span className="font-semibold text-foreground text-sm">{city.label}</span>
-                  <p className="text-xs text-muted-foreground">View PSWs →</p>
+                  <p className="text-xs text-muted-foreground">Hire a PSW →</p>
                 </div>
               </Link>
             ))}
           </div>
           {/* Home care links per region */}
           <div className="mt-3 flex flex-wrap gap-2">
-            {region.cities.map((city) => (
+            {openCities("home-care", region.cities).map((city) => (
               <Link key={`hc-${city.key}`} to={`/home-care-${city.key}`} className="text-xs text-primary hover:underline">
                 Home Care {city.label}
               </Link>
@@ -194,15 +180,15 @@ const OntarioPSWLocationsHub = () => (
       {/* Service pages by city — full cross-link grid */}
       <section className="px-4 pb-12 max-w-6xl mx-auto">
         <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6">
-          Specialized Care Services by City
+          Home Care by Need and City
         </h2>
-        {services.map((service) => (
+        {DIRECTORY_SERVICES.map((service) => (
           <details key={service.key} className="mb-4 border border-border rounded-xl bg-card">
             <summary className="cursor-pointer px-5 py-3 font-semibold text-foreground text-sm hover:text-primary transition-colors">
-              {service.label} — All Cities
+              {service.label} by city
             </summary>
             <div className="px-5 pb-4 flex flex-wrap gap-2">
-              {allCities.map((city) => (
+              {openCities(service.key, allCities).map((city) => (
                 <Link
                   key={`${service.key}-${city.key}`}
                   to={`/${service.key}-${city.key}`}
@@ -216,32 +202,13 @@ const OntarioPSWLocationsHub = () => (
         ))}
       </section>
 
-      {/* Emergency & same-day care links */}
-      <section className="px-4 pb-12 max-w-6xl mx-auto">
-        <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4">
-          Urgent & Same-Day Care
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {allCities.map((city) => (
-            <span key={city.key} className="inline-flex gap-1">
-              <Link to={`/urgent-home-care-${city.key}`} className="text-xs text-primary hover:underline bg-muted px-2 py-1 rounded-full">
-                Urgent {city.label}
-              </Link>
-              <Link to={`/same-day-home-care-${city.key}`} className="text-xs text-primary hover:underline bg-muted px-2 py-1 rounded-full">
-                Same-Day {city.label}
-              </Link>
-            </span>
-          ))}
-        </div>
-      </section>
-
       {/* PSW Jobs links */}
       <section className="px-4 pb-12 max-w-6xl mx-auto">
         <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4">
           PSW Jobs by City
         </h2>
         <div className="flex flex-wrap gap-2">
-          {allCities.map((city) => (
+          {openCities("psw-jobs", allCities).map((city) => (
             <Link key={city.key} to={`/psw-jobs-${city.key}`} className="text-xs text-primary hover:underline bg-muted px-2 py-1 rounded-full">
               PSW Jobs {city.label}
             </Link>
@@ -249,28 +216,8 @@ const OntarioPSWLocationsHub = () => (
         </div>
       </section>
 
-      {/* Question / Cost Pages */}
-      <section className="px-4 pb-12 max-w-6xl mx-auto">
-        <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4">
-          Common Questions About PSW Care
-        </h2>
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
-          {[
-            { slug: "how-much-does-a-psw-cost-toronto", label: "How Much Does a PSW Cost in Toronto?" },
-            { slug: "psw-hourly-rate-ontario", label: "PSW Hourly Rate in Ontario" },
-            { slug: "what-does-a-psw-do", label: "What Does a PSW Do?" },
-            { slug: "is-a-psw-covered-by-insurance-ontario", label: "Is a PSW Covered by Insurance?" },
-            { slug: "psw-vs-home-care-worker-ontario", label: "PSW vs Home Care Worker" },
-            { slug: "overnight-psw-cost-toronto", label: "Overnight PSW Cost in Toronto" },
-            { slug: "dementia-care-cost-ontario", label: "Dementia Care Cost in Ontario" },
-            { slug: "how-to-hire-a-psw-barrie", label: "How to Hire a PSW in Barrie" },
-          ].map((q) => (
-            <Link key={q.slug} to={`/${q.slug}`} className="text-sm text-primary hover:underline bg-muted px-3 py-2 rounded-lg">
-              {q.label}
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* Help by situation */}
+      <section className="px-4 pb-12 max-w-6xl mx-auto"><CareNeedLinks heading="Not sure what to ask for?" /></section>
 
       {/* Cross-links */}
       <section className="px-4 py-8 max-w-4xl mx-auto">
@@ -282,8 +229,8 @@ const OntarioPSWLocationsHub = () => (
             <Link to="/coverage" className="text-sm text-primary hover:underline">Coverage Map →</Link>
             <Link to="/home-care-ontario" className="text-sm text-primary hover:underline">Home Care Ontario →</Link>
             <Link to="/guides" className="text-sm text-primary hover:underline">Home Care Guides →</Link>
-            <Link to="/psw-pay-calculator" className="text-sm text-primary hover:underline">PSW Pay Calculator →</Link>
-            <Link to="/psw-agency-vs-private-pay" className="text-sm text-primary hover:underline">Agency vs Private Pay →</Link>
+            <Link to="/private-home-care" className="text-sm text-primary hover:underline">Private Home Care →</Link>
+            <Link to="/home-care-cost-ontario" className="text-sm text-primary hover:underline">Home Care Costs →</Link>
           </div>
         </div>
       </section>

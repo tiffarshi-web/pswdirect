@@ -11,7 +11,6 @@ import CityInternalLinks from "@/components/seo/CityInternalLinks";
 import TrustSignals from "@/components/seo/TrustSignals";
 import ServingYourArea from "@/components/seo/ServingYourArea";
 import InlineLinkParagraph from "@/components/seo/InlineLinkParagraph";
-import SEOFreshnessSignal from "@/components/seo/SEOFreshnessSignal";
 
 interface Props {
   city: string;
@@ -307,7 +306,6 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
 
         {/* Freshness Signal */}
         <section className="px-4 py-6 max-w-4xl mx-auto">
-          <SEOFreshnessSignal location={city} />
         </section>
 
         {/* Internal Links */}

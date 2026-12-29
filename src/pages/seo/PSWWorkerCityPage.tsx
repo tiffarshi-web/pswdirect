@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Phone, MapPin, CheckCircle, ArrowRight, Heart, Shield, Clock, Users } from "lucide-react";
+import { CheckCircle, ArrowRight, Heart, Shield, Clock, Users } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { SITE_URL, OG_IMAGE, buildBreadcrumbList, generatePrivacySlug, generatePSWAltText } from "@/lib/seoUtils";
 import { getNearbyPSWsByCity, type NearbyPSW } from "@/lib/nearbyPSWs";
@@ -14,8 +14,9 @@ import SEOInternalLinks from "@/components/seo/SEOInternalLinks";
 import CityInternalLinks from "@/components/seo/CityInternalLinks";
 import TrustSignals from "@/components/seo/TrustSignals";
 import ServingYourArea from "@/components/seo/ServingYourArea";
-import InlineLinkParagraph from "@/components/seo/InlineLinkParagraph";
-import SEOFreshnessSignal from "@/components/seo/SEOFreshnessSignal";
+import SeoCallCta from "@/components/seo/SeoCallCta";
+import CareNeedLinks from "@/components/seo/CareNeedLinks";
+import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 
 interface Props {
   city: string;
@@ -50,10 +51,10 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
   const [loading, setLoading] = useState(true);
 
   const citySlug = cityToSlug(city);
-  const title = `Personal Support Worker in ${city} | Hire a PSW | PSW Direct`;
-  const description = `Hire a qualified personal support worker in ${city}, Ontario. Non-clinical in-home support at $40/hour in two-hour increments; address coverage and caregiver acceptance are confirmed in booking.`;
+  const title = `Hire a PSW in ${city}: Personal Support Worker | PSW Direct`;
+  const description = `Looking for a PSW near you in ${city}? Request a personal support worker for a parent or partner. $40/hour in 2-hour increments. Address confirmed first.`;
   const canonicalUrl = `${SITE_URL}/${slug}`;
-  const nearbyCities = getNearbyCities(city);
+  const nearbyCities = getNearbyCities(city).filter(name => isSitemapEligiblePath(`/personal-support-worker-${cityToSlug(name)}`));
   const intro = pick(intros, city)(city);
 
   useEffect(() => {
@@ -70,17 +71,17 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
     { q: `How do I find a personal support worker in ${city}?`, a: `Request care online with your preferred time — no referral needed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
     { q: `How much does a PSW cost in ${city}?`, a: `Visits are $40/hour, booked in two-hour increments. Applicable taxes and your total are shown before you submit a booking.` },
     { q: `What services do PSWs provide in ${city}?`, a: `Personal support workers in ${city} can help with bathing, dressing, mobility, meal preparation, reminders for medication the client takes themselves, companionship and light housekeeping. Nursing and clinical treatment are not included.` },
+    { q: `Is there a PSW near me in ${city}?`, a: `Enter the exact care address to find out. Profiles on this page show approved caregivers who serve the area. They are not a live calendar, and a profile does not mean that person is free on your date.` },
     { q: `Are PSWs in ${city} background-checked?`, a: `PSW Direct requires a police check and credential review before a caregiver is approved. Ask about the accepting caregiver's experience with your specific tasks when booking.` },
   ];
 
   // Related city pages for internal linking
   const relatedPages = [
     { label: `Home Care in ${city}`, path: `/home-care-${citySlug}` },
-    { label: `Personal care assistance in ${city}`, path: `/personal-care-assistance-${citySlug}` },
-    { label: `Companion care in ${city}`, path: `/companion-care-${citySlug}` },
-    { label: "Dementia-related daily support in Ontario", path: "/dementia-care-ontario" },
-    { label: `PSW Jobs in ${city}`, path: `/psw-jobs-${citySlug}` },
-  ];
+    { label: "How a PSW near you is matched", path: "/psw-near-me" },
+    { label: "PSW or nurse: which do you need?", path: "/guides/psw-vs-nurse-difference" },
+    { label: "What the hourly rate includes", path: "/psw-hourly-rate" },
+  ].filter(page => isSitemapEligiblePath(page.path));
 
   return (
     <>
@@ -106,9 +107,7 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
             <Link to="/" className="flex items-center gap-2">
               <img src={logo} alt="PSW Direct" className="h-8 w-auto" loading="lazy" />
             </Link>
-            <Link to="/client-login">
-              <Button size="sm">Book a PSW</Button>
-            </Link>
+            <SeoCallCta className="text-sm" />
           </div>
         </header>
         <Breadcrumbs city={city} service={{ name: "Home care", href: `/home-care-${cityToSlug(city)}` }} />
@@ -117,24 +116,22 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
         <section className="bg-gradient-to-b from-primary/5 to-background py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Personal Support Worker in {city}
+              Hire a Personal Support Worker (PSW) in {city}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">{intro}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/client-login">
-                <Button size="lg" className="gap-2"><Phone className="w-4 h-4" /> Request a PSW</Button>
-              </Link>
-              <Link to={`/home-care-${citySlug}`}>
-                <Button size="lg" variant="outline" className="gap-2"><MapPin className="w-4 h-4" /> Home care in {city}</Button>
-              </Link>
+              <Button asChild size="lg"><Link to="/">Request a PSW</Link></Button>
+              <SeoCallCta className="justify-center" />
             </div>
+            <p className="font-semibold mt-6">$40/hour, booked in 2-hour increments. Applicable tax and your total are shown before you submit.</p>
+            <p className="text-sm text-muted-foreground mt-3">For families hiring a PSW. Coverage for your exact {city} address is confirmed when a suitable caregiver accepts.{isSitemapEligiblePath(`/psw-jobs-${citySlug}`) && <> Looking for work? See <Link to={`/psw-jobs-${citySlug}`} className="text-primary hover:underline">PSW jobs in {city}</Link>.</>}</p>
           </div>
         </section>
 
         {/* Why Choose */}
         <section className="py-16 px-4">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold text-center text-foreground mb-10">Why Choose PSW Direct in {city}?</h2>
+            <h2 className="text-2xl font-bold text-center text-foreground mb-10">How hiring a PSW works</h2>
             <div className="grid md:grid-cols-2 gap-6">
               {whyChooseItems.map((item, i) => (
                 <div key={i} className="flex gap-4 p-5 bg-card rounded-xl border border-border">
@@ -152,9 +149,9 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
         {/* Services */}
         <section className="py-16 px-4 bg-muted/30">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl font-bold text-center text-foreground mb-8">PSW Services Available in {city}</h2>
+            <h2 className="text-2xl font-bold text-center text-foreground mb-8">What a PSW can help with</h2>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {["Personal Care & Hygiene", "Mobility & Transfer Assistance", "Meal Preparation", "Medication Reminders", "Companionship Visits", "Light Housekeeping", "Overnight Supervision", "Post-Surgery Recovery", "Dementia & Alzheimer's Care", "Respite Care for Families", "Doctor & Hospital Escort", "24-Hour Live-In Care"].map((s) => (
+              {["Bathing, dressing and grooming", "Toileting and continence care", "Moving around with familiar aids", "Meals and dishes", "Light, care-related housekeeping", "Medication reminders", "Companionship", "Dementia-related routines", "Time off for a family caregiver"].map((s) => (
                 <div key={s} className="flex items-center gap-2 p-3 bg-card rounded-lg border border-border">
                   <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
                   <span className="text-sm text-foreground">{s}</span>
@@ -169,11 +166,11 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
           <section className="py-16 px-4">
             <div className="max-w-5xl mx-auto">
               <h2 className="text-2xl font-bold text-center text-foreground mb-8">
-                Personal Support Workers Near {city}
+                Approved PSWs who serve the {city} area
               </h2>
               <PublicPswCardGrid psws={psws} city={city} max={6} />
               <div className="text-center mt-6">
-                <Link to="/psw-directory"><Button variant="outline" className="gap-2">View All PSWs <ArrowRight className="w-4 h-4" /></Button></Link>
+                <Link to="/psw-directory"><Button variant="outline" className="gap-2">Browse all approved PSWs <ArrowRight className="w-4 h-4" /></Button></Link>
               </div>
             </div>
           </section>
@@ -197,7 +194,8 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
         {/* Related Pages in Same City */}
         <section className="py-12 px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-xl font-bold text-foreground mb-4">More Care Options in {city}</h2>
+            <div className="mb-10"><CareNeedLinks heading={`What kind of help do you need in ${city}?`} cityKey={citySlug} cityName={city} /></div>
+            <h2 className="text-xl font-bold text-foreground mb-4">Before you book</h2>
             <div className="flex flex-wrap gap-3">
               {relatedPages.map((rp) => (
                 <Link key={rp.path} to={rp.path} className="text-sm text-primary hover:underline bg-primary/5 px-3 py-1.5 rounded-full">{rp.label}</Link>
@@ -224,11 +222,9 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
         )}
 
         <ServingYourArea city={city} />
-        <InlineLinkParagraph city={city} service="PSW" />
         <TrustSignals city={city} service="PSW" />
         <CityInternalLinks city={city} />
         <SEOInternalLinks />
-        <SEOFreshnessSignal location={city} />
 
         {/* Footer */}
         <footer className="bg-card border-t border-border py-8 px-4 text-center text-sm text-muted-foreground">

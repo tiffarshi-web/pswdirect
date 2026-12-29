@@ -44,24 +44,17 @@ import PSWProfileSEO from "./pages/seo/PSWProfileSEO";
 import PSWDirectory from "./pages/seo/PSWDirectory";
 import { seoRoutes, homeCareCityRoutes } from "./pages/seo/seoRoutes";
 import HomeCareCityPage from "./pages/seo/HomeCareCityPage";
-import HomeCareTorontoPage from "./pages/seo/HomeCareTorontoPage";
-import NearMeLandingPage from "./pages/seo/NearMeLandingPage";
 import HomeCareOntarioLandingPage from "./pages/seo/HomeCareOntarioLandingPage";
 import ApprovedHomeCareCityPage from "./pages/seo/ApprovedHomeCareCityPage";
 import MunicipalHomeCarePage from "./pages/seo/MunicipalHomeCarePage";
 import { ONTARIO_MUNICIPAL_PLACES } from "./lib/ontarioMunicipalPlaces";
 import { ONTARIO_CUSTOMER_CITIES, ONTARIO_CUSTOMER_HOME_CARE_SLUGS } from "./lib/ontarioCustomerCities";
+import CareIntentPage from "./pages/seo/CareIntentPage";
 import SameDayHomeCarePage from "./pages/seo/SameDayHomeCarePage";
 import HomeCareServicesPage from "./pages/seo/HomeCareServicesPage";
-import ElderlyCareAtHomePage from "./pages/seo/ElderlyCareAtHomePage";
-import OvernightHomeCarePage from "./pages/seo/OvernightHomeCarePage";
 import TwentyFourHourHomeCarePage from "./pages/seo/TwentyFourHourHomeCarePage";
-import PostHospitalCarePage from "./pages/seo/PostHospitalCarePage";
 import DoctorEscortServicePage from "./pages/seo/DoctorEscortServicePage";
 import HospitalDischargeCarePage from "./pages/seo/HospitalDischargeCarePage";
-import PrivateHomeCareNearMePage from "./pages/seo/PrivateHomeCareNearMePage";
-import PSWNearMePage from "./pages/seo/PSWNearMePage";
-import PersonalSupportWorkerNearMePage from "./pages/seo/PersonalSupportWorkerNearMePage";
 import SEOCityServicePage from "./pages/seo/SEOCityServicePage";
 import { cityServiceRoutes } from "./pages/seo/cityServiceRoutes";
 import PSWLanguagePage from "./pages/seo/PSWLanguagePage";
@@ -84,7 +77,6 @@ import PSWOntarioDirectory from "./pages/seo/PSWOntarioDirectory";
 import OntarioPSWLocationsHub from "./pages/seo/OntarioPSWLocationsHub";
 import EmergencyCareLandingPage from "./pages/seo/EmergencyCareLandingPage";
 import { emergencyCareRoutes } from "./pages/seo/emergencyCareRoutes";
-import HomeCareOntarioPage from "./pages/seo/HomeCareOntarioPage";
 import PSWJobCityPage from "./pages/seo/PSWJobCityPage";
 import { pswJobCityRoutes } from "./pages/seo/pswJobRoutes";
 import PSWJobTypePage from "./pages/seo/PSWJobTypePage";
@@ -95,13 +87,6 @@ import CoverageMapPage from "./pages/seo/CoverageMapPage";
 import QuestionSEOPage from "./pages/seo/QuestionSEOPage";
 import { questionRoutes } from "./pages/seo/questionRoutes";
 import AboutPage from "./pages/seo/AboutPage";
-import PSWCostPage from "./pages/seo/PSWCostPage";
-import SeniorCareNearMePage from "./pages/seo/SeniorCareNearMePage";
-import PrivateCaregiverPage from "./pages/seo/PrivateCaregiverPage";
-import SeniorHomeCarePage from "./pages/seo/SeniorHomeCarePage";
-import SeniorHomeCareNearMePage from "./pages/seo/SeniorHomeCareNearMePage";
-import InHomeCareOntarioPage from "./pages/seo/InHomeCareOntarioPage";
-import InHomeCareServicesPage from "./pages/seo/InHomeCareServicesPage";
 import OntarioHomeCareHubPage from "./pages/seo/OntarioHomeCareHubPage";
 import ServiceOntarioHubPage from "./pages/seo/ServiceOntarioHubPage";
 import { ONTARIO_HUBS } from "./lib/serviceOntarioHubs";
@@ -109,15 +94,11 @@ import HomeCareKeywordCityPage from "./pages/seo/HomeCareKeywordCityPage";
 import { homeCareKeywordRoutes } from "./pages/seo/homeCareKeywordRoutes";
 import LanguagesHubPage from "./pages/seo/LanguagesHubPage";
 import CitiesHubPage from "./pages/seo/CitiesHubPage";
-import PrivateHomeCareOntarioPage from "./pages/seo/PrivateHomeCareOntarioPage";
 import PrivateHomeCareCityPage from "./pages/seo/PrivateHomeCareCityPage";
-import PrivateHomeCareServicesPage from "./pages/seo/PrivateHomeCareServicesPage";
 import { privateHomeCareCityRoutes } from "./pages/seo/privateHomeCareRoutes";
 import PSWWorkerCityPage from "./pages/seo/PSWWorkerCityPage";
 import { pswWorkerCityRoutes } from "./pages/seo/pswWorkerCityRoutes";
 // NEW SEO pages
-import CaregiverNearMePage from "./pages/seo/CaregiverNearMePage";
-import ElderlyNearMePage from "./pages/seo/ElderlyNearMePage";
 import AdditionalCityServicePage from "./pages/seo/AdditionalCityServicePage";
 import { additionalCityServiceRoutes } from "./pages/seo/additionalCityServiceRoutes";
 import HomeCareLanguagePage from "./pages/seo/HomeCareLanguagePage";
@@ -125,15 +106,13 @@ import { homeCareLanguageRoutes } from "./pages/seo/homeCareLanguageRoutes";
 import OntarioHomeCareServicesHub from "./pages/seo/OntarioHomeCareServicesHub";
 import HomeCareOntarioMapPage from "./pages/seo/HomeCareOntarioMapPage";
 // Core service pages
-import { HomeCareCorePage, PersonalSupportWorkerPage, CaregiverServicesPage, InHomeCarePageGeneric } from "./pages/seo/CoreServicePages";
+import { HomeCareCorePage } from "./pages/seo/CoreServicePages";
 // Family intent pages
-import { HelpForElderlyParentsPage, CareForAgingParentsPage, DailyCareElderlyPage, SupportForSeniorsPage, CareAfterHospitalPage } from "./pages/seo/FamilyIntentPages";
 // Urgent care pages
-import { HomeCareAfterDischargePage, UrgentCaregiverPage, PSWAfterSurgeryPage, HospitalDischargeCareOntarioPage } from "./pages/seo/UrgentCarePages";
+import { UrgentCaregiverPage, HospitalDischargeCareOntarioPage } from "./pages/seo/UrgentCarePages";
 // Task-based pages
-import { BathingAssistancePage, SeniorTransportPage, DoctorAppointmentPage, CompanionshipPage } from "./pages/seo/TaskBasedPages";
+import { SeniorTransportPage, DoctorAppointmentPage } from "./pages/seo/TaskBasedPages";
 // Cost/pricing pages
-import { HomeCareOntarioCostPage, PSWHourlyRatePage, CaregiverCostCanadaPage, InsuranceCoveragePage } from "./pages/seo/CostPricingPages";
 // Caregiver city pages
 import CaregiverCityPage from "./pages/seo/CaregiverCityPage";
 import { caregiverCityRoutes } from "./pages/seo/caregiverCityRoutes";
@@ -265,12 +244,12 @@ const AppRoutes = () => (
       <Route path="/verify/:type/:id" element={<VerifyProfile />} />
       
       {/* Near Me SEO Pages */}
-      <Route path="/psw-near-me" element={<PSWNearMePage />} />
-      <Route path="/home-care-near-me" element={<NearMeLandingPage variant="home-care-near-me" />} />
-      <Route path="/personal-support-worker-near-me" element={<PersonalSupportWorkerNearMePage />} />
-      <Route path="/senior-home-care-near-me" element={<SeniorHomeCareNearMePage />} />
-      <Route path="/caregiver-near-me" element={<CaregiverNearMePage />} />
-      <Route path="/elderly-care-near-me" element={<ElderlyNearMePage />} />
+      <Route path="/psw-near-me" element={<CareIntentPage slug="psw-near-me" />} />
+      <Route path="/home-care-near-me" element={<CareIntentPage slug="home-care-near-me" />} />
+      <Route path="/personal-support-worker-near-me" element={<CareIntentPage slug="personal-support-worker-near-me" />} />
+      <Route path="/senior-home-care-near-me" element={<CareIntentPage slug="senior-home-care-near-me" />} />
+      <Route path="/caregiver-near-me" element={<CareIntentPage slug="caregiver-near-me" />} />
+      <Route path="/elderly-care-near-me" element={<CareIntentPage slug="elderly-care-near-me" />} />
       
       {/* SEO City Landing Pages */}
       {seoRoutes.map(({ slug, city }) => (
@@ -389,28 +368,28 @@ const AppRoutes = () => (
       <Route path="/psw-work-areas-ontario" element={<PSWWorkAreasOntarioPage />} />
       <Route path="/coverage" element={<CoverageMapPage />} />
       <Route path="/about" element={<AboutPage />} />
-      <Route path="/psw-cost" element={<PSWCostPage />} />
-      <Route path="/senior-care-near-me" element={<SeniorCareNearMePage />} />
-      <Route path="/private-caregiver" element={<PrivateCaregiverPage />} />
-      <Route path="/in-home-care-ontario" element={<InHomeCareOntarioPage />} />
-      <Route path="/in-home-care-services" element={<InHomeCareServicesPage />} />
-      <Route path="/senior-home-care" element={<SeniorHomeCarePage />} />
+      <Route path="/psw-cost" element={<CareIntentPage slug="psw-cost" />} />
+      <Route path="/senior-care-near-me" element={<CareIntentPage slug="senior-care-near-me" />} />
+      <Route path="/private-caregiver" element={<CareIntentPage slug="private-caregiver" />} />
+      <Route path="/in-home-care-ontario" element={<CareIntentPage slug="in-home-care-ontario" />} />
+      <Route path="/in-home-care-services" element={<CareIntentPage slug="in-home-care-services" />} />
+      <Route path="/senior-home-care" element={<CareIntentPage slug="senior-home-care" />} />
       <Route path="/same-day-home-care" element={<SameDayHomeCarePage />} />
       <Route path="/home-care-services" element={<HomeCareServicesPage />} />
-      <Route path="/elderly-care-at-home" element={<ElderlyCareAtHomePage />} />
-      <Route path="/overnight-home-care" element={<OvernightHomeCarePage />} />
+      <Route path="/elderly-care-at-home" element={<CareIntentPage slug="elderly-care-at-home" />} />
+      <Route path="/overnight-home-care" element={<CareIntentPage slug="overnight-home-care" />} />
       <Route path="/24-hour-home-care" element={<TwentyFourHourHomeCarePage />} />
-      <Route path="/post-hospital-care" element={<PostHospitalCarePage />} />
+      <Route path="/post-hospital-care" element={<CareIntentPage slug="post-hospital-care" />} />
       <Route path="/doctor-escort-service" element={<DoctorEscortServicePage />} />
       <Route path="/hospital-discharge-care" element={<HospitalDischargeCarePage />} />
-      <Route path="/private-home-care-near-me" element={<PrivateHomeCareNearMePage />} />
+      <Route path="/private-home-care-near-me" element={<CareIntentPage slug="private-home-care-near-me" />} />
       <Route path="/languages" element={<LanguagesHubPage />} />
       <Route path="/cities" element={<CitiesHubPage />} />
       
       {/* Private Home Care Pages */}
-      <Route path="/private-home-care" element={<PrivateHomeCareServicesPage />} />
+      <Route path="/private-home-care" element={<CareIntentPage slug="private-home-care" />} />
       <Route path="/private-home-care-services" element={<SeoRedirect to="private-home-care" />} />
-      <Route path="/private-home-care-ontario" element={<PrivateHomeCareOntarioPage />} />
+      <Route path="/private-home-care-ontario" element={<CareIntentPage slug="private-home-care-ontario" />} />
       {privateHomeCareCityRoutes.map(({ slug, city }) => (
         <Route key={slug} path={`/${slug}`} element={<PrivateHomeCareCityPage city={city} slug={slug} />} />
       ))}
@@ -435,35 +414,35 @@ const AppRoutes = () => (
       
       {/* Core Service Pages */}
       <Route path="/home-care" element={<HomeCareCorePage />} />
-      <Route path="/personal-support-worker" element={<PersonalSupportWorkerPage />} />
-      <Route path="/caregiver-services" element={<CaregiverServicesPage />} />
-      <Route path="/in-home-care" element={<InHomeCarePageGeneric />} />
+      <Route path="/personal-support-worker" element={<CareIntentPage slug="personal-support-worker" />} />
+      <Route path="/caregiver-services" element={<CareIntentPage slug="caregiver-services" />} />
+      <Route path="/in-home-care" element={<CareIntentPage slug="in-home-care" />} />
 
       {/* Family / Emotional Intent Pages */}
-      <Route path="/help-for-elderly-parents-at-home" element={<HelpForElderlyParentsPage />} />
-      <Route path="/care-for-aging-parents" element={<CareForAgingParentsPage />} />
-      <Route path="/help-with-elderly-parent-daily-care" element={<DailyCareElderlyPage />} />
-      <Route path="/support-for-seniors-at-home" element={<SupportForSeniorsPage />} />
-      <Route path="/care-for-elderly-after-hospital" element={<CareAfterHospitalPage />} />
+      <Route path="/help-for-elderly-parents-at-home" element={<CareIntentPage slug="help-for-elderly-parents-at-home" />} />
+      <Route path="/care-for-aging-parents" element={<CareIntentPage slug="care-for-aging-parents" />} />
+      <Route path="/help-with-elderly-parent-daily-care" element={<CareIntentPage slug="help-with-elderly-parent-daily-care" />} />
+      <Route path="/support-for-seniors-at-home" element={<CareIntentPage slug="support-for-seniors-at-home" />} />
+      <Route path="/care-for-elderly-after-hospital" element={<CareIntentPage slug="care-for-elderly-after-hospital" />} />
 
       {/* Urgent / Discharge Pages */}
-      <Route path="/home-care-after-hospital-discharge" element={<HomeCareAfterDischargePage />} />
+      <Route path="/home-care-after-hospital-discharge" element={<CareIntentPage slug="home-care-after-hospital-discharge" />} />
       <Route path="/urgent-caregiver-services" element={<UrgentCaregiverPage />} />
-      <Route path="/psw-after-surgery" element={<PSWAfterSurgeryPage />} />
+      <Route path="/psw-after-surgery" element={<CareIntentPage slug="psw-after-surgery" />} />
       <Route path="/hospital-discharge-care-ontario" element={<HospitalDischargeCareOntarioPage />} />
 
       {/* Task-Based Service Pages */}
-      <Route path="/help-with-bathing-elderly" element={<BathingAssistancePage />} />
+      <Route path="/help-with-bathing-elderly" element={<CareIntentPage slug="help-with-bathing-elderly" />} />
       <Route path="/senior-transportation-services" element={<SeniorTransportPage />} />
       <Route path="/doctor-appointment-assistance" element={<DoctorAppointmentPage />} />
-      <Route path="/companionship-for-seniors" element={<CompanionshipPage />} />
+      <Route path="/companionship-for-seniors" element={<CareIntentPage slug="companionship-for-seniors" />} />
       <Route path="/meal-preparation-for-seniors" element={<SeoRedirect to="home-care-services" />} />
 
       {/* Cost / Pricing Pages */}
-      <Route path="/home-care-cost-ontario" element={<HomeCareOntarioCostPage />} />
-      <Route path="/psw-hourly-rate" element={<PSWHourlyRatePage />} />
-      <Route path="/caregiver-cost-canada" element={<CaregiverCostCanadaPage />} />
-      <Route path="/is-home-care-covered-by-insurance" element={<InsuranceCoveragePage />} />
+      <Route path="/home-care-cost-ontario" element={<CareIntentPage slug="home-care-cost-ontario" />} />
+      <Route path="/psw-hourly-rate" element={<CareIntentPage slug="psw-hourly-rate" />} />
+      <Route path="/caregiver-cost-canada" element={<CareIntentPage slug="caregiver-cost-canada" />} />
+      <Route path="/is-home-care-covered-by-insurance" element={<CareIntentPage slug="is-home-care-covered-by-insurance" />} />
 
       {/* Caregiver City Pages */}
       {caregiverCityRoutes.map(({ slug, city }) => (

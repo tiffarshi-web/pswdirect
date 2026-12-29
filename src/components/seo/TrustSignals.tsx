@@ -8,7 +8,7 @@ interface TrustSignalsProps {
 }
 
 const WHY_CHOOSE = [
-  { icon: ShieldCheck, title: "Fully vetted PSWs", desc: "Every caregiver is credential-verified, police-checked, and reference-screened before joining the platform." },
+  { icon: ShieldCheck, title: "Screened before approval", desc: "Caregivers complete a police check and credential review before they are approved." },
   { icon: Clock, title: "24/7 customer support", desc: "Support is available 24/7 and requests can be submitted any time. Visit times are not guaranteed until a caregiver accepts." },
   { icon: FileX, title: "No contracts, book anytime", desc: "No long-term contract. Home care is $40/hour in two-hour increments. Cancellations are non-refundable." },
   { icon: Zap, title: "Clear request process", desc: "Submit a request, we check address coverage and suitability, and the visit is confirmed only after a suitable caregiver accepts." },
@@ -16,25 +16,17 @@ const WHY_CHOOSE = [
 
 // Phrasing variants — chosen by hashed city seed to vary content across pages
 const TRUSTED_INTRO_VARIANTS = [
-  (loc: string) => `Families in ${loc} and other Ontario communities can request home care through PSW Direct, with coverage confirmed for each exact address.`,
-  (loc: string) => `Across ${loc} and the wider Ontario region, families use PSW Direct to request vetted, non-clinical in-home support.`,
-  (loc: string) => `Whether you live in ${loc}, the GTA, or rural Ontario, PSW Direct lets you request trusted local caregivers.`,
-  (loc: string) => `From ${loc} to communities across Ontario, families can request vetted personal support workers, with availability confirmed for each exact address.`,
+  (loc: string) => `Families can request home care for an address in ${loc}. Coverage is confirmed for each exact address.`,
+  (loc: string) => `Tell us the ${loc} care address and the tasks, and wait for a caregiver to accept before relying on the visit.`,
+  (loc: string) => `A page about ${loc} is not a promise of coverage. Enter the exact address so travel and timing can be checked.`,
 ];
 
 const SCENARIO_VARIANTS = [
-  "We support real-world scenarios every day — hospital discharge transitions, post-surgical recovery, dementia-related daily support, help with bathing and dressing, and accompaniment to doctor appointments.",
-  "Common requests include hospital discharge support, overnight elderly care, dementia and Alzheimer's supervision, mobility assistance, and accompaniment to doctor appointments.",
-  "Families turn to us for hospital discharge care, daily personal support for aging parents, companionship, light housekeeping, and accompaniment to doctor appointments.",
-  "From safely bringing a loved one home from the hospital to ongoing elderly care and companionship, our PSWs handle the situations families face most.",
+  "Common requests include help after a hospital stay, daily routines for someone living with dementia, bathing and dressing, and company for a parent who lives alone.",
+  "Families often start with one task, such as a shower day, a cooked lunch or a few hours off for the main caregiver.",
 ];
 
-const INSURANCE_VARIANTS = [
-  "Care is paid privately. Some customers seek reimbursement from Blue Cross, Veterans Affairs Canada (VAC) or other programs; reimbursement depends on your insurer or program approval and is not guaranteed.",
-  "Detailed invoices are available for customers submitting claims to insurers such as Blue Cross or Veterans Affairs Canada (VAC); coverage depends on your insurer or program approval.",
-  "PSW Direct accepts private pay and can provide invoices for claims to programs such as Blue Cross or Veterans Affairs Canada (VAC); we cannot promise coverage or reimbursement.",
-  "Payment is private; if you plan to claim through Blue Cross, Veterans Affairs Canada (VAC) or another program, check eligibility first — reimbursement depends on their approval.",
-];
+const PAYMENT_NOTE = "Care is booked and paid for privately. We cannot confirm insurance or benefit coverage, so ask your plan before you book.";
 
 const hashStr = (s: string): number => {
   let h = 0;
@@ -47,7 +39,6 @@ const TrustSignals = ({ city, service }: TrustSignalsProps) => {
   const seed = hashStr(loc + (service ?? ""));
   const intro = TRUSTED_INTRO_VARIANTS[seed % TRUSTED_INTRO_VARIANTS.length](loc);
   const scenario = SCENARIO_VARIANTS[(seed + 1) % SCENARIO_VARIANTS.length];
-  const insurance = INSURANCE_VARIANTS[(seed + 2) % INSURANCE_VARIANTS.length];
 
   return (
     <section
@@ -78,7 +69,7 @@ const TrustSignals = ({ city, service }: TrustSignalsProps) => {
         <div className="bg-muted/40 rounded-xl p-6 md:p-8 border border-border">
           <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
             <MapPin className="w-5 h-5 text-primary" />
-            Trusted Home Care Across Ontario
+            Requesting care at your address
           </h2>
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-3">
             {intro}
@@ -88,7 +79,7 @@ const TrustSignals = ({ city, service }: TrustSignalsProps) => {
             <span>{scenario}</span>
           </p>
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-            <strong className="text-foreground">Insurance & funding:</strong> {insurance}
+            <strong className="text-foreground">Paying for care:</strong> {PAYMENT_NOTE}
           </p>
         </div>
       </div>

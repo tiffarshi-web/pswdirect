@@ -1,5 +1,6 @@
 import SeoCallCta from "@/components/seo/SeoCallCta";
 import { useEffect, useState, useMemo } from "react";
+import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { MapContainer, TileLayer, Circle, useMap } from "@/components/maps/GoogleMapCompat";
@@ -35,7 +36,6 @@ const SERVICES = [
   "24 Hour Home Care",
   "Overnight Care",
   "Post Surgery Care",
-  "Palliative Care",
   "Respite Care",
   "Senior Home Care",
 ];
@@ -57,7 +57,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How do I book a PSW through PSW Direct?",
-    a: "Booking is simple: submit a request with your exact address and care needs; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No contracts or commitments required.",
+    a: "Booking is simple: submit a request with your exact address and care needs; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No long-term contract is required.",
   },
   {
     q: "Is overnight or 24-hour PSW care available?",
@@ -65,7 +65,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does home care cost through PSW Direct?",
-    a: "Home care through PSW Direct starts at $40 per hour with no agency markups, contracts, or hidden fees. Pricing varies by service type.",
+    a: "Home care through PSW Direct is $40 per hour, booked in 2-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST. Your total is shown before you submit.",
   },
 ];
 
@@ -227,7 +227,7 @@ const CoverageMapPage = () => {
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-2xl font-bold text-foreground mb-3">Book a Personal Support Worker</h2>
             <p className="text-muted-foreground mb-6">
-              Submit a request; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No contracts, no commitments.
+              Submit a request; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. No long-term contract.
             </p>
             <Link to="/">
               <Button size="lg" className="text-base px-8">
@@ -255,12 +255,12 @@ const CoverageMapPage = () => {
         {/* Cities */}
         <section className="bg-muted/50 py-12">
           <div className="max-w-6xl mx-auto px-4">
-            <h2 className="text-2xl font-bold text-foreground mb-6 text-center">Cities We Serve in Ontario</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-6 text-center">Plan home care by city</h2>
             <div className="flex flex-wrap gap-2 justify-center">
               {FEATURED_CITIES.map((city) => {
                 const slug = city.toLowerCase().replace(/\s+/g, "-");
-                return (
-                  <Link key={city} to={`/psw-${slug}`} className="px-3 py-1.5 bg-card border rounded-full text-sm font-medium text-foreground hover:bg-primary/10 transition-colors">
+                return isSitemapEligiblePath(`/home-care-${slug}`) && (
+                  <Link key={city} to={`/home-care-${slug}`} className="px-3 py-1.5 bg-card border rounded-full text-sm font-medium text-foreground hover:bg-primary/10 transition-colors">
                     {city}
                   </Link>
                 );
@@ -297,7 +297,7 @@ const CoverageMapPage = () => {
             ))}
           </div>
           <p className="text-muted-foreground">
-            PSW Direct connects Ontario families with vetted personal support workers — similar to how ride-sharing works, but for home care. No agency contracts, no hidden fees, and no minimum commitments. Book care in Toronto, Barrie, Mississauga, Hamilton, and across the Greater Toronto Area.
+            PSW Direct connects Ontario families with vetted personal support workers — similar to how ride-sharing works, but for home care. Home care is booked in 2-hour increments with no long-term contract. Book care in Toronto, Barrie, Mississauga, Hamilton, and across the Greater Toronto Area.
           </p>
         </section>
 

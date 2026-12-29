@@ -6,6 +6,8 @@
 ## In Progress
 - [x] "Crawled – currently not indexed" (Dec 27): language-city template rewritten without local-caregiver claims, unsupported languages show an honest noindex notice, 300 weekend pages merged into home-care city pages, links limited to eligible pages; preview inspected, no tests run, not published.
 - [ ] Owner decision: keep or reduce language pages for languages listed by only one or two caregivers.
+- [x] Search-intent wording for Ontario home care: 34 service pages on one shared template, 7 local service families, 607 city pages, PSW city pages and directory links updated; 50 km rule, sitemap and routes unchanged; preview checked; no tests/publication.
+- [ ] Owner answers needed: overnight awake cover, "Wound Care/Post Surgical" booking task, homepage direct-billing line, palliative pages kept out of Google.
 - [x] Search Console source repair: eligible recruitment pages retain self-canonicals; punctuated St. Thomas aliases consolidate to the valid canonical page, its breadcrumb link is repaired, and preview/sitemap/robots outcomes were checked without tests, validation, or publishing.
 - [x] All 16 duplicate examples classified against preview; no source changes needed. Dotted St. Thomas URL stays a true 404 (Lovable hosting serves dotted paths as missing files and ignores _redirects); its only inbound link was fixed in bce1e6d3.
 - [x] Ontario municipality home-care pages: 309 → 607 city planning pages (+298 census municipalities), sitemap 14,042 → 14,340, no removals; preview checked; published.

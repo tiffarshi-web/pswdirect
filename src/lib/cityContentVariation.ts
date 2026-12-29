@@ -163,7 +163,7 @@ const whyVariants: ((city: string) => WhyItem[])[] = [
     { title: "Clear Pricing", desc: `Home care in ${c} is $40/hour in two-hour increments; your total is shown before you submit.` },
     { title: "Online Requests", desc: `Submit a home care request in ${c} from your phone or computer any time; customer support is available 24/7.` },
     { title: "24/7 Customer Support", desc: `Customer support is available 24/7 for ${c} requests; this is not a guarantee of caregiver availability.` },
-    { title: "Certified & Insured", desc: `All caregivers serving ${c} carry valid PSW certification and current police checks.` },
+    { title: "Screened Before Approval", desc: `Caregivers complete a police check and credential review before they can accept requests in ${c}.` },
   ],
 ];
 
@@ -254,7 +254,7 @@ const faqSets: ((city: string) => FAQ[])[] = [
   (c) => [
     { question: `What does home care in ${c} include?`, answer: `Home care in ${c} covers personal hygiene, meal preparation, companionship, mobility assistance, medication reminders and non-clinical help after surgery. Overnight shifts can be requested; each is confirmed separately.` },
     { question: `How quickly can I get a caregiver in ${c}?`, answer: `Timing depends on a suitable caregiver accepting the request; same-day care is not guaranteed. Address coverage is confirmed during booking.` },
-    { question: `Is home care in ${c} covered by insurance?`, answer: `Some extended health plans may reimburse PSW services; coverage depends on your plan. Receipts are provided for ${c} bookings.` },
+    { question: `Is home care in ${c} covered by insurance?`, answer: `Visits are paid for privately. We cannot confirm insurance or benefit coverage, so ask your plan before booking in ${c}.` },
     { question: `How do I book a PSW in ${c}?`, answer: `Visit pswdirect.ca, select your service and schedule, and wait for a verified caregiver near ${c} to accept.` },
     { question: `What areas near ${c} do you serve?`, answer: `Requests from ${c} and surrounding communities are accepted; exact-address coverage is checked for each request.` },
   ],

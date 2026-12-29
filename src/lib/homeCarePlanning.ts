@@ -137,7 +137,7 @@ export function languageLocalPlanning(city: string, language: string): string[] 
 
 export function homeCareFAQs(place: string): PlanningFAQ[] {
   return [
-    { q: `How much does home care cost in ${place}?`, a: `Home care is $${seoStartingRate("home-care")}/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking. Doctor escort and hospital pickup are separate services with separate prices.` },
+    { q: `How much does home care cost in ${place}?`, a: `Home care is $${seoStartingRate("home-care")}/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking. Requests marked ASAP may include a rush fee, which is included in that total. Doctor escort and hospital pickup are separate services with separate prices.` },
     { q: "How are coverage and a suitable caregiver confirmed?", a: "Share the exact care address, requested date and hours, tasks, equipment and communication needs. Address coverage, suitability and caregiver acceptance must be confirmed during booking; a page or nearby listing does not guarantee a visit." },
     { q: "Can I request regular care, respite or daily help after surgery?", a: "Select Home Care and the relevant personal-care, meal, companionship or respite tasks. Describe recovery restrictions or dementia-related routines as context. These are non-clinical visits, not nursing, wound care, medication management, rehabilitation or specialist treatment." },
     { q: "Does 24/7 support mean round-the-clock care?", a: "No. Customer support is available 24 hours a day, 7 days a week for questions about requests. Same-day, overnight and continuous care visits are not guaranteed; wait for confirmation before relying on replacement support." },
@@ -145,8 +145,12 @@ export function homeCareFAQs(place: string): PlanningFAQ[] {
 }
 
 export function homeCareParent(service: string): { path: string; label: string } {
-  if (service === "memory-care") return { path: "/dementia-care-ontario", label: "Dementia-related daily support in Ontario" };
-  if (service === "family-caregiver-relief") return { path: "/respite-care-ontario", label: "Family respite and handover planning in Ontario" };
-  if (["post-surgery-care", "hip-replacement-recovery", "knee-replacement-recovery"].includes(service)) return { path: "/post-surgery-care-ontario", label: "Non-clinical support at home after surgery" };
+  if (service === "memory-care") return { path: "/dementia-care-ontario", label: "Dementia care at home in Ontario" };
+  if (service === "family-caregiver-relief") return { path: "/respite-care-ontario", label: "Respite care in Ontario for family caregivers" };
+  if (["post-surgery-care", "hip-replacement-recovery", "knee-replacement-recovery"].includes(service)) return { path: "/post-surgery-care-ontario", label: "Post-surgery home care in Ontario" };
+  if (service === "recovery-care") return { path: "/home-care-after-hospital-discharge", label: "Home care after hospital discharge in Ontario" };
+  if (service === "aging-in-place") return { path: "/senior-home-care", label: "Senior home care in Ontario" };
+  if (service === "companion-care") return { path: "/companionship-for-seniors", label: "Companionship for seniors in Ontario" };
+  if (["personal-care-assistance", "bathing-assistance", "dressing-assistance"].includes(service)) return { path: "/help-with-bathing-elderly", label: "Help with bathing and dressing an elderly parent" };
   return { path: "/home-care-ontario", label: "Home care and daily task planning in Ontario" };
 }

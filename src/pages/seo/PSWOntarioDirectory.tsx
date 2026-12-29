@@ -1,3 +1,4 @@
+import { DIRECTORY_SERVICES, openCities } from "@/lib/careIntents";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -31,21 +32,6 @@ const cities = [
   { key: "kingston", label: "Kingston" },
   { key: "peterborough", label: "Peterborough" },
   { key: "ottawa", label: "Ottawa" },
-];
-
-const services = [
-  { key: "dementia-care", label: "Dementia Care" },
-  { key: "alzheimers-care", label: "Alzheimer's Care" },
-  { key: "overnight-care", label: "Overnight Care" },
-  { key: "24-hour-home-care", label: "24-Hour Home Care" },
-  { key: "post-surgery-care", label: "Post-Surgery Care" },
-  { key: "palliative-care", label: "Palliative Care" },
-  { key: "respite-care", label: "Respite Care" },
-  { key: "senior-home-care", label: "Senior Home Care" },
-  { key: "personal-care", label: "Personal Care" },
-  { key: "companionship", label: "Companionship" },
-  { key: "mobility-support", label: "Mobility Support" },
-  { key: "doctor-escort", label: "Doctor Escort" },
 ];
 
 const title = "Personal Support Workers in Ontario | Home Care by City | PSW Direct";
@@ -86,7 +72,7 @@ const PSWOntarioDirectory = () => {
               "@type": "ListItem",
               position: i + 1,
               name: `PSWs in ${city.label}`,
-              url: `${SITE_URL}/psw-${city.key}`,
+              url: `${SITE_URL}/personal-support-worker-${city.key}`,
             })),
           })}
         </script>
@@ -129,19 +115,19 @@ const PSWOntarioDirectory = () => {
         {/* Cities Grid */}
         <section className="px-4 py-12 max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
-            Browse PSWs by City
+            Hire a PSW by City
           </h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {cities.map((city) => (
+            {openCities("personal-support-worker", cities).map((city) => (
               <Link
                 key={city.key}
-                to={`/psw-${city.key}`}
+                to={`/personal-support-worker-${city.key}`}
                 className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border hover:shadow-md hover:border-primary/30 transition-all"
               >
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                 <div>
                   <span className="font-semibold text-foreground text-sm">{city.label}</span>
-                  <p className="text-xs text-muted-foreground">View PSWs →</p>
+                  <p className="text-xs text-muted-foreground">Hire a PSW →</p>
                 </div>
               </Link>
             ))}
@@ -151,14 +137,14 @@ const PSWOntarioDirectory = () => {
         {/* Services Section */}
         <section className="px-4 py-12 max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
-            Browse by Service Type
+            Home Care by Need and City
           </h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {services.map((service) => (
+            {DIRECTORY_SERVICES.map((service) => (
               <div key={service.key} className="p-5 bg-card rounded-xl border border-border">
                 <h3 className="font-semibold text-foreground mb-2">{service.label}</h3>
                 <div className="flex flex-wrap gap-2">
-                  {cities.slice(0, 5).map((city) => (
+                  {openCities(service.key, cities).slice(0, 5).map((city) => (
                     <Link
                       key={`${service.key}-${city.key}`}
                       to={`/${service.key}-${city.key}`}
@@ -167,7 +153,6 @@ const PSWOntarioDirectory = () => {
                       {city.label}
                     </Link>
                   ))}
-                  <span className="text-xs text-muted-foreground">& more</span>
                 </div>
               </div>
             ))}

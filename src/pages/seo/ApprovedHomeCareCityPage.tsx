@@ -9,9 +9,11 @@ import { getCityProfile, type CityTopic } from "@/lib/cityProfiles";
 import { ONTARIO_CUSTOMER_CITIES } from "@/lib/ontarioCustomerCities";
 import { buildBreadcrumbList } from "@/lib/seoUtils";
 import { homeCareFAQs } from "@/lib/homeCarePlanning";
+import { CARE_NEEDS, cityPrivateCareFAQs } from "@/lib/careIntents";
+import CareNeedLinks from "@/components/seo/CareNeedLinks";
 import HomeCarePlanningFAQs from "@/components/seo/HomeCarePlanningFAQs";
 import PublicPswCityCards from "@/components/seo/PublicPswCityCards";
-import { seoEligibilityManifest } from "@/lib/seoEligibilityManifest";
+import { isSitemapEligiblePath, seoEligibilityManifest } from "@/lib/seoEligibilityManifest";
 import { SEO_SUPPORTED_SERVICES } from "@/lib/seoSupportedServices";
 
 /** Planning notes keyed to verified city-profile topics only (no invented local facts). */
@@ -25,25 +27,25 @@ const TOPIC_NOTES: Partial<Record<CityTopic, { heading: string; text: (n: string
   "hospital-hub": {
     heading: "Coming home after a hospital stay",
     text: n => `If your loved one is returning home in ${n} after a hospital visit, share the discharge instructions when booking. A PSW helps with daily living such as washing, dressing and meals; nursing and clinical care stay with the care team. Hospital discharge support is a separate service from $${seoStartingRate("hospital-discharge")}/hour.`,
-    title: n => `Home Care in ${n} – Daily PSW Support | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Arrange PSW home care in ${n}, ${a}, for daily routines at home, including after a hospital stay. $40/hour, booked in 2-hour increments.`,
   },
   "regional-referral-hospital": {
     heading: "Coming home after a hospital stay",
     text: n => `If your loved one is returning home in ${n} after hospital care, share the discharge instructions when booking. A PSW supports daily living; clinical care stays with the care team.`,
-    title: n => `Home Care in ${n} – Daily PSW Support | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Arrange PSW home care in ${n}, ${a}, for daily routines at home, including after a hospital stay. $40/hour, booked in 2-hour increments.`,
   },
   "bilingual-care": {
     heading: "Language preferences",
     text: () => "If your loved one is more comfortable in French or another language, note it when booking. A language match is a preference we try to meet, not a guarantee.",
-    title: n => `Home Care in ${n} – In-Home PSW Help for Families | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Request in-home personal support in ${n}, ${a}, and note language preferences. $40/hour in 2-hour increments; 24/7 customer support.`,
   },
   "new-canadians": {
     heading: "Language and cultural preferences",
     text: () => "Tell us about language, dietary or cultural preferences that matter to your loved one. We try to match them, but a specific match is not guaranteed.",
-    title: n => `Home Care in ${n} – PSW Support That Respects Family Routines | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Book in-home PSW support in ${n}, ${a}, and share language and cultural preferences. $40/hour in 2-hour increments.`,
   },
   "commuter-community": {
@@ -65,33 +67,33 @@ const TOPIC_NOTES: Partial<Record<CityTopic, { heading: string; text: (n: string
     desc: (n, a) => `Book in-home PSW support for a senior in ${n}, ${a}. $40/hour in 2-hour increments, with 24/7 customer support.`,
   },
   "government-retirees": {
-    heading: "Checking benefit or reimbursement plans",
-    text: () => "If a pension, insurance or veterans' plan may reimburse home care, check the plan's rules before booking. Your invoice shows the visit details.",
-    title: n => `Home Care in ${n} – Book In-Home PSW Support | PSW Direct`,
+    heading: "Ask your benefits plan before booking",
+    text: () => "If you hope to claim home care through a pension, insurance or veterans' plan, ask the plan before booking. We cannot confirm coverage or repayment.",
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Arrange in-home personal support in ${n}, ${a}. $40/hour in 2-hour increments; invoices list each visit.`,
   },
   "northern-community": {
     heading: "Travel and distance",
     text: n => `Distances in and around ${n} can be longer. Enter the exact care address so coverage and caregiver travel can be checked for your request.`,
-    title: n => `Home Care in ${n} – In-Home PSW Help | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Request in-home PSW support in ${n}, ${a}. Enter your address to confirm coverage. $40/hour in 2-hour increments.`,
   },
   "rural": {
     heading: "Rural addresses",
     text: n => `For homes outside central ${n}, include clear directions and parking or entry details so the visit can be planned.`,
-    title: n => `Home Care in ${n} – In-Home PSW Help | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Request in-home PSW support in ${n}, ${a}, including rural addresses. $40/hour in 2-hour increments.`,
   },
   "waterfront": {
     heading: "Book for the home where care happens",
     text: () => "If your loved one moves between homes during the year, book for the address where the visit will happen so coverage can be confirmed for that address.",
-    title: n => `Home Care in ${n} – In-Home PSW Support | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Book in-home PSW help in ${n}, ${a}. $40/hour in 2-hour increments, with 24/7 customer support.`,
   },
   "cardiac-recovery": {
     heading: "Recovering at home",
     text: () => "During recovery from surgery or illness, a PSW can help with daily tasks while you follow the care team's plan. PSWs do not provide rehabilitation or nursing care.",
-    title: n => `Home Care in ${n} – Personal Support at Home | PSW Direct`,
+    title: n => `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Non-clinical in-home PSW help in ${n}, ${a}, while recovering at home. $40/hour in 2-hour increments.`,
   },
 };
@@ -114,12 +116,13 @@ export default function ApprovedHomeCareCityPage({ cityKey }: { cityKey: string 
     .filter((v): v is NonNullable<typeof v> => Boolean(v))
     .filter((v, i, arr) => arr.findIndex(x => x.heading === v.heading) === i).slice(0, 3);
   const lead = notes[0];
-  const title = lead ? lead.title(n) : `Home Care in ${n} – In-Home PSW Help | PSW Direct`;
-  const description = `Plan home care in ${n}: personal care, companionship and family respite. $40/hour in 2-hour increments; exact address, suitability and acceptance must be confirmed.`;
+  const title = lead ? lead.title(n) : `Home Care in ${n}: Private PSW Help at $40/hour | PSW Direct`;
+  const description = `Private home care in ${n} for a parent or partner: personal care, meals, company and respite. $40/hour in 2-hour increments. Your address is confirmed first.`;
   const canonical = `${SITE_ORIGIN}/${city.slug}`;
   const rate = seoStartingRate("home-care");
-  const related = seoEligibilityManifest.localLandingPages.filter(p => p.cityKey === cityKey && SEO_SUPPORTED_SERVICES[p.service]?.serviceId === "standard");
-  const faqs = homeCareFAQs(n);
+  const related = seoEligibilityManifest.localLandingPages.filter(p => p.cityKey === cityKey && SEO_SUPPORTED_SERVICES[p.service]?.serviceId === "standard" && !CARE_NEEDS.some(need => need.service === p.service));
+  const pswPath = `/personal-support-worker-${cityKey}`;
+  const faqs = [...homeCareFAQs(n), ...cityPrivateCareFAQs(n)];
 
   return <>
     <Helmet>
@@ -139,7 +142,7 @@ export default function ApprovedHomeCareCityPage({ cityKey }: { cityKey: string 
         <section className="max-w-4xl mx-auto px-4 py-10 md:py-14">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-6"><Link to="/" className="hover:underline">Home</Link> / <Link to="/home-care-ontario" className="hover:underline">Home care in Ontario</Link> / {n}</nav>
           <h1 className="text-3xl md:text-4xl font-bold mb-5">Home Care in {n}</h1>
-          <p className="text-lg text-muted-foreground mb-5">Plan in-home personal support for a parent, partner or loved one in {n}{area !== "Ontario" ? `, ${area}` : ""}. Describe personal care, meals, companionship or family respite needs so address coverage and a suitable caregiver can be considered for your request.</p>
+          <p className="text-lg text-muted-foreground mb-5">Private in-home care for a parent, partner or loved one in {n}{area !== "Ontario" ? `, ${area}` : ""}. Describe personal care, meals, companionship or family respite needs so address coverage and a suitable caregiver can be considered for your request.</p>
           <p className="font-semibold mb-5">Home care is ${rate}/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking.</p>
           <div className="flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/">Request home care in {n}</Link></Button><SeoCallCta /></div>
           <p className="text-sm text-muted-foreground mt-3">Customer support is available 24 hours a day, 7 days a week. Care visits are scheduled separately and are not guaranteed around the clock.</p>
@@ -170,19 +173,15 @@ export default function ApprovedHomeCareCityPage({ cityKey }: { cityKey: string 
           <div className="flex flex-wrap gap-3 mt-6"><Button asChild size="lg"><Link to="/">Book home care</Link></Button><SeoCallCta /></div>
         </section>
         <section className="border-t border-border px-4 py-8"><div className="max-w-4xl mx-auto">
-          <h2 className="text-xl font-semibold mb-4">Support for different family needs</h2>
-          <p className="text-muted-foreground mb-4">Home Care covers confirmed daily tasks such as personal care, meals, companionship and family respite. For recovery after surgery or dementia-related routines, share restrictions, communication preferences and handover needs when booking. Address coverage and caregiver acceptance are confirmed during booking; these are non-clinical visits, not specialist treatment or continuous supervision.</p>
-          <ul className="space-y-3 text-primary mb-8">
-            <li><Link to="/post-surgery-care-ontario" className="hover:underline">Planning non-clinical support at home after surgery</Link></li>
-            <li><Link to="/dementia-care-ontario" className="hover:underline">Dementia-related daily support and family respite planning</Link></li>
-            <li><Link to="/respite-care-ontario" className="hover:underline">Respite at home: planning a break and family handover</Link></li>
-          </ul>
+          <div className="mb-10"><CareNeedLinks heading={`Find the right kind of help in ${n}`} cityKey={cityKey} cityName={n} /></div>
           <h2 className="text-xl font-semibold mb-4">Prepare a useful family handover</h2>
           <p className="text-muted-foreground mb-4">Write down the tasks your loved one wants help with, what they do independently, equipment and care-team instructions. For dementia-related routines, describe familiar activities and how they communicate comfort or distress. After surgery, share the discharge restrictions without asking the PSW to interpret or change clinical advice.</p>
           <p className="text-muted-foreground mb-8">For respite, confirm who is reachable during the visit and who resumes care afterwards. Medication reminders are only prompts for medication the client takes themselves under the existing care plan. Wound care, medication management and clinical supervision are not included.</p>
-          {related.length > 0 && <><h2 className="text-xl font-semibold mb-4">Daily support tasks in {n}</h2><ul className="grid sm:grid-cols-2 gap-3 text-primary mb-8">{related.map(p => <li key={p.path}><Link to={p.path} className="hover:underline">{p.label}</Link></li>)}</ul></>}
+          {related.length > 0 && <><h2 className="text-xl font-semibold mb-4">More home-care tasks in {n}</h2><ul className="grid sm:grid-cols-2 gap-3 text-primary mb-8">{related.map(p => <li key={p.path}><Link to={p.path} className="hover:underline">{p.label}</Link></li>)}</ul></>}
           <h2 className="text-xl font-semibold mb-4">More home-care planning</h2>
           <ul className="space-y-3 text-primary">
+            {isSitemapEligiblePath(pswPath) && <li><Link to={pswPath} className="hover:underline">Hire a personal support worker in {n}</Link></li>}
+            <li><Link to="/private-home-care" className="hover:underline">How private home care works in Ontario</Link></li>
             <li><Link to="/home-care-ontario" className="hover:underline">Home care in Ontario – city planning and confirmed requests</Link></li>
             <li><Link to="/guides/cost-of-home-care-ontario" className="hover:underline">Planning home-care costs in Ontario</Link></li>
             <li><Link to="/guides/signs-your-parent-needs-home-care" className="hover:underline">When a parent may need help at home</Link></li>

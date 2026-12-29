@@ -1,3 +1,4 @@
+import { openCities } from "@/lib/careIntents";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Phone, MapPin, Clock, Shield, Stethoscope, Home } from "lucide-react";
@@ -128,9 +129,9 @@ const HomeCareOntarioMapPage = () => (
 
       {/* Major Cities We Serve */}
       <section className="px-4 py-10 max-w-5xl mx-auto">
-        <h2 className="text-2xl font-bold text-foreground mb-2 text-center">Major Cities We Serve</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-2 text-center">Plan home care by city</h2>
         <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">
-          Click any city below to learn about home care services, pricing, and PSW availability in your area.
+          City pages cover planning, price and how your address is confirmed.
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
           {SEO_CITIES.filter(c => ["toronto","mississauga","brampton","ottawa","hamilton","barrie","london","kitchener","oshawa","windsor","markham","vaughan","richmond-hill","oakville","burlington"].includes(c.key)).map((city) => (
@@ -156,7 +157,7 @@ const HomeCareOntarioMapPage = () => (
             loading="lazy"
           />
           <div className="p-4 text-center text-sm text-muted-foreground">
-            <p>PSW Direct provides home care coverage across {SEO_CITIES.length}+ Ontario communities. Select a city below for details.</p>
+            <p>Select a city below to plan a request. Coverage is confirmed for your exact address when a caregiver accepts.</p>
           </div>
         </div>
       </section>
@@ -166,7 +167,7 @@ const HomeCareOntarioMapPage = () => (
         <section key={region.name} className="px-4 py-8 max-w-6xl mx-auto">
           <h2 className="text-xl font-bold text-foreground mb-4">{region.name}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {region.cities.map((city) => (
+            {openCities("home-care", region.cities).map((city) => (
               <Link
                 key={city.key}
                 to={`/home-care-${city.key}`}
