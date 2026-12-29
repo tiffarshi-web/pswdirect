@@ -229,7 +229,7 @@ const OntarioPSWLocationsHub = () => (
             <Link to="/coverage" className="text-sm text-primary hover:underline">Coverage Map →</Link>
             <Link to="/home-care-ontario" className="text-sm text-primary hover:underline">Home Care Ontario →</Link>
             <Link to="/guides" className="text-sm text-primary hover:underline">Home Care Guides →</Link>
-            <Link to="/private-home-care" className="text-sm text-primary hover:underline">Private Home Care →</Link>
+            <Link to="/private-home-care-ontario" className="text-sm text-primary hover:underline">Private Home Care →</Link>
             <Link to="/home-care-cost-ontario" className="text-sm text-primary hover:underline">Home Care Costs →</Link>
           </div>
         </div>

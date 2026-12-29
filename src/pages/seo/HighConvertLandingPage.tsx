@@ -277,7 +277,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
                 Request Care
               </Button>
             </Link>
-            <Link to="/psw-cost">
+            <Link to="/psw-hourly-rate">
               <Button size="lg" variant="outline" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">
                 See Pricing
               </Button>

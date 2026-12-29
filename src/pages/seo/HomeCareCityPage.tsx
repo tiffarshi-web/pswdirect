@@ -261,9 +261,9 @@ const HomeCareCityPage = ({ city, slug }: Props) => {
             <div className="flex flex-wrap justify-center gap-3">
               <Link to={`/personal-support-worker-${cityToSlug(city)}`} className="text-primary hover:underline text-sm font-medium">PSW in {city}</Link>
               <Link to={`/psw-${cityToSlug(city)}`} className="text-primary hover:underline text-sm font-medium">PSWs in {city}</Link>
-              <Link to={`/senior-care-${cityToSlug(city)}`} className="text-primary hover:underline text-sm font-medium">Senior Care in {city}</Link>
+              <Link to={`/aging-in-place-${cityToSlug(city)}`} className="text-primary hover:underline text-sm font-medium">Senior Care in {city}</Link>
               <Link to={`/24-hour-home-care-${cityToSlug(city)}`} className="text-primary hover:underline text-sm font-medium">24-Hour Care in {city}</Link>
-              <Link to={`/overnight-care-${cityToSlug(city)}`} className="text-primary hover:underline text-sm font-medium">Overnight Care in {city}</Link>
+              <Link to="/overnight-home-care" className="text-primary hover:underline text-sm font-medium">Overnight Care in {city}</Link>
             </div>
           </div>
         </section>

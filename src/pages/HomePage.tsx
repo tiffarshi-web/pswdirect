@@ -466,7 +466,7 @@ const HomePage = () => {
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-4">
             <Link to="/home-care-ontario" className="text-xs text-primary hover:underline">Home Care Services in Ontario</Link>
-            <Link to="/private-home-care" className="text-xs text-primary hover:underline">Private Home Care Near You</Link>
+            <Link to="/private-home-care-ontario" className="text-xs text-primary hover:underline">Private Home Care Near You</Link>
             <Link to="/home-care-near-me" className="text-xs text-primary hover:underline">Book In-Home Care</Link>
             <Link to="/senior-home-care" className="text-xs text-primary hover:underline">Senior Home Care</Link>
             <Link to="/in-home-care-services" className="text-xs text-primary hover:underline">In-Home Care Services</Link>
@@ -485,7 +485,7 @@ const HomePage = () => {
             PSW Direct · Ontario care requests · Address coverage and availability must be confirmed.
           </p>
           <p className="text-sm opacity-80 mb-2">
-            <Link to="/private-home-care" className="hover:underline hover:opacity-100">
+            <Link to="/private-home-care-ontario" className="hover:underline hover:opacity-100">
               Home Care / Private Home Care Services
             </Link>
             {" · "}

@@ -112,7 +112,7 @@ const OntarioHomeCareServicesHub = () => (
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/home-care-ontario" className="text-primary hover:underline text-sm">Home Care Ontario</Link>
             <Link to="/home-care-cost-ontario" className="text-primary hover:underline text-sm">Home Care Costs</Link>
-            <Link to="/private-home-care" className="text-primary hover:underline text-sm">Private Home Care</Link>
+            <Link to="/private-home-care-ontario" className="text-primary hover:underline text-sm">Private Home Care</Link>
             <Link to="/psw-directory" className="text-primary hover:underline text-sm">PSW Directory</Link>
             <Link to="/cities" className="text-primary hover:underline text-sm">All Cities</Link>
             <Link to="/languages" className="text-primary hover:underline text-sm">Languages</Link>
@@ -121,7 +121,8 @@ const OntarioHomeCareServicesHub = () => (
             <Link to="/guides" className="text-primary hover:underline text-sm">Care Guides</Link>
             <Link to="/same-day-home-care" className="text-primary hover:underline text-sm">Same-Day Care</Link>
             <Link to="/caregiver-near-me" className="text-primary hover:underline text-sm">Caregiver Near Me</Link>
-            <Link to="/elderly-care-near-me" className="text-primary hover:underline text-sm">Elderly Care Near Me</Link>
+            <Link to="/care-for-seniors-living-alone" className="text-primary hover:underline text-sm">Care for a Parent Living Alone</Link>
+            <Link to="/care-after-a-fall" className="text-primary hover:underline text-sm">Care After a Fall</Link>
           </div>
         </div>
       </section>

@@ -49,7 +49,19 @@ export const CARE_NEEDS: CareNeed[] = [
     localLabel: c => `Post-surgery home care in ${c}`,
   },
   {
-    id: "companionship", situation: "Someone spends too much of the day alone",
+    id: "fall", situation: "There has been a fall and everyday tasks feel risky",
+    help: "What to do first, and help with washing, meals and moving around once a doctor has checked them.",
+    hub: "/care-after-a-fall", hubLabel: "Care after a fall",
+    localLabel: () => "Care after a fall",
+  },
+  {
+    id: "alone", situation: "My parent lives alone and I worry between visits",
+    help: "Plan visits around the riskiest parts of the day, and a backup for the hours between.",
+    hub: "/care-for-seniors-living-alone", hubLabel: "Care for a parent living alone",
+    localLabel: () => "Care for a parent living alone",
+  },
+  {
+    id: "companionship", situation: "Someone needs company during the day",
     help: "Conversation, a shared meal and familiar activities at home.",
     service: "companion-care", hub: "/companionship-for-seniors", hubLabel: "Companionship for seniors",
     localLabel: c => `Companion care for seniors in ${c}`,

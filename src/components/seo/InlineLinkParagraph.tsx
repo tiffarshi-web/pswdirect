@@ -12,7 +12,7 @@ const SERVICE_ANCHORS = [
   { to: "/doctor-escort-service", variants: ["doctor escort service", "medical appointment escort"] },
   { to: "/hospital-discharge-care", variants: ["hospital discharge care", "post-discharge support"] },
   { to: "/overnight-home-care", variants: ["overnight home care", "nighttime caregiver support"] },
-  { to: "/private-home-care", variants: ["private home care", "private-pay caregiver"] },
+  { to: "/private-home-care-ontario", variants: ["private home care", "private-pay caregiver"] },
   { to: "/senior-home-care", variants: ["senior home care", "elderly home care"] },
 ];
 

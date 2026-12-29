@@ -47,7 +47,6 @@ const serviceIcon = (service: string) => {
     case "overnight-care": return <Clock className="w-6 h-6 text-primary" />;
     case "24-hour-home-care": return <Clock className="w-6 h-6 text-primary" />;
     case "post-surgery-care": return <Shield className="w-6 h-6 text-primary" />;
-    case "palliative-care": return <Heart className="w-6 h-6 text-primary" />;
     case "respite-care": return <Users className="w-6 h-6 text-primary" />;
     case "senior-home-care": return <Users className="w-6 h-6 text-primary" />;
     default: return <Heart className="w-6 h-6 text-primary" />;
@@ -64,7 +63,6 @@ const serviceDescriptions: Record<string, string> = {
   "overnight-care": "Overnight care PSWs provide supervision and support during nighttime hours. They assist with bathroom trips, repositioning, and medication reminders on requested overnight shifts (each confirmed separately; call 911 in an emergency) — ensuring your loved one is safe throughout the night.",
   "24-hour-home-care": "24-hour home care requests ask for extended support across several PSW shifts. Each shift is confirmed only after a suitable caregiver accepts, so continuous coverage is not guaranteed.",
   "post-surgery-care": "Post-surgery care PSWs help with recovery at home after a hospital procedure. They assist with mobility support, medication reminders, meal preparation, and personal hygiene — helping your loved one recover safely and comfortably.",
-  "palliative-care": "Palliative care PSWs provide compassionate support for individuals with serious or life-limiting illnesses. They focus on comfort, dignity, pain management support, and emotional well-being for both the patient and their family.",
   "respite-care": "Respite care PSWs provide temporary relief for family caregivers. Whether you need a few hours, a full day, or regular weekly breaks, our caregivers step in seamlessly so you can rest, recharge, and take care of yourself.",
   "senior-home-care": "Senior home care PSWs provide comprehensive in-home support for aging adults. From personal care and meal preparation to companionship and mobility assistance, our caregivers help seniors live independently and safely in the comfort of their own home.",
 };

@@ -12,8 +12,10 @@ export interface CareIntentPageConfig {
   intro: string;
   sections: { heading: string; paragraphs?: string[]; bullets?: string[]; source?: { label: string; href: string } }[];
   faqs: PlanningFAQ[];
+  /** Information about care PSW Direct does not provide: no price, booking button or city links. */
+  informationOnly?: { contactLabel: string; contactHref: string; note: string };
   /** City links: a local service family, the city home-care pages or the PSW city pages. */
-  cityLinks: { service: string; label: (city: string) => string };
+  cityLinks?: { service: string; label: (city: string) => string };
   related: { to: string; label: string }[];
 }
 
@@ -23,13 +25,17 @@ const SENIOR = { service: "aging-in-place", label: (c: string) => `Senior home c
 const AFTER_HOSPITAL = { service: "recovery-care", label: (c: string) => `Care after a hospital stay in ${c}` };
 const SURGERY = { service: "post-surgery-care", label: (c: string) => `Post-surgery home care in ${c}` };
 const COMPANION = { service: "companion-care", label: (c: string) => `Companion care in ${c}` };
+const MOBILITY = { service: "mobility-assistance", label: (c: string) => `Help moving around at home in ${c}` };
 const PERSONAL = { service: "personal-care-assistance", label: (c: string) => `Personal care in ${c}` };
 
 const L = {
-  private: { to: "/private-home-care", label: "Private home care in Ontario" },
+  private: { to: "/private-home-care-ontario", label: "Private home care in Ontario" },
   psw: { to: "/personal-support-worker", label: "Hire a personal support worker" },
   senior: { to: "/senior-home-care", label: "Senior home care" },
   parents: { to: "/help-for-elderly-parents-at-home", label: "Help for elderly parents at home" },
+  alone: { to: "/care-for-seniors-living-alone", label: "Care for a parent living alone" },
+  fall: { to: "/care-after-a-fall", label: "Care after a fall" },
+  palliative: { to: "/palliative-care-at-home", label: "Palliative care at home: who provides it" },
   dementia: { to: "/dementia-care-ontario", label: "Dementia care at home" },
   respite: { to: "/respite-care-ontario", label: "Respite care for family caregivers" },
   hospital: { to: "/home-care-after-hospital-discharge", label: "Home care after hospital discharge" },
@@ -38,6 +44,7 @@ const L = {
   companion: { to: "/companionship-for-seniors", label: "Companionship for seniors" },
   bathing: { to: "/help-with-bathing-elderly", label: "Help with bathing and dressing" },
   cost: { to: "/home-care-cost-ontario", label: "Home care costs per hour" },
+  pswCost: { to: "/psw-hourly-rate", label: "PSW cost per hour in Ontario" },
   insurance: { to: "/is-home-care-covered-by-insurance", label: "Questions to ask about coverage" },
   tasks: { to: "/in-home-care-services", label: "What a visit can include" },
   pickup: { to: "/hospital-discharge-care", label: "Hospital pickup and discharge support" },
@@ -48,27 +55,11 @@ const L = {
 };
 
 const ONTARIO_HOME_CARE = { label: "Ontario government: home and community care", href: "https://www.ontario.ca/page/home-community-care" };
+const ONTARIO_PALLIATIVE = { label: "Ontario government: palliative and end-of-life care", href: "https://www.ontario.ca/page/palliative-and-end-life-care" };
+const OHAH_REFERRAL = { label: "Ontario Health atHome: making a referral", href: "https://www.ontariohealthathome.ca/making-a-referral/" };
 
 export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
   // ---------- Private home care and "near me" ----------
-  "private-home-care": {
-    title: "Private Home Care in Ontario: $40/hour PSW Visits | PSW Direct",
-    description: "Private home care you book yourself: personal care, meals, companionship and respite from a PSW. $40/hour in 2-hour increments. Coverage confirmed first.",
-    h1: "Private Home Care in Ontario",
-    intro: "Private home care means you choose the tasks, the days and the hours, and pay for the visits yourself. You do not need a referral. PSW Direct takes your request and confirms it once a suitable personal support worker accepts.",
-    sections: [
-      { heading: "When families choose private care", bullets: ["They need help now while an assessment for public home care is under way", "Public visits cover some tasks, but not evenings, meals or company", "They want to pick the time of day instead of being given a window", "A family caregiver needs planned time off"] },
-      { heading: "What you are paying for", paragraphs: ["The rate covers a personal support worker's time in the home, doing the non-clinical tasks agreed in the booking. Two hours is the shortest home-care visit, so the smallest booking is $80 before any applicable tax. A four-hour visit is $160.", "It does not cover nursing, wound care, medication management or rehabilitation. Doctor escort and hospital pickup are separate services with their own price."] },
-      { heading: "Private and public home care can work together", paragraphs: ["If you qualify, the Ontario government pays for home care arranged through Ontario Health atHome. You can also pay for your own care through a private company. If you use both, share the public visit times so the two do not overlap."], source: ONTARIO_HOME_CARE },
-    ],
-    faqs: [
-      { q: "Do I need a doctor's referral for private home care?", a: "No. You can request a visit yourself, or for a parent, partner or relative." },
-      { q: "Do I have to sign up for a set number of hours?", a: "No long-term contract is required. You book visits in 2-hour increments. Cancellations are non-refundable, so check the date and time before you submit." },
-      { q: "Will I know the total before I book?", a: "Yes. The rate, any applicable tax and the total are shown before you submit. Requests marked ASAP may include a rush fee, which is also shown." },
-    ],
-    cityLinks: HOME,
-    related: [L.cost, L.tasks, L.senior, L.respite, L.psw],
-  },
   "private-home-care-near-me": {
     title: "Private Home Care Near Me: How to Compare | PSW Direct",
     description: "Comparing private home care near you in Ontario? Check the minimum visit, hourly rate, tax and who confirms the caregiver. PSW Direct is $40/hour.",
@@ -88,22 +79,26 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     related: [L.private, L.cost, L.hire, L.directory],
   },
   "private-home-care-ontario": {
-    title: "Private Home Care Across Ontario for a Parent | PSW Direct",
-    description: "Arranging private home care for a parent in another Ontario city? What to prepare, how to stay informed and how to confirm the address. $40/hour.",
-    h1: "Arranging Private Home Care in Another Ontario City",
-    intro: "Many of the people who book care do not live with the person receiving it. If your parent is in Sudbury and you are in Toronto, you can still arrange the visit, set the tasks and hear how it went.",
+    title: "Private Home Care in Ontario: $40/hour PSW Visits | PSW Direct",
+    description: "Private home care in Ontario you book yourself, for you or a parent in another city. $40/hour in 2-hour increments. Your address is confirmed first.",
+    h1: "Private Home Care in Ontario",
+    intro: "Private home care means you choose the tasks, the days and the hours, and pay for the visits yourself. You do not need a referral. PSW Direct takes your request and confirms it once a suitable personal support worker accepts.",
     sections: [
-      { heading: "Prepare these before you book from a distance", bullets: ["The full care address, buzzer or lockbox instructions and where to park", "A phone number for your parent and one for someone nearby", "A short list of tasks in order of importance", "What your parent likes to be called and how they prefer help to be offered", "Any written instructions from the hospital, pharmacy or care team"] },
-      { heading: "Staying in the loop", paragraphs: ["Caregivers record a care sheet for the visit. Agree in advance who should be called if plans change or if your parent declines help, and tell your parent who is coming and why.", "If possible, have a relative, neighbour or friend there for the start of the first visit."] },
+      { heading: "When families choose private care", bullets: ["They need help now while an assessment for public home care is under way", "Public visits cover some tasks, but not evenings, meals or company", "They want to pick the time of day instead of being given a window", "A family caregiver needs planned time off"] },
+      { heading: "What you are paying for", paragraphs: ["The rate covers a personal support worker's time in the home, doing the non-clinical tasks agreed in the booking. Two hours is the shortest home-care visit, so the smallest booking is $80 before any applicable tax. A four-hour visit is $160.", "It does not cover nursing, wound care, medication management or rehabilitation. Doctor escort and hospital pickup are separate services with their own price."] },
+      { heading: "Private and public home care can work together", paragraphs: ["If you qualify, the Ontario government pays for home care arranged through Ontario Health atHome. You can also pay for your own care through a private company. If you use both, share the public visit times so the two do not overlap."], source: ONTARIO_HOME_CARE },
+      { heading: "Booking for a parent in another city", paragraphs: ["Many people who book do not live with the person receiving care. You can arrange the visit, set the tasks and read the care sheet afterwards. Have these ready:"], bullets: ["The full care address, buzzer or lockbox instructions and where to park", "A phone number for your parent and one for someone nearby", "A short list of tasks in order of importance", "Written instructions from the hospital, pharmacy or care team, if there are any"] },
       { heading: "Coverage differs from place to place", paragraphs: ["Bookings are open in Ontario, but that is not a promise of service at every address. Smaller and more remote communities can involve longer travel, so offer more than one possible date."] },
     ],
     faqs: [
+      { q: "Do I need a doctor's referral for private home care?", a: "No. You can request a visit yourself, or for a parent, partner or relative." },
+      { q: "Do I have to sign up for a set number of hours?", a: "No long-term contract is required. You book visits in 2-hour increments. Cancellations are non-refundable, so check the date and time before you submit." },
+      { q: "Will I know the total before I book?", a: "Yes. The rate, any applicable tax and the total are shown before you submit. Requests marked ASAP may include a rush fee, which is also shown." },
       { q: "Can I pay for my parent's care from another city?", a: "Yes. The person who books can be different from the person receiving care. Enter your parent's details and care address in the request." },
-      { q: "Do you serve all of Ontario?", a: "Requests are accepted from Ontario addresses. Coverage depends on the exact address, the timing and whether a suitable caregiver accepts." },
       { q: "Can visits be arranged outside Ontario?", a: "Not at this time. Bookings are open for Ontario addresses only." },
     ],
-    cityLinks: HOME,
-    related: [L.parents, L.private, L.senior, L.signs],
+    cityLinks: { service: "home-care", label: c => `Private home care in ${c}` },
+    related: [L.cost, L.tasks, L.senior, L.respite, L.psw, L.parents],
   },
   "private-caregiver": {
     title: "Hire a Private Caregiver in Ontario: What to Know | PSW Direct",
@@ -196,22 +191,24 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     related: [{ to: "/private-caregiver", label: "Hiring a private caregiver" }, L.companion, L.dementia, L.hire],
   },
   "personal-support-worker": {
-    title: "Hire a Personal Support Worker in Ontario, $40/hour | PSW Direct",
-    description: "Hire a personal support worker for home care in Ontario. What a PSW does and does not do, how they are screened and how a visit is confirmed.",
-    h1: "Hire a Personal Support Worker in Ontario",
+    title: "Personal Support Worker at Home in Ontario: Hire a PSW | PSW Direct",
+    description: "Hire a personal support worker to help at home in Ontario. What a PSW does, what a two-hour visit looks like and how it is confirmed. $40/hour.",
+    h1: "Hire a Personal Support Worker for Help at Home",
     intro: "A personal support worker, or PSW, helps with the parts of daily life that illness, age or injury have made harder. You can hire one through PSW Direct for a single visit or for regular visits.",
     sections: [
       { heading: "What a PSW can help with", bullets: ["Bathing, grooming, dressing and using the bathroom", "Moving around the home with familiar aids", "Preparing meals and light, care-related tidying", "Reminders for medication the person takes themselves", "Company and a familiar routine"] },
+      { heading: "What a two-hour visit at home can look like", bullets: ["First 15 minutes: hello, read the notes, check how the night went", "Next hour: wash, dress and get settled in a favourite chair", "Next half hour: breakfast or lunch, dishes and a reminder to take medication", "Last 15 minutes: tidy up, put the phone and water within reach, and record the visit"] },
       { heading: "What needs someone else", paragraphs: ["Nursing, wound care, injections, medication changes and rehabilitation exercises belong with a regulated health professional. If you are not sure which you need, read our guide to the difference between a PSW and a nurse."] },
       { heading: "How PSWs are screened", paragraphs: ["Before approval, caregivers complete a police check and credential review. Screening is not a promise about any one visit, so tell us about transfers, equipment or behaviour that calls for specific experience."] },
     ],
     faqs: [
       { q: "What is the minimum booking for a PSW?", a: "Two hours. Home care is $40/hour, booked in 2-hour increments, so the shortest visit is $80 before any applicable tax." },
+      { q: "Do I need a PSW, a companion or a cleaner?", a: "Choose a PSW when someone needs hands-on help with washing, dressing or moving around. Company and light, care-related tidying can be part of the same visit. For a deep clean, hire a cleaning service." },
       { q: "Can one PSW help with lifting?", a: "It depends on the person, the equipment and the written transfer instructions. Some transfers need two people or a lift. Describe this before you book." },
       { q: "Can a PSW come with us to the doctor?", a: "Yes, through Doctor Escort, which is a separate booking at $50/hour plus HST." },
     ],
     cityLinks: PSW,
-    related: [{ to: "/guides/psw-vs-nurse-difference", label: "PSW or nurse: which do you need?" }, L.directory, L.bathing, L.cost],
+    related: [{ to: "/guides/psw-vs-nurse-difference", label: "PSW or nurse: which do you need?" }, L.directory, L.bathing, L.pswCost],
   },
   "caregiver-services": {
     title: "Caregiver Services in Ontario: Who Does What | PSW Direct",
@@ -360,23 +357,27 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     cityLinks: SENIOR,
     related: [L.senior, L.cost, L.respite, L.dementia],
   },
-  "elderly-care-near-me": {
-    title: "Elderly Care Near Me for a Parent Living Alone | PSW Direct",
-    description: "Worried about an elderly parent who lives alone? How regular PSW visits can help, what they cannot replace and how to start. $40/hour in Ontario.",
-    h1: "Elderly Care Near You for a Parent Who Lives Alone",
+  "care-for-seniors-living-alone": {
+    title: "Care for an Elderly Parent Living Alone in Ontario | PSW Direct",
+    description: "Worried about a parent who lives alone? Plan PSW visits around the risky parts of the day, and cover the hours between. $40/hour in Ontario.",
+    h1: "Care for an Elderly Parent Living Alone",
     intro: "When a parent lives alone, the worry is usually about the hours nobody sees. Regular visits give those hours some shape, and give you someone who notices how they are managing.",
     sections: [
-      { heading: "What regular visits can bring", bullets: ["A reason to get up, dressed and fed at a set time", "Help with the tasks that feel risky alone, such as showering", "Notes after each visit that the family can read", "A friendly face on days when nobody else comes"] },
-      { heading: "What visits cannot replace", bullets: ["An emergency button or a way to call for help", "Supervision through the night or between visits", "A home-safety or medical assessment"] },
-      { heading: "Set up the basics first", paragraphs: ["Agree on who has a key, who is called first and what the caregiver should do if nobody answers the door. Put the instructions in the booking, not just in a text message to your brother or sister."] },
+      { heading: "Work out what you are really worried about", bullets: ["Food: is the fridge full of old containers, or nearly empty?", "Washing: have showers become rare because getting in feels risky?", "Medication: are the packs finished on the right days?", "Company: how many days pass without a real conversation?", "Nights: do they get up often, and is the way to the bathroom lit?"] },
+      { heading: "Match each worry to a visit", paragraphs: ["Put the visit where the problem is. If showers are the concern, book mornings. If supper is being skipped, book late afternoon. Two 2-hour visits a week cost $160 before any applicable tax, and can cover a shower, two meals, laundry and some company."] },
+      { heading: "What visits cannot replace", bullets: ["An emergency button or another way to call for help", "Supervision through the night or between visits", "A home-safety or medical assessment"] },
+      { heading: "Cover the hours in between", bullets: ["Agree on a daily phone call, and what happens if it is not answered", "Give a neighbour a key and your number", "Decide who is called first, second and third", "Write down what the caregiver should do if nobody answers the door, and put it in the booking"] },
+      { heading: "When living alone may no longer be working", paragraphs: ["Repeated falls, getting lost, leaving the stove on or losing weight are reasons to ask for an assessment, not just more visits. Talk to the family doctor, or call Ontario Health atHome at 1-833-515-1234. Anyone can make a referral with the person's consent."], source: OHAH_REFERRAL },
     ],
     faqs: [
       { q: "My parent says they are fine. What can I do?", a: "Suggest help with one task instead of \"care\". A few hours for laundry and lunch is often easier to accept, and it lets them get to know someone." },
       { q: "Will the caregiver call me if something is wrong?", a: "Give a contact number and say what you want to hear about. Caregivers record the visit and report concerns to the family. In an emergency they should call 911." },
-      { q: "Can someone check in every day?", a: "You can request daily visits. The shortest is two hours, and each one is confirmed separately." },
+      { q: "Can someone check in every day?", a: "You can request daily visits. The shortest is two hours, and each one is confirmed separately when a caregiver accepts." },
+      { q: "Can I book a 15-minute check?", a: "No. The shortest home-care visit is two hours. For a quick daily check, ask local community agencies about friendly visiting or phone check-in programs." },
+      { q: "Does a PSW visit mean it is safe for my parent to live alone?", a: "No. A visit helps during the hours it covers. Whether someone can safely live alone is a question for their doctor or a care coordinator." },
     ],
-    cityLinks: SENIOR,
-    related: [L.parents, L.companion, L.signs, L.bathing],
+    cityLinks: COMPANION,
+    related: [L.parents, L.companion, L.fall, L.signs, L.bathing, L.senior],
   },
   "help-for-elderly-parents-at-home": {
     title: "Help for My Elderly Parent at Home: Where to Start | PSW Direct",
@@ -394,7 +395,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "Is there free help for elderly parents in Ontario?", a: "If your parent qualifies, the Ontario government pays for home care arranged through Ontario Health atHome. Call 1-833-515-1234 to ask for an assessment." },
     ],
     cityLinks: SENIOR,
-    related: [L.signs, { to: "/care-for-aging-parents", label: "Sharing care between siblings" }, L.senior, L.bathing, L.dementia],
+    related: [L.signs, { to: "/care-for-aging-parents", label: "Sharing care between siblings" }, L.alone, L.senior, L.bathing, L.dementia],
   },
   "care-for-aging-parents": {
     title: "Caring for Aging Parents: Sharing the Work | PSW Direct",
@@ -527,6 +528,28 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
   },
 
   // ---------- Overnight ----------
+  "care-after-a-fall": {
+    title: "Care After a Fall: Help at Home for a Senior | PSW Direct",
+    description: "A parent has had a fall? What to do first, which everyday tasks a PSW can take over at home and what to leave to the doctor. $40/hour in Ontario.",
+    h1: "Care After a Fall: Help at Home for an Older Adult",
+    intro: "A fall shakes the whole family, even when nothing is broken. Get medical advice first. Then look at the ordinary tasks that suddenly feel risky, and decide who will be there for them.",
+    sections: [
+      { heading: "First, get medical help", paragraphs: ["If the person cannot get up, may be badly hurt or you are not sure, call 911. PSW Direct is not an emergency service.", "Even without pain, public health advice is to see a doctor after a fall, because an injury may not be obvious. Tell the doctor how it happened, including any dizziness beforehand and what medication they take."], source: { label: "Eastern Ontario Health Unit: if you fall", href: "https://eohu.ca/en/my-health/if-you-fall" } },
+      { heading: "Tasks that often get harder", bullets: ["Stepping in and out of the bath or shower", "Bending for socks, shoes and laundry", "Carrying a kettle, a plate or a basket while walking", "Getting up from a low chair, bed or toilet", "Going down the hall at night", "Going out at all, because confidence is gone"] },
+      { heading: "How a PSW visit can help", paragraphs: ["Having someone there at the hardest moments can make the day easier. Nobody can promise there will not be another fall."], bullets: ["Being close by during a shower, washing and dressing", "Walking alongside while the person uses the aid they were given", "Making meals and carrying what needs carrying", "Keeping the usual path clear of shoes, cords and clutter", "Company, so moving around does not become something to avoid"] },
+      { heading: "What to leave to someone else", bullets: ["Checking for injuries or deciding whether walking is safe: a doctor or nurse", "Exercises, walking aids and transfer methods: a physiotherapist", "Grab bars, rails and changes to the home: an occupational therapist and an installer"] },
+      { heading: "Tell us this when you book", bullets: ["When and where the fall happened, and what the doctor said", "What they can do alone now, compared with last month", "The walker, cane or other aid they use, and any transfer instructions", "Whether one person can safely help them stand", "Who to call if they are dizzy, in new pain or fall again"] },
+    ],
+    faqs: [
+      { q: "How soon after a fall can someone come?", a: "You can request any date, but short-notice visits are not guaranteed. Wait until a caregiver has accepted, and have family or a neighbour stay until then if the person should not be alone." },
+      { q: "Can someone stay the first few nights?", a: "You can request overnight hours at the home-care rate. Each night is confirmed separately. If you need the caregiver to stay awake, say so in the request and check it with the person who accepts." },
+      { q: "My parent is still in hospital after a fall. Where do I start?", a: "Ask the hospital team what help is needed at home and whether publicly funded home care has been ordered. Then use our page on home care after hospital discharge to choose the right booking." },
+      { q: "How many hours should we book?", a: "Start with the riskiest task. A morning visit of two hours can cover a shower, dressing and breakfast, for $80 before any applicable tax. Cut back when the person is steady again and the doctor agrees." },
+      { q: "Can a PSW teach strength or balance exercises?", a: "No. Ask the doctor about physiotherapy or a local falls-prevention program." },
+    ],
+    cityLinks: MOBILITY,
+    related: [L.hospital, L.alone, L.bathing, L.overnight, L.signs, L.cost],
+  },
   "overnight-home-care": {
     title: "Overnight Caregiver Requests in Ontario, $40/hour | PSW Direct",
     description: "Request an overnight caregiver at home in Ontario. How nights are booked, what to clarify and what it costs. Each night is confirmed separately.",
@@ -545,7 +568,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "Is overnight care the same as 24-hour care?", a: "No. Overnight care covers one night. Longer coverage is requested as several shifts, and each needs a caregiver to accept it." },
     ],
     cityLinks: HOME,
-    related: [L.respite, L.dementia, L.hospital, { to: "/24-hour-home-care", label: "Requesting longer coverage" }, L.cost],
+    related: [L.respite, L.dementia, L.fall, L.hospital, { to: "/24-hour-home-care", label: "Requesting longer coverage" }, L.cost],
   },
 
   // ---------- Companionship and daily living ----------
@@ -565,7 +588,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "Can a companion watch over someone with dementia?", a: "They can offer company and familiar activities. That is not clinical supervision. Describe any wandering or safety concerns before you book." },
     ],
     cityLinks: COMPANION,
-    related: [L.senior, L.respite, L.dementia, { to: "/elderly-care-near-me", label: "Help for a parent living alone" }],
+    related: [L.senior, L.respite, L.dementia, L.alone],
   },
   "help-with-bathing-elderly": {
     title: "Help Bathing an Elderly Parent at Home | PSW Direct",
@@ -604,43 +627,29 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "How are the monthly examples worked out?", a: "They use an average of 4.33 weeks a month at $40/hour, rounded, before any applicable tax." },
     ],
     cityLinks: HOME,
-    related: [{ to: "/psw-hourly-rate", label: "What the PSW hourly rate includes" }, { to: "/elderly-care-at-home", label: "Sample weekly plans" }, L.insurance, L.private],
+    related: [L.pswCost, { to: "/elderly-care-at-home", label: "Sample weekly plans" }, L.insurance, L.private],
   },
   "psw-hourly-rate": {
-    title: "PSW Hourly Rate for Families in Ontario | PSW Direct",
-    description: "What families pay per hour for a PSW through PSW Direct: $40/hour for home care, 2-hour minimum. What the rate includes and what it does not.",
-    h1: "PSW Hourly Rate: What Families Pay",
-    intro: "This page covers what you pay as a client, not what a PSW earns. For home care through PSW Direct, the rate is $40/hour with a 2-hour minimum.",
+    title: "PSW Cost Per Hour in Ontario: What Families Pay | PSW Direct",
+    description: "How much is a PSW per hour in Ontario? PSW Direct is $40/hour for home care, 2-hour minimum. What the rate includes and how to work out your week.",
+    h1: "How Much Does a PSW Cost Per Hour in Ontario?",
+    intro: "Through PSW Direct, a personal support worker for home care costs $40/hour with a 2-hour minimum. Other providers set their own rates. This page covers what you pay as a client, not what a PSW earns.",
     sections: [
       { heading: "The hourly rate includes", bullets: ["The caregiver's time for the agreed non-clinical tasks", "Personal care, companionship, meals and light housekeeping at one rate", "A care sheet that records the visit", "Customer support, 24 hours a day, 7 days a week"] },
       { heading: "The hourly rate does not include", bullets: ["Applicable tax, shown separately", "A rush fee on requests marked ASAP", "Supplies such as gloves, continence products or groceries", "Doctor escort and hospital discharge, at $50/hour plus HST"] },
-      { heading: "If a visit runs over", paragraphs: ["Book enough time for the person's pace. If more help is needed regularly, extend the next booking instead of trying to rush the tasks. Staying past the booked time may add to the cost."] },
+      { heading: "Work out your week", paragraphs: ["Hours per visit × visits per week × $40 = your weekly cost before any applicable tax. For a month, multiply by 4.33. For example, three 2-hour visits a week is 2 × 3 × $40 = $240 a week, or about $1,040 a month."] },
+      { heading: "How much time to plan", bullets: ["Shower, dressing and breakfast: 2 hours", "Personal care plus lunch and laundry: 4 hours", "Time off for a family caregiver: the whole time you will be away, plus travel", "A night: 8 to 12 hours"] },
+      { heading: "Comparing hourly rates", paragraphs: ["A lower rate can cost more if the minimum visit is longer. Ask each provider for the total for the same tasks and hours, with tax and fees included. If a visit is likely to run over, book the longer time from the start, because staying past the booked time may add to the cost."] },
     ],
     faqs: [
+      { q: "What is the minimum number of hours?", a: "Two hours for home care, booked in 2-hour increments. The shortest visit is $80 before any applicable tax." },
       { q: "Is the rate the same for dementia care?", a: "Yes. Non-clinical help related to dementia is booked as home care at $40/hour." },
-      { q: "What is the minimum number of hours?", a: "Two hours for home care, booked in 2-hour increments." },
+      { q: "Can I set a budget and work backwards?", a: "Yes. Divide your weekly budget by $40 to get the hours, then round down to an even number, because visits are booked in 2-hour increments." },
+      { q: "When do I pay?", a: "You pay when you book. The visit is then confirmed once a suitable caregiver accepts it." },
       { q: "I am a PSW. Is this my pay rate?", a: "No, this is the client price. Information about working with PSW Direct is on the caregiver sign-up page." },
     ],
     cityLinks: PSW,
-    related: [L.cost, L.psw, L.overnight, L.private],
-  },
-  "psw-cost": {
-    title: "PSW Cost in Ontario: Work Out Your Budget | PSW Direct",
-    description: "Work out what a PSW will cost your family: hours per visit, visits per week and separate services. PSW Direct home care is $40/hour in Ontario.",
-    h1: "How Much Will a PSW Cost Your Family?",
-    intro: "You can work this out in a minute with three numbers: hours per visit, visits per week and the hourly rate.",
-    sections: [
-      { heading: "Do the math", paragraphs: ["Hours per visit × visits per week × $40 = your weekly cost before any applicable tax. For a month, multiply by 4.33. For example, three 2-hour visits a week is 2 × 3 × $40 = $240 a week, or about $1,040 a month."] },
-      { heading: "Choose the hours honestly", bullets: ["Shower, dressing and breakfast: plan 2 hours", "Personal care plus lunch and laundry: plan 4 hours", "Time off for a family caregiver: plan the whole time you will be away, plus travel", "A night: plan 8 to 12 hours"] },
-      { heading: "Price separate services separately", paragraphs: ["A doctor escort or hospital discharge booking is $50/hour plus HST and is not part of a home-care visit. If you need both, add them as two lines in your budget."] },
-    ],
-    faqs: [
-      { q: "Can I set a budget and work backwards?", a: "Yes. Divide your weekly budget by $40 to get the hours, then round down to an even number, because visits are booked in 2-hour increments." },
-      { q: "Do evenings and weekends cost more?", a: "The home-care rate is $40/hour. Whatever applies to your date and time is included in the total you see before submitting." },
-      { q: "When do I pay?", a: "You pay when you book. The visit is then confirmed once a suitable caregiver accepts it." },
-    ],
-    cityLinks: HOME,
-    related: [L.cost, { to: "/psw-hourly-rate", label: "What the hourly rate includes" }, L.tasks, L.insurance],
+    related: [L.cost, L.psw, L.overnight, L.private, L.insurance],
   },
   "caregiver-cost-canada": {
     title: "Caregiver Cost in Canada: What Changes the Price | PSW Direct",
@@ -677,5 +686,28 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     ],
     cityLinks: HOME,
     related: [L.cost, { to: "/in-home-care-ontario", label: "Public and private care in Ontario" }, L.private],
+  },
+  // ---------- Information only: care PSW Direct does not provide ----------
+  "palliative-care-at-home": {
+    title: "Palliative Care at Home in Ontario: Who to Call | PSW Direct",
+    description: "How palliative care at home is arranged in Ontario, who provides it and what it costs. PSW Direct does not provide palliative care; here is who does.",
+    h1: "Palliative Care at Home in Ontario: Where to Start",
+    intro: "PSW Direct does not provide palliative, hospice or end-of-life care. If someone in your family is seriously ill and wants to be at home, this page explains who does provide that care in Ontario and how to ask for it.",
+    informationOnly: { contactLabel: "Call Ontario Health atHome: 1-833-515-1234", contactHref: "tel:18335151234", note: "Ontario Health atHome is a public service and is separate from PSW Direct. In an emergency, call 911." },
+    sections: [
+      { heading: "What palliative care means", paragraphs: ["Palliative care is for people with a serious, life-limiting illness and for their families. It aims to relieve suffering and improve quality of life. It is not only for the last days: it can be given at any stage, often alongside treatment for the illness itself."], source: ONTARIO_PALLIATIVE },
+      { heading: "Who to call first", bullets: ["The family doctor, nurse practitioner or specialist who already knows the illness", "Ontario Health atHome, 1-833-515-1234, which coordinates care at home and can refer to a residential hospice", "The hospital team, if the person is in hospital now. Ask before discharge what will be in place at home"], paragraphs: ["You can call Ontario Health atHome yourself. A referral can come from the patient, a family member or a friend, with the patient's consent."], source: OHAH_REFERRAL },
+      { heading: "What a palliative team can bring to the home", bullets: ["Doctors, nurse practitioners and nurses who manage pain and other symptoms", "Personal support arranged through the care plan", "Help from pharmacy, physiotherapy and social services", "Emotional, spiritual and bereavement support for the family"], source: { label: "Ontario Health atHome: palliative care", href: "https://www.ontariohealthathome.ca/home-care/palliative-care/" } },
+      { heading: "What it costs", paragraphs: ["The Ontario government says patients do not pay for medically necessary palliative care services at home, in a hospice or in hospital. Ask your care coordinator what is included in your plan and what is not."], source: ONTARIO_PALLIATIVE },
+      { heading: "Support for the family caregiver", paragraphs: ["The Ontario Caregiver Helpline is open 24 hours a day, 7 days a week at 1-833-416-2273. Your care coordinator can also tell you about respite, visiting volunteers and hospice day programs near you."], source: ONTARIO_PALLIATIVE },
+      { heading: "Where PSW Direct fits, and where it does not", paragraphs: ["PSW Direct arranges private, non-clinical home-care visits, such as help with washing, meals, light tidying and company. We do not provide nursing, pain or symptom management, medication administration, hospice services or end-of-life care.", "If a palliative team is already involved, ask them first what help is missing. Then call us before you request a visit, so we can talk about whether ordinary home care is suitable. It never replaces the palliative team."] },
+    ],
+    faqs: [
+      { q: "Does PSW Direct provide palliative care?", a: "No. We arrange non-clinical home-care visits. Palliative care is provided by doctors, nurses and other professionals, and is arranged through a health care provider or Ontario Health atHome." },
+      { q: "Can someone receive palliative care at home instead of in hospital?", a: "Yes, private homes are one of the places where palliative care is provided in Ontario. Whether it suits your family depends on the person's needs and the support at home, so discuss it with their doctor or care coordinator." },
+      { q: "Is palliative care the same as hospice?", a: "Not exactly. Palliative care is a type of care that can be given at home, in hospital, in long-term care or in a hospice. A residential hospice is one of those places." },
+      { q: "Who do we call if symptoms get worse at night?", a: "Call the after-hours number your palliative team gave you. If you do not have one, ask for it today. Call 911 in an emergency. PSW Direct cannot give medical advice." },
+    ],
+    related: [{ to: "/in-home-care-ontario", label: "Public and private home care in Ontario" }, { to: "/guides/psw-vs-nurse-difference", label: "PSW or nurse: what each one does" }, L.respite],
   },
 };

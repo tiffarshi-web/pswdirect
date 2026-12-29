@@ -25,11 +25,9 @@ import { pswWorkerCityRoutes } from "../pswWorkerCityRoutes";
 import { caregiverCityRoutes } from "../caregiverCityRoutes";
 import { cityNearMeRoutes } from "../cityNearMeRoutes";
 import { expandedCityServiceRoutes } from "../expandedCityServiceRoutes";
-import { FAMILY_INTENT_SLUGS } from "../familyIntentRoutes";
+import { CARE_INTENT_PAGES } from "@/lib/careIntentPages";
 import { homeCareLanguageRoutes } from "../homeCareLanguageRoutes";
-import { longTailPageSlugs } from "../LongTailPages";
 import { islamabadCommunitySlugs } from "../IslamabadCommunityPages";
-import { conditionPageSlugs } from "../ConditionPages";
 import { insurancePageSlugs } from "../InsurancePages";
 import { trustPageSlugs } from "../TrustPages";
 import manifest from "@/generated/seoEligibilityManifest.json";
@@ -70,17 +68,16 @@ const registrySlugs = (): Set<string> => {
   push(emergencyCareRoutes);
   push(pswJobCityRoutes);
   push(questionRoutes);
-  push(homeCareKeywordRoutes);
-  push(privateHomeCareCityRoutes);
+  push(homeCareKeywordRoutes.filter((r) => !isRedirectedSlug(r.slug)));
+  push(privateHomeCareCityRoutes.filter((r) => !isRedirectedSlug(r.slug)));
   push(pswWorkerCityRoutes);
   push(caregiverCityRoutes);
   push(cityNearMeRoutes);
   push(expandedCityServiceRoutes.filter((r) => !isRedirectedSlug(r.slug)));
-  push([...FAMILY_INTENT_SLUGS]);
+  push(Object.keys(CARE_INTENT_PAGES));
+  push(["urgent-caregiver-services", "home-care-services"]);
   push(homeCareLanguageRoutes);
-  push(longTailPageSlugs);
   push(islamabadCommunitySlugs);
-  push(conditionPageSlugs);
   push(insurancePageSlugs);
   push(trustPageSlugs);
   return all;
@@ -260,9 +257,12 @@ describe("redirect map integrity", () => {
       ["/tamil-caregiver-london", "/tamil-speaking-psw-london"],
       ["/russian-caregiver-courtice", "/russian-speaking-psw-courtice"],
       ["/marathi-caregiver-hamilton", "/marathi-speaking-psw-hamilton"],
-      ["/psw-barrie-overnight-care", "/overnight-care-barrie"],
-      ["/overnight-psw-north-york", "/overnight-care-north-york"],
-      ["/psw-north-york-overnight-care", "/overnight-care-north-york"],
+      ["/psw-barrie-overnight-care", "/overnight-home-care"],
+      ["/overnight-psw-north-york", "/overnight-home-care"],
+      ["/psw-north-york-overnight-care", "/overnight-home-care"],
+      ["/private-home-care-barrie", "/home-care-barrie"],
+      ["/senior-home-care-barrie", "/aging-in-place-barrie"],
+      ["/palliative-care-barrie", "/palliative-care-at-home"],
       ["/psw-sault-ste-marie-personal-care", "/personal-care-assistance-sault-ste-marie"],
       ["/psw-sarnia-personal-care", "/personal-care-assistance-sarnia"],
     ] as const;
@@ -338,11 +338,10 @@ describe("private route indexability", () => {
     "/psw-directory",
     "/psw-near-me",
     "/psw-toronto",
-    "/psw-cost",
     "/psw-hourly-rate",
     "/home-care-barrie",
     "/spanish-speaking-psw-brampton",
-    "/overnight-care-north-york",
+    "/overnight-home-care",
     "/personal-care-assistance-sarnia",
     "/guides/psw-vs-nurse-difference",
   ];

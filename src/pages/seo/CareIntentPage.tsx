@@ -24,9 +24,10 @@ export default function CareIntentPage({ slug }: { slug: string }) {
   const config = CARE_INTENT_PAGES[slug];
   if (!config) return null;
   const canonical = `${SITE_ORIGIN}/${slug}`;
-  const cityLinks = CITIES
-    .map(([key, name]) => ({ to: `/${config.cityLinks.service}-${key}`, label: config.cityLinks.label(name) }))
-    .filter(link => isSitemapEligiblePath(link.to));
+  const { cityLinks: cityFamily, informationOnly } = config;
+  const cityLinks = cityFamily ? CITIES
+    .map(([key, name]) => ({ to: `/${cityFamily.service}-${key}`, label: cityFamily.label(name) }))
+    .filter(link => isSitemapEligiblePath(link.to)) : [];
   const related = config.related.filter(link => isSitemapEligiblePath(link.to));
 
   return <>
@@ -48,8 +49,13 @@ export default function CareIntentPage({ slug }: { slug: string }) {
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-6"><Link to="/" className="hover:underline">Home</Link> / <Link to="/home-care-ontario" className="hover:underline">Home care in Ontario</Link> / {config.h1}</nav>
           <h1 className="text-3xl md:text-4xl font-bold mb-5">{config.h1}</h1>
           <p className="text-lg text-muted-foreground mb-5 max-w-3xl">{config.intro}</p>
-          <p className="font-semibold mb-5">Home care is ${seoStartingRate("home-care")}/hour, booked in 2-hour increments. Applicable tax and your total are shown before you submit.</p>
-          <div className="flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/">Request home care</Link></Button><SeoCallCta /></div>
+          {informationOnly ? <>
+            <Button asChild size="lg" className="h-auto min-h-11 whitespace-normal py-3 text-center"><a href={informationOnly.contactHref}>{informationOnly.contactLabel}</a></Button>
+            <p className="text-sm text-muted-foreground mt-3">{informationOnly.note}</p>
+          </> : <>
+            <p className="font-semibold mb-5">Home care is ${seoStartingRate("home-care")}/hour, booked in 2-hour increments. Applicable tax and your total are shown before you submit.</p>
+            <div className="flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/">Request home care</Link></Button><SeoCallCta /></div>
+          </>}
         </div></section>
 
         <div className="max-w-4xl mx-auto px-4 py-10 space-y-10">
@@ -61,7 +67,10 @@ export default function CareIntentPage({ slug }: { slug: string }) {
           </section>)}
         </div>
 
-        <section className="border-y border-border bg-muted/30 py-10"><div className="max-w-4xl mx-auto px-4">
+        {informationOnly ? <section className="border-y border-border bg-muted/30 py-10"><div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-2xl font-semibold mb-3">Questions about ordinary home care?</h2>
+          <p className="text-muted-foreground mb-5">Call before you book, so we can tell you whether a non-clinical visit suits your situation.</p><SeoCallCta />
+        </div></section> : <section className="border-y border-border bg-muted/30 py-10"><div className="max-w-4xl mx-auto px-4">
           <h2 className="text-2xl font-semibold mb-4">Confirm your address and the fit</h2>
           <ol className="list-decimal pl-5 space-y-3 text-muted-foreground">
             <li>Enter the exact care address, including the unit, entry and parking details. Coverage is checked for that address.</li>
@@ -70,14 +79,14 @@ export default function CareIntentPage({ slug }: { slug: string }) {
           </ol>
           <div className="flex flex-wrap gap-3 mt-6"><Button asChild><Link to="/">Start a care request</Link></Button><SeoCallCta /></div>
           <p className="text-sm text-muted-foreground mt-3">Not sure what to ask for? Customer support is available 24 hours a day, 7 days a week.</p>
-        </div></section>
+        </div></section>}
 
         <HomeCarePlanningFAQs faqs={config.faqs} />
 
         <div className="max-w-4xl mx-auto px-4 pb-10 space-y-10">
           {related.length > 0 && <section><h2 className="text-2xl font-semibold mb-4">Read next</h2>
             <ul className="grid sm:grid-cols-2 gap-3 text-primary">{related.map(link => <li key={link.to}><Link to={link.to} className="hover:underline">{link.label}</Link></li>)}</ul></section>}
-          <CareNeedLinks heading="Find help by situation" excludePath={`/${slug}`} />
+          {!informationOnly && <CareNeedLinks heading="Find help by situation" excludePath={`/${slug}`} />}
           {cityLinks.length > 0 && <section><h2 className="text-2xl font-semibold mb-3">Plan by city</h2>
             <p className="text-muted-foreground mb-4">City pages help you plan a request. They do not mean a caregiver is based there or available.</p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-primary">{cityLinks.map(link => <li key={link.to}><Link to={link.to} className="hover:underline">{link.label}</Link></li>)}
@@ -85,7 +94,7 @@ export default function CareIntentPage({ slug }: { slug: string }) {
         </div>
       </main>
       <footer className="border-t border-border px-4 py-6 text-center text-sm text-muted-foreground">PSW Direct · Ontario home care · <Link to="/" className="text-primary hover:underline">Book online</Link></footer>
-      <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-background border-t border-border p-3"><Button asChild className="w-full"><Link to="/">Request home care</Link></Button></div>
+      {!informationOnly && <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-background border-t border-border p-3"><Button asChild className="w-full"><Link to="/">Request home care</Link></Button></div>}
     </div>
   </>;
 }

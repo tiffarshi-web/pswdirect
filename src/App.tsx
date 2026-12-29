@@ -120,8 +120,6 @@ import { caregiverCityRoutes } from "./pages/seo/caregiverCityRoutes";
 import CityNearMePage from "./pages/seo/CityNearMePage";
 import { cityNearMeRoutes } from "./pages/seo/cityNearMeRoutes";
 // Additive: family-intent + expanded city × service SEO
-import HighConvertLandingPage from "./pages/seo/HighConvertLandingPage";
-import { FAMILY_INTENT_CONFIGS, FAMILY_INTENT_SLUGS } from "./pages/seo/familyIntentRoutes";
 import ExpandedCityServicePage from "./pages/seo/ExpandedCityServicePage";
 import { SEO_REDIRECTS, isRedirectedSlug } from "./pages/seo/legacyRedirects";
 import SeoRedirect from "./pages/seo/SeoRedirect";
@@ -131,11 +129,9 @@ import SupportedLocalCarePage from "./components/seo/SupportedLocalCarePage";
 import { isSupportedLocalLandingPath, getSupportedLanguageCarePage } from "./lib/seoEligibilityManifest";
 import { verifiedLocalCareRoutes, verifiedLanguageTaskRoutes } from "./pages/seo/verifiedLocalCareRoutes";
 // Long-tail emotional/intent pages
-import LongTailSEOPage, { longTailPageSlugs } from "./pages/seo/LongTailPages";
 // Islamabad-community (Urdu/Punjabi) Ontario care pages
 import IslamabadCommunityPage, { islamabadCommunitySlugs } from "./pages/seo/IslamabadCommunityPages";
 // Condition-based pages
-import ConditionSEOPage, { conditionPageSlugs } from "./pages/seo/ConditionPages";
 // Insurance/coverage pages
 import InsuranceSEOPage, { insurancePageSlugs } from "./pages/seo/InsurancePages";
 // Trust/authority pages
@@ -249,7 +245,6 @@ const AppRoutes = () => (
       <Route path="/personal-support-worker-near-me" element={<CareIntentPage slug="personal-support-worker-near-me" />} />
       <Route path="/senior-home-care-near-me" element={<CareIntentPage slug="senior-home-care-near-me" />} />
       <Route path="/caregiver-near-me" element={<CareIntentPage slug="caregiver-near-me" />} />
-      <Route path="/elderly-care-near-me" element={<CareIntentPage slug="elderly-care-near-me" />} />
       
       {/* SEO City Landing Pages */}
       {seoRoutes.map(({ slug, city }) => (
@@ -368,7 +363,6 @@ const AppRoutes = () => (
       <Route path="/psw-work-areas-ontario" element={<PSWWorkAreasOntarioPage />} />
       <Route path="/coverage" element={<CoverageMapPage />} />
       <Route path="/about" element={<AboutPage />} />
-      <Route path="/psw-cost" element={<CareIntentPage slug="psw-cost" />} />
       <Route path="/senior-care-near-me" element={<CareIntentPage slug="senior-care-near-me" />} />
       <Route path="/private-caregiver" element={<CareIntentPage slug="private-caregiver" />} />
       <Route path="/in-home-care-ontario" element={<CareIntentPage slug="in-home-care-ontario" />} />
@@ -387,15 +381,13 @@ const AppRoutes = () => (
       <Route path="/cities" element={<CitiesHubPage />} />
       
       {/* Private Home Care Pages */}
-      <Route path="/private-home-care" element={<CareIntentPage slug="private-home-care" />} />
-      <Route path="/private-home-care-services" element={<SeoRedirect to="private-home-care" />} />
       <Route path="/private-home-care-ontario" element={<CareIntentPage slug="private-home-care-ontario" />} />
-      {privateHomeCareCityRoutes.map(({ slug, city }) => (
+      {privateHomeCareCityRoutes.filter(({ slug }) => !isRedirectedSlug(slug)).map(({ slug, city }) => (
         <Route key={slug} path={`/${slug}`} element={<PrivateHomeCareCityPage city={city} slug={slug} />} />
       ))}
       
       {/* Home Care Keyword + City Pages */}
-      {homeCareKeywordRoutes.map(({ slug, city, keyword, keywordLabel }) => (
+      {homeCareKeywordRoutes.filter(({ slug }) => !isRedirectedSlug(slug)).map(({ slug, city, keyword, keywordLabel }) => (
         <Route key={slug} path={`/${slug}`} element={<HomeCareKeywordCityPage city={city} slug={slug} keyword={keyword} keywordLabel={keywordLabel} />} />
       ))}
       
@@ -424,6 +416,9 @@ const AppRoutes = () => (
       <Route path="/help-with-elderly-parent-daily-care" element={<CareIntentPage slug="help-with-elderly-parent-daily-care" />} />
       <Route path="/support-for-seniors-at-home" element={<CareIntentPage slug="support-for-seniors-at-home" />} />
       <Route path="/care-for-elderly-after-hospital" element={<CareIntentPage slug="care-for-elderly-after-hospital" />} />
+      <Route path="/care-for-seniors-living-alone" element={<CareIntentPage slug="care-for-seniors-living-alone" />} />
+      <Route path="/care-after-a-fall" element={<CareIntentPage slug="care-after-a-fall" />} />
+      <Route path="/palliative-care-at-home" element={<CareIntentPage slug="palliative-care-at-home" />} />
 
       {/* Urgent / Discharge Pages */}
       <Route path="/home-care-after-hospital-discharge" element={<CareIntentPage slug="home-care-after-hospital-discharge" />} />
@@ -454,21 +449,11 @@ const AppRoutes = () => (
         <Route key={slug} path={`/${slug}`} element={<CityNearMePage city={city} slug={slug} variant={variant} />} />
       ))}
 
-      {/* Long-Tail Emotional / Intent Pages */}
-      {longTailPageSlugs.map((slug) => (
-        <Route key={slug} path={`/${slug}`} element={<LongTailSEOPage slug={slug} />} />
-      ))}
-
       {/* Islamabad-Community Ontario Care Pages */}
       {islamabadCommunitySlugs.map((slug) => (
         <Route key={slug} path={`/${slug}`} element={<IslamabadCommunityPage slug={slug} />} />
       ))}
 
-
-      {/* Condition-Based SEO Pages */}
-      {conditionPageSlugs.map((slug) => (
-        <Route key={slug} path={`/${slug}`} element={<ConditionSEOPage slug={slug} />} />
-      ))}
 
       {/* Insurance / Coverage SEO Pages */}
       {insurancePageSlugs.map((slug) => (
@@ -478,15 +463,6 @@ const AppRoutes = () => (
       {/* Trust / Authority SEO Pages */}
       {trustPageSlugs.map((slug) => (
         <Route key={slug} path={`/${slug}`} element={<TrustSEOPage slug={slug} />} />
-      ))}
-
-      {/* Family-Intent / Near-Me SEO Pages (additive) */}
-      {FAMILY_INTENT_SLUGS.map((slug) => (
-        <Route
-          key={slug}
-          path={`/${slug}`}
-          element={<HighConvertLandingPage config={FAMILY_INTENT_CONFIGS[slug]} />}
-        />
       ))}
 
       {/* Expanded City × Service SEO Pages (additive) */}

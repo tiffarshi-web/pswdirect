@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/seoUtils";
  *
  * Renders naturally written paragraphs that surface semantically related
  * concepts for each service (Home Care → personal support, companionship,
- * meal prep, dementia, respite, palliative, hospital discharge, overnight,
+ * meal prep, dementia, respite, hospital discharge, overnight,
  * 24-hour, etc.). Adds a Service JSON-LD block with `serviceType` +
  * `hasOfferCatalog` so search engines can see the topical coverage.
  *
@@ -49,7 +49,6 @@ const HOME_CARE: SemanticCluster = {
     { term: "Alzheimer's care", desc: "familiar-face continuity, memory prompts and dignified assistance through progression." },
     { term: "Respite", desc: "planned relief for family caregivers, from a few hours to full weekends.", href: "/services/respite-care" },
     { term: "Senior care", desc: "age-appropriate support for older adults aging in place, including medication reminders and safety checks." },
-    { term: "Palliative care", desc: "gentle, comfort-focused support for people with life-limiting illness, coordinated with palliative teams." },
     { term: "Hospital discharge", desc: "help getting home and settled after an ER visit, surgery or inpatient stay, when a caregiver accepts the request ($50/hour plus applicable HST).", href: "/services/hospital-discharge" },
     { term: "Doctor escort", desc: "accompaniment to appointments, including note-taking and communication back to family." },
     { term: "Overnight care", desc: "an awake PSW through the night for wandering, incontinence or medication timing.", href: "/services/overnight-care" },
@@ -67,7 +66,6 @@ const HOME_CARE: SemanticCluster = {
     "Alzheimer's care",
     "Respite care",
     "Senior care",
-    "Palliative care",
     "Hospital discharge support",
     "Doctor escort",
     "Overnight care",
@@ -115,7 +113,6 @@ const DEMENTIA: SemanticCluster = {
     { term: "Fall prevention", desc: "environmental checks and close-proximity support during transitions." },
     { term: "Wandering supervision", desc: "awake overnight coverage or 24-hour presence when safety demands it." },
     { term: "Respite", desc: "planned relief for family caregivers, who carry most of the load between visits." },
-    { term: "Palliative care", desc: "comfort-focused continuity through the later stages of dementia." },
   ],
   closing:
     "The same PSW returning shift after shift is often more valuable than any single task on this list — which is why we prioritize PSW continuity for dementia clients.",
@@ -127,7 +124,6 @@ const DEMENTIA: SemanticCluster = {
     "Fall prevention",
     "Overnight supervision",
     "Respite care",
-    "Palliative care",
   ],
 };
 
@@ -168,7 +164,6 @@ const OVERNIGHT: SemanticCluster = {
     { term: "Fall prevention", desc: "supervised bathroom trips and safe transfers during the night." },
     { term: "Medication reminders", desc: "night-time doses given on schedule." },
     { term: "Personal support", desc: "incontinence care and dignified assistance through the night." },
-    { term: "Palliative care", desc: "continuous comfort presence in the final stages of illness." },
   ],
   closing:
     "Families most often move to overnight or 24-hour coverage after a fall, a hospital discharge, or a shift in dementia progression.",
@@ -179,7 +174,6 @@ const OVERNIGHT: SemanticCluster = {
     "Fall prevention",
     "Medication reminders",
     "Personal support",
-    "Palliative care",
   ],
 };
 
@@ -237,33 +231,6 @@ const COMPANION: SemanticCluster = {
   ],
 };
 
-const PALLIATIVE: SemanticCluster = {
-  heading: "How palliative care support works at home",
-  intro:
-    "Palliative and end-of-life PSW support is centred on comfort, dignity and presence. It complements — never replaces — the palliative physician and nursing team.",
-  concepts: [
-    { term: "Personal support", desc: "gentle bathing, mouth care and repositioning for comfort." },
-    { term: "Companionship", desc: "quiet presence, familiar music, hand-holding." },
-    { term: "Medication reminders", desc: "supporting the schedule set by the palliative team." },
-    { term: "Overnight care", desc: "continuous presence overnight so family can rest." },
-    { term: "24-hour care", desc: "a request for several PSW shifts; each is confirmed only after a caregiver accepts." },
-    { term: "Respite", desc: "planned relief for the primary family caregiver." },
-    { term: "Hospital discharge", desc: "smooth transition home from a palliative unit or hospice." },
-  ],
-  closing:
-    "Continuity matters more than variety in palliative care, so we work to keep the same small team of PSWs assigned throughout.",
-  offerCatalog: [
-    "Palliative care",
-    "Personal support",
-    "Companion care",
-    "Medication reminders",
-    "Overnight care",
-    "24-hour care",
-    "Respite care",
-    "Hospital discharge support",
-  ],
-};
-
 const DEFAULT_CLUSTER: SemanticCluster = HOME_CARE;
 
 /** Choose a semantic cluster from the incoming service key or label. */
@@ -276,7 +243,6 @@ function pickCluster(service?: string, label?: string): SemanticCluster {
   if (/overnight|24-?hour|24hr|live-?in/.test(key)) return OVERNIGHT;
   if (/discharge|post-?hospital/.test(key)) return HOSPITAL_DISCHARGE;
   if (/companion/.test(key)) return COMPANION;
-  if (/palliative|end-?of-?life|hospice/.test(key)) return PALLIATIVE;
   // Home care, personal support and generic PSW pages get the umbrella cluster.
   return DEFAULT_CLUSTER;
 }

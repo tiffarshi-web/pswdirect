@@ -48,3 +48,8 @@
 - [ ] Admin form to record registration evidence (RPC exists; no screen yet)
 - [ ] create-booking edge function change not deployed (user said no deploy)
 - [blocked] Owner/accountant/lawyer/ops values — see report
+
+## SEO query pages (Dec 29 2026, unpublished)
+- [x] One page per search theme; new pages: care after a fall, parent living alone, palliative-at-home information
+- [x] Duplicate city and Ontario addresses redirect to the matching page; sitemap regenerated (20,493 URLs, 50 km language rule unchanged)
+- [blocked] Owner to confirm: palliative wording, awake overnight care, "Wound Care/Post Surgical" booking task, homepage direct-billing claim

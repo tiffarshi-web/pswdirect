@@ -17,7 +17,6 @@ const services = [
   { key: "overnight-care", label: "Overnight Care" },
   { key: "24-hour-home-care", label: "24-Hour Home Care" },
   { key: "post-surgery-care", label: "Post-Surgery Care" },
-  { key: "palliative-care", label: "Palliative Care" },
   { key: "respite-care", label: "Respite Care" },
   { key: "senior-home-care", label: "Senior Home Care" },
 ];
@@ -36,7 +35,7 @@ export const cityServiceRoutes: CityServiceRoute[] = SEO_CITIES.flatMap((city) =
     // Also create /[service]-[city] routes for health-condition services
     const conditionServices = [
       "dementia-care", "alzheimers-care", "overnight-care",
-      "24-hour-home-care", "post-surgery-care", "palliative-care",
+      "24-hour-home-care", "post-surgery-care",
       "respite-care", "senior-home-care",
       "personal-care", "companionship", "mobility-support",
     ];

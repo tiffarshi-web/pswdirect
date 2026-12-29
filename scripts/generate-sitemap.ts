@@ -31,10 +31,9 @@ import { pswWorkerCityRoutes } from "../src/pages/seo/pswWorkerCityRoutes";
 import { caregiverCityRoutes } from "../src/pages/seo/caregiverCityRoutes";
 import { cityNearMeRoutes } from "../src/pages/seo/cityNearMeRoutes";
 import { expandedCityServiceRoutes } from "../src/pages/seo/expandedCityServiceRoutes";
-import { FAMILY_INTENT_SLUGS } from "../src/pages/seo/familyIntentRoutes";
 import { homeCareLanguageRoutes } from "../src/pages/seo/homeCareLanguageRoutes";
 import { SEO_CITIES } from "../src/lib/seoCityData";
-import { isRedirectedSlug, resolveLegacySeoPath } from "../src/pages/seo/legacyRedirects";
+import { isRedirectedSlug, resolveLegacySeoPath, SEO_REDIRECTS } from "../src/pages/seo/legacyRedirects";
 import { isPrivatePath } from "../src/lib/seoIndexability";
 import { getCityProfile } from "../src/lib/cityProfiles";
 import { SEO_SUPPORTED_SERVICES, SEO_LANGUAGE_CARE_TOPICS, localServiceEligible, provinceSupportsSeo, type SeoProvinceEvidence } from "../src/lib/seoSupportedServices";
@@ -226,7 +225,7 @@ const foundationalSeoPaths = [
   "/guides/signs-your-parent-needs-home-care", "/guides/psw-vs-nurse-difference",
   "/languages", "/cities", "/coverage", "/home-care-ontario", "/home-care-services",
   "/personal-support-workers-ontario", "/psw-directory", "/psw-near-me", "/home-care-near-me",
-  "/psw-cost", "/psw-hourly-rate", "/private-home-care", "/doctor-escort-service",
+  "/psw-hourly-rate", "/doctor-escort-service",
   "/hospital-discharge-care", "/same-day-home-care",
 ] as const;
 
@@ -239,15 +238,16 @@ const foundationalSeoPaths = [
 const mountedPublicSeoPaths = [
   "/home-care", "/personal-support-worker", "/caregiver-services", "/in-home-care",
   "/senior-home-care", "/senior-home-care-near-me", "/senior-care-near-me",
-  "/caregiver-near-me", "/elderly-care-near-me", "/personal-support-worker-near-me",
+  "/caregiver-near-me", "/personal-support-worker-near-me",
   "/elderly-care-at-home", "/overnight-home-care", "/24-hour-home-care",
   "/post-hospital-care", "/private-caregiver",
   "/in-home-care-ontario", "/in-home-care-services", "/private-home-care-ontario",
-  "/private-home-care-near-me", "/private-home-care-services",
+  "/private-home-care-near-me",
   "/ontario-home-care", "/ontario-psw-locations", "/ontario-home-care-services",
   "/home-care-ontario-map",
   "/help-for-elderly-parents-at-home", "/care-for-aging-parents",
   "/help-with-elderly-parent-daily-care", "/support-for-seniors-at-home",
+  "/care-for-seniors-living-alone", "/care-after-a-fall", "/palliative-care-at-home",
   "/care-for-elderly-after-hospital", "/home-care-after-hospital-discharge",
   "/urgent-caregiver-services", "/psw-after-surgery", "/hospital-discharge-care-ontario",
   "/help-with-bathing-elderly", "/senior-transportation-services",
@@ -271,13 +271,14 @@ function allKnownPublicPaths(): string[] {
     emergencyCareRoutes, pswJobCityRoutes, questionRoutes, homeCareKeywordRoutes,
     privateHomeCareCityRoutes, caregiverCityRoutes, cityNearMeRoutes, expandedCityServiceRoutes]
     .forEach((routes) => routes.forEach((route) => add(route.slug)));
-  FAMILY_INTENT_SLUGS.forEach(add);
+  // Merged addresses stay known so they keep noindex,follow while they redirect.
+  SEO_REDIRECTS.forEach((_, from) => add(from));
   APPROVED_HOME_CARE_CITIES.forEach(c => add(c.slug));
   ONTARIO_CUSTOMER_CITIES.forEach(c => add(c.slug));
   ONTARIO_MUNICIPAL_PLACES.forEach(p => add(p.slug));
   APPROVED_HOME_CARE_CITY_KEYS.forEach(key => add(`home-care-${key}`));
   [...verifiedLocalCareRoutes, ...verifiedLanguageTaskRoutes].forEach(route => add(route.slug));
-  ["src/pages/seo/LongTailPages.tsx", "src/pages/seo/ConditionPages.tsx", "src/pages/seo/InsurancePages.tsx", "src/pages/seo/TrustPages.tsx"]
+  ["src/pages/seo/InsurancePages.tsx", "src/pages/seo/TrustPages.tsx"]
     .forEach((file) => extractRecordKeys(file).forEach(add));
   ONTARIO_HUBS.forEach(hub => add(hub.slug));
   return [...paths].sort();
@@ -327,7 +328,7 @@ function writeEligibilityManifest(snapshot: InventorySnapshot, sitemapPaths: str
  */
 export const SITEMAP_EXCLUDED_PATHS = new Set<string>([
   // REDIRECT_ONLY
-  "/private-home-care-services", "/meal-preparation-for-seniors",
+  "/meal-preparation-for-seniors",
   // Consolidated home-care entry aliases (city pages come from approvedHomeCareCities).
   "/home-care", "/ontario-home-care",
   // THIN_RECRUITMENT
@@ -450,8 +451,8 @@ export async function buildMainSitemapUrls(snapshot: InventorySnapshot): Promise
     ["/languages", "0.8", "weekly"], ["/cities", "0.8", "weekly"], ["/coverage", "0.8", "weekly"],
     ["/psw-directory", "0.9", "weekly"], ["/psw-near-me", "0.8", "weekly"], ["/home-care-near-me", "0.8", "weekly"],
     ["/home-care-ontario", "0.9", "weekly"], ["/home-care-services", "0.9", "weekly"],
-    ["/personal-support-workers-ontario", "0.9", "weekly"], ["/psw-cost", "0.7", "monthly"],
-    ["/psw-hourly-rate", "0.8", "monthly"], ["/private-home-care", "1.0", "weekly"],
+    ["/personal-support-workers-ontario", "0.9", "weekly"],
+    ["/psw-hourly-rate", "0.8", "monthly"], ["/private-home-care-ontario", "1.0", "weekly"],
     ["/doctor-escort-service", "0.9", "weekly"], ["/hospital-discharge-care", "0.9", "weekly"],
     ["/same-day-home-care", "0.9", "weekly"],
   ] as const;

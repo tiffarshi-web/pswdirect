@@ -73,7 +73,7 @@ const CityNearMePage = ({ city, slug, variant }: Props) => {
       <ul className="grid gap-2 sm:grid-cols-2 list-disc pl-5">
         {isSitemapEligiblePath(`/home-care-${cityKey}`) && <li><a className="underline" href={`/home-care-${cityKey}`}>Home care in {city}</a></li>}
         {isSitemapEligiblePath(`/personal-support-worker-${cityKey}`) && <li><a className="underline" href={`/personal-support-worker-${cityKey}`}>Hire a personal support worker in {city}</a></li>}
-        <li><a className="underline" href="/private-home-care">How private home care works</a></li>
+        <li><a className="underline" href="/private-home-care-ontario">How private home care works</a></li>
         <li><a className="underline" href="/home-care-near-me">Find home care near me</a></li>
       </ul>
     </nav>

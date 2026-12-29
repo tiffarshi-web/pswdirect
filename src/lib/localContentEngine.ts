@@ -341,7 +341,6 @@ const INLINE_LINKS_BANK: readonly string[] = [
   "For {city} residents leaving hospital, [Hospital Discharge Care](/hospital-discharge-care) is commonly paired with [Post-Surgery Care](/post-surgery-care-{slug}) and short daily [Home Care](/home-care-{slug}) check-ins.",
   "A [Stroke Recovery](/stroke-recovery-care-{slug}) plan in {city} typically combines [Mobility Assistance](/mobility-assistance-{slug}), [Personal Care](/personal-care-assistance-{slug}), and periodic [Respite Care](/family-caregiver-relief-{slug}) so the primary family caregiver can rest.",
   "Many {city} clients who start with [Companion Care](/companion-care-{slug}) later add [Overnight Care](/overnight-home-care) or [24-Hour Home Care](/24-hour-home-care) as needs change.",
-  "For end-of-life comfort in {city}, [Palliative Home Care](/palliative-home-care-{slug}) is often combined with [Family Caregiver Relief](/family-caregiver-relief-{slug}) and steady [Personal Care](/personal-care-assistance-{slug}) visits.",
   "In {city}, families managing a Parkinson's diagnosis often combine [Personal Care](/personal-care-assistance-{slug}) with [Mobility Assistance](/mobility-assistance-{slug}) and periodic [Respite Care](/family-caregiver-relief-{slug}).",
   "Recurring [Companion Care](/companion-care-{slug}) visits in {city} are often paired with daily [Home Care](/home-care-{slug}) support and light [Personal Care](/personal-care-assistance-{slug}) as the week's rhythm requires.",
   "For {city} families splitting time between the cottage and the city, [Respite Care](/family-caregiver-relief-{slug}) and short [Home Care](/home-care-{slug}) blocks are the most common pattern.",
@@ -409,11 +408,6 @@ const COMMON_NEEDS_BANK: readonly NeedEntry[] = [
     "Personal care — bathing, dressing, toileting, grooming — handled with dignity by trained PSWs.",
     "Personal support with hygiene and daily living tasks, in your own bathroom, on your own schedule.",
     "Discreet, unrushed personal care visits: bathing, oral care, dressing, toileting, and grooming, planned around the person's routine.",
-  ]},
-  { key: "palliative", variants: [
-    "Palliative and end-of-life comfort care alongside a hospice or family doctor's care plan — presence, dignity, and gentle personal care.",
-    "End-of-life home support in {city}, working with existing palliative and hospice teams to keep the person comfortable at home.",
-    "Comfort-focused visits that support an existing palliative plan — the PSW's role is presence, dignity, and gentle personal care.",
   ]},
   { key: "respite", boostTopics: ["multigenerational-households", "cottage-caregiver-relief"], variants: [
     "Respite care so the family caregiver can rest, work, or attend to their own appointments while a PSW takes over the visit.",

@@ -49,7 +49,7 @@ const HubExtra = () => (
     <p className="text-muted-foreground leading-relaxed mb-6">
       Personal care starts at $40/hr and doctor escorts at $50/hour plus HST, with no contracts and no agency
       minimums. Compare with our{" "}
-      <Link to="/psw-cost" className="text-primary underline font-medium">full pricing breakdown</Link>, browse{" "}
+      <Link to="/psw-hourly-rate" className="text-primary underline font-medium">full pricing breakdown</Link>, browse{" "}
       <Link to="/languages" className="text-primary underline font-medium">care by language</Link>, or find caregivers in{" "}
       <Link to="/cities" className="text-primary underline font-medium">your Ontario city</Link>.
     </p>
@@ -119,7 +119,7 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
         ]}
         related={[
           { to: "/home-care-services", label: "All home care services" },
-          { to: "/psw-cost", label: "What home care costs in Ontario" },
+          { to: "/psw-hourly-rate", label: "What home care costs in Ontario" },
           { to: "/languages", label: "Care in other languages" },
         ]}
       />

@@ -52,7 +52,6 @@ const RELATED_SERVICES: RelatedService[] = [
   { label: "Doctor Escort", hub: "/doctor-escort-service" },
   { label: "Private Caregiver", expandedKey: "private-caregiver", hub: "/private-caregiver" },
   { label: "Same-Day Home Care", expandedKey: "same-day-home-care", hub: "/same-day-home-care" },
-  { label: "Palliative Care", expandedKey: "palliative-home-care" },
   { label: "Stroke Recovery Care", expandedKey: "stroke-recovery-care" },
   { label: "Mobility Assistance", expandedKey: "mobility-assistance" },
 ];
@@ -106,10 +105,9 @@ const RelatedServiceLinks = ({ city, currentServiceKey, currentServiceLabel }: P
   const SERVICE_HUB_MAP: Record<string, string> = {
     "post-surgery-care": "/post-surgery-care-ontario",
     "memory-care": "/dementia-care-ontario",
-    "palliative-home-care": "/palliative-care-ontario",
     "personal-care-assistance": "/personal-care-ontario",
     "family-caregiver-relief": "/respite-care-ontario",
-    "companion-care": "/companionship-care-ontario",
+    "companion-care": "/companionship-for-seniors",
   };
   const parentHubUrl =
     (currentServiceKey && SERVICE_HUB_MAP[currentServiceKey]) || "/home-care-ontario";

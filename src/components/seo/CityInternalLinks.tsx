@@ -31,7 +31,7 @@ const SERVICES = [
 const POPULAR = [
   { label: "PSW Near Me", to: "/psw-near-me" },
   { label: "Home Care Near Me", to: "/home-care-near-me" },
-  { label: "Private Home Care", to: "/private-home-care" },
+  { label: "Private Home Care", to: "/private-home-care-ontario" },
 ];
 
 /**

@@ -47,14 +47,12 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
 
   // Service pages for this city
   const serviceLinks = [
-    { label: "Dementia Care", slug: `dementia-care-${citySlug}` },
-    { label: "Alzheimer's Care", slug: `alzheimers-care-${citySlug}` },
-    { label: "Overnight Care", slug: `overnight-care-${citySlug}` },
+    { label: "Dementia Care", slug: `memory-care-${citySlug}` },
+    { label: "Overnight Care", slug: "overnight-home-care" },
     { label: "24-Hour Home Care", slug: `24-hour-home-care-${citySlug}` },
     { label: "Post-Surgery Care", slug: `post-surgery-care-${citySlug}` },
-    { label: "Palliative Care", slug: `palliative-care-${citySlug}` },
-    { label: "Respite Care", slug: `respite-care-${citySlug}` },
-    { label: "Senior Home Care", slug: `senior-home-care-${citySlug}` },
+    { label: "Respite Care", slug: `family-caregiver-relief-${citySlug}` },
+    { label: "Senior Home Care", slug: `aging-in-place-${citySlug}` },
   ];
 
   return (
@@ -410,10 +408,10 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
                 {nearbyCities.slice(0, 4).flatMap((nearCity) => {
                   const ns = nearCity.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
                   return [
-                    <Link key={`dem-${ns}`} to={`/dementia-care-${ns}`} className="text-xs text-primary hover:underline bg-muted px-2 py-0.5 rounded-full">
+                    <Link key={`dem-${ns}`} to={`/memory-care-${ns}`} className="text-xs text-primary hover:underline bg-muted px-2 py-0.5 rounded-full">
                       Dementia Care {nearCity}
                     </Link>,
-                    <Link key={`sen-${ns}`} to={`/senior-home-care-${ns}`} className="text-xs text-primary hover:underline bg-muted px-2 py-0.5 rounded-full">
+                    <Link key={`sen-${ns}`} to={`/aging-in-place-${ns}`} className="text-xs text-primary hover:underline bg-muted px-2 py-0.5 rounded-full">
                       Senior Care {nearCity}
                     </Link>,
                   ];

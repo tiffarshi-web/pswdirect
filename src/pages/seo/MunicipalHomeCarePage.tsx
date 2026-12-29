@@ -119,7 +119,7 @@ export default function MunicipalHomeCarePage({ placeKey }: { placeKey: string }
         <section className="border-t border-border px-4 py-8"><div className="max-w-4xl mx-auto">
           <div className="mb-10"><CareNeedLinks heading="Find the right kind of help" /></div>
           <ul className="space-y-3 text-primary mb-8">
-            <li><Link to="/private-home-care" className="hover:underline">How private home care works in Ontario</Link></li>
+            <li><Link to="/private-home-care-ontario" className="hover:underline">How private home care works in Ontario</Link></li>
             <li><Link to="/home-care-cost-ontario" className="hover:underline">Home care costs per hour in Ontario</Link></li>
           </ul>
           {neighbours.length > 0 && <><h2 className="text-xl font-semibold mb-4">Other places in {p.regionLabel === "Ontario" ? "Ontario" : p.regionLabel}</h2>

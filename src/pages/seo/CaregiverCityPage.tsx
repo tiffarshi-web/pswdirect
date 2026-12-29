@@ -85,7 +85,7 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
             <Link to="/"><Button size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">Book a Caregiver in {city}</Button></Link>
-            <Link to="/psw-cost"><Button size="lg" variant="outline" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">Get Instant Price</Button></Link>
+            <Link to="/psw-hourly-rate"><Button size="lg" variant="outline" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">Get Instant Price</Button></Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
             {["Fully vetted & police-checked caregivers", "Request Care Online", `Address coverage confirmed during booking in ${city}`, "Pay hourly — no contracts ever"].map((b) => (

@@ -12,7 +12,8 @@ import { languageRoutes } from "./languageRoutes";
  * Canonical patterns selected (do not reverse):
  *   Home Care        -> /home-care-{city}
  *   Personal Care    -> /personal-care-assistance-{city}   (the internally linked form)
- *   Overnight Care   -> /overnight-care-{city}             (service-first form)
+ *   Overnight Care   -> /overnight-home-care               (one Ontario page; nights are by request)
+ *   Family searches  -> see CITY_INTENT_ALIASES and ONTARIO_INTENT_ALIASES
  *   Language + City  -> /{language}-speaking-psw-{city}
  *
  * Every key in SEO_REDIRECTS is removed from the route registries used by
@@ -41,16 +42,64 @@ for (const city of cityKeys) {
   addRedirect(`personal-care-${city}`, `personal-care-assistance-${city}`);
   addRedirect(`personal-care-services-${city}`, `personal-care-assistance-${city}`);
 
-  // --- C. Overnight care duplicates -> /overnight-care-{city} ---
-  addRedirect(`psw-${city}-overnight-care`, `overnight-care-${city}`);
-  addRedirect(`overnight-psw-${city}`, `overnight-care-${city}`);
+  // --- Overnight hours are requested, not a staffed local service -> one Ontario page ---
+  for (const slug of [`psw-${city}-overnight-care`, `overnight-psw-${city}`, `overnight-care-${city}`]) {
+    addRedirect(slug, "overnight-home-care");
+  }
+
+  // --- PSW Direct does not provide palliative care -> the information page that says so ---
+  for (const slug of [`psw-${city}-palliative-care`, `palliative-care-${city}`, `palliative-home-care-${city}`, `end-of-life-care-${city}`]) {
+    addRedirect(slug, "palliative-care-at-home");
+  }
 }
+
+/**
+ * City searches that mean the same thing as an open city page. `{city}` marks the
+ * city key. Applied only where the city has its own reviewed planning pages.
+ */
+const CITY_INTENT_ALIASES: Record<string, string[]> = {
+  "home-care": ["private-home-care-{city}", "private-home-care-in-{city}", "private-caregiver-{city}"],
+  "aging-in-place": ["senior-home-care-{city}", "psw-{city}-senior-home-care", "senior-care-{city}", "elder-care-{city}",
+    "home-care-for-seniors-{city}", "help-for-seniors-{city}", "senior-assistance-{city}"],
+  "memory-care": ["dementia-care-{city}", "psw-{city}-dementia-care", "alzheimers-care-{city}", "alzheimer-care-{city}", "psw-{city}-alzheimers-care"],
+  "family-caregiver-relief": ["respite-care-{city}", "psw-{city}-respite-care"],
+  "companion-care": ["companionship-{city}", "psw-{city}-companionship", "companion-services-{city}", "senior-companion-{city}", "senior-companion-care-{city}"],
+  "post-surgery-care": ["psw-{city}-post-surgery-care", "surgery-recovery-care-{city}"],
+};
+
+/** Older Ontario-wide pages whose question is answered by one canonical page. */
+const ONTARIO_INTENT_ALIASES: Record<string, string[]> = {
+  "private-home-care-ontario": ["private-home-care", "private-home-care-services"],
+  "psw-hourly-rate": ["psw-cost", "how-much-does-a-psw-cost-toronto"],
+  "home-care-cost-ontario": ["affordable-home-care-services", "dementia-care-cost-ontario"],
+  "caregiver-near-me": ["private-caregiver-near-me"],
+  "senior-care-near-me": ["elderly-care-near-me", "help-for-elderly-near-me"],
+  "help-for-elderly-parents-at-home": ["help-for-my-elderly-mother-at-home", "help-for-my-elderly-father-at-home", "help-for-mom-at-home",
+    "help-for-dad-at-home", "help-for-aging-parents", "care-for-elderly-parents", "someone-to-care-for-elderly-parent"],
+  "help-with-elderly-parent-daily-care": ["help-with-daily-care-for-seniors"],
+  "care-for-seniors-living-alone": ["someone-to-check-on-elderly-parent", "someone-to-check-on-my-mom", "someone-to-check-on-my-dad"],
+  "care-after-a-fall": ["fall-risk-care-for-elderly", "mobility-assistance-for-seniors"],
+  "dementia-care-ontario": ["dementia-care-at-home", "caregiver-for-dementia-at-home", "alzheimers-care-at-home"],
+  "respite-care-ontario": ["benefits-of-respite-care"],
+  "post-surgery-care-ontario": ["post-surgery-care-at-home", "home-care-after-surgery-at-home", "recovering-safely-at-home-after-surgery"],
+  "post-hospital-care": ["stroke-recovery-care-at-home"],
+  "overnight-home-care": ["overnight-care-for-seniors", "overnight-care-ontario", "overnight-psw-cost-toronto"],
+  "companionship-for-seniors": ["companionship-care-ontario", "benefits-of-companion-care"],
+  "urgent-caregiver-services": ["urgent-home-care-near-me"],
+  "palliative-care-at-home": ["palliative-care-ontario"],
+};
+for (const [to, aliases] of Object.entries(ONTARIO_INTENT_ALIASES)) aliases.forEach(from => addRedirect(from, to));
 
 // --- Weekend care is a schedule for home care, not a separate local service. The
 // home-care city page carries the weekend guidance. Cities without a canonical
 // home-care page keep their existing noindex page.
 for (const city of ONTARIO_CUSTOMER_CITIES) {
-  if (cityKeys.includes(city.key)) addRedirect(`weekend-home-care-${city.key}`, city.slug);
+  if (!cityKeys.includes(city.key)) continue;
+  addRedirect(`weekend-home-care-${city.key}`, city.slug);
+  for (const [service, aliases] of Object.entries(CITY_INTENT_ALIASES)) {
+    const to = service === "home-care" ? city.slug : `${service}-${city.key}`;
+    aliases.forEach(alias => addRedirect(alias.replace("{city}", city.key), to));
+  }
 }
 
 // Legacy punctuation variants of the registry's canonical St. Thomas slug.

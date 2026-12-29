@@ -65,7 +65,6 @@ const EEATContent = ({ city, serviceLabel, canonicalUrl }: Props) => {
       "Post-Surgery Recovery",
       "Rehabilitation support",
       "Hospital Discharge Planning",
-      "Palliative Care support",
       "Respite Care",
       "Companion Care",
       "Medication reminders",
@@ -227,7 +226,7 @@ const EEATContent = ({ city, serviceLabel, canonicalUrl }: Props) => {
             transitions, and community programs. Because we let families
             review each caregiver's profile before confirming a booking, the
             experience most relevant to your loved one — dementia routines,
-            post-operative mobility, palliative comfort care, or complex
+            post-operative mobility, or complex
             transfers — is visible before care starts, not after.
           </p>
           <p className="text-muted-foreground leading-relaxed">
