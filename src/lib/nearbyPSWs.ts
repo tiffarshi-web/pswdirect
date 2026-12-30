@@ -100,21 +100,17 @@ const getCoverageInventoryAnonymously = async (lat: number, lng: number, radiusK
   return { hasCoverage: row.has_coverage, languages: Array.isArray(row.languages) ? row.languages : [] };
 };
 
-/**
- * Coverage evidence for a booking decision. Retries a failed lookup, then
- * returns null: "could not check", which callers must never read as "no".
- */
-export const getCoverageInventoryForBooking = async (lat: number, lng: number, radiusKm: number): Promise<CoverageInventory | null> => {
-  const attempts = [getCoverageInventory, getCoverageInventoryAnonymously, getCoverageInventoryAnonymously];
+/** Runs each attempt in turn until one answers; null when every attempt fails. */
+const firstAnswer = async <T>(attempts: Array<() => Promise<T | null>>): Promise<T | null> => {
   for (const [index, attempt] of attempts.entries()) {
     if (index > 0) await new Promise((resolve) => setTimeout(resolve, 400 * index));
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const result = await Promise.race([
-        attempt(lat, lng, radiusKm),
+        attempt(),
         new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), COVERAGE_ATTEMPT_TIMEOUT_MS); }),
       ]);
-      if (result) return result;
+      if (result !== null) return result;
     } catch {
       // Network failure: try again.
     } finally {
@@ -122,4 +118,41 @@ export const getCoverageInventoryForBooking = async (lat: number, lng: number, r
     }
   }
   return null;
+};
+
+/**
+ * Coverage evidence for a booking decision. Retries a failed lookup, then
+ * returns null: "could not check", which callers must never read as "no".
+ */
+export const getCoverageInventoryForBooking = (lat: number, lng: number, radiusKm: number): Promise<CoverageInventory | null> => {
+  const anonymous = () => getCoverageInventoryAnonymously(lat, lng, radiusKm);
+  return firstAnswer([() => getCoverageInventory(lat, lng, radiusKm), anonymous, anonymous]);
+};
+
+const parseServiceRadius = (value: unknown): number | null => {
+  const radius = Number(value);
+  return Number.isFinite(radius) && radius > 0 ? radius : null;
+};
+
+/**
+ * The office's saved matching radius for a booking decision. Returns null when
+ * it cannot be read: a built-in default could be wider than the office chose.
+ */
+export const getServiceRadiusForBooking = (): Promise<number | null> => {
+  const anonymous = async () => {
+    const response = await fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/app_settings?select=setting_value&setting_key=eq.active_service_radius`,
+      { headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY } },
+    );
+    return response.ok ? parseServiceRadius((await response.json())?.[0]?.setting_value) : null;
+  };
+  return firstAnswer([
+    async () => {
+      const { data, error } = await supabase
+        .from("app_settings").select("setting_value").eq("setting_key", "active_service_radius").maybeSingle();
+      return error ? null : parseServiceRadius(data?.setting_value);
+    },
+    anonymous,
+    anonymous,
+  ]);
 };

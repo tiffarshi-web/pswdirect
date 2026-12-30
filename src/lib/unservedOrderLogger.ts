@@ -8,7 +8,7 @@ interface UnservedOrderData {
   serviceType?: string;
   tasks?: string[];
   requestedStartTime?: string;
-  radiusCheckedKm: number;
+  radiusCheckedKm: number | null;
   pswCountFound: number;
   reason?: string;
   severity?: "low" | "medium" | "high" | "critical";

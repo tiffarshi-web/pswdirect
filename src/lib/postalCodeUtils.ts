@@ -1,4 +1,4 @@
-import { getCoverageInventoryForBooking } from "@/lib/nearbyPSWs";
+import { getCoverageInventoryForBooking, getServiceRadiusForBooking } from "@/lib/nearbyPSWs";
 import { BUSINESS_CONTACT } from "@/lib/contactConfig";
 // Canadian Postal Code Utilities
 // Postal code format: A1A 1A1 (letter-number-letter space number-letter-number)
@@ -364,7 +364,7 @@ const ontarioFSACoordinates: Record<string, { lat: number; lng: number; city: st
   "K6K": { lat: 45.0133, lng: -74.7295, city: "Cornwall" },
   "K6T": { lat: 44.5945, lng: -75.6768, city: "Brockville" },
   "K6V": { lat: 44.5820, lng: -75.6768, city: "Brockville" },
-  "K7A": { lat: 44.9003, lng: -76.2617, city: "Smiths Falls" },
+  "K7A": { lat: 44.8995, lng: -76.0210, city: "Smiths Falls" },
   "K7C": { lat: 44.9128, lng: -76.0179, city: "Carleton Place" },
   "K7G": { lat: 44.3500, lng: -76.5485, city: "Gananoque" },
   "K7H": { lat: 44.7670, lng: -76.6273, city: "Perth" },
@@ -401,7 +401,7 @@ const ontarioFSACoordinates: Record<string, { lat: number; lng: number; city: st
   "N0P": { lat: 42.3167, lng: -82.0000, city: "Chatham-Kent" },
   "N0R": { lat: 42.0833, lng: -82.5500, city: "Essex County" },
   "N1A": { lat: 43.8370, lng: -80.2645, city: "Mount Forest" },
-  "N1C": { lat: 43.9495, lng: -80.7645, city: "Owen Sound" },
+  "N1C": { lat: 43.5036, lng: -80.2394, city: "Guelph" },
   "N1E": { lat: 43.5320, lng: -80.2420, city: "Guelph" },
   "N1G": { lat: 43.5445, lng: -80.2195, city: "Guelph" },
   "N1H": { lat: 43.5445, lng: -80.2645, city: "Guelph" },
@@ -441,7 +441,7 @@ const ontarioFSACoordinates: Record<string, { lat: number; lng: number; city: st
   "N4B": { lat: 43.0695, lng: -80.7482, city: "Ingersoll" },
   "N4G": { lat: 43.3383, lng: -80.9045, city: "Stratford" },
   "N4K": { lat: 44.0633, lng: -80.9383, city: "Hanover" },
-  "N4L": { lat: 43.7320, lng: -81.3370, city: "Wingham" },
+  "N4L": { lat: 44.6079, lng: -80.5922, city: "Meaford" },
   "N4N": { lat: 44.1883, lng: -81.0720, city: "Walkerton" },
   "N4S": { lat: 43.1320, lng: -80.7482, city: "Woodstock" },
   "N4T": { lat: 43.1133, lng: -80.7707, city: "Woodstock" },
@@ -745,7 +745,7 @@ export const isPSWWithinCheckInProximity = (
  * - covered: an eligible caregiver is within the active service radius
  * - not_covered: the lookup succeeded and found none
  * - invalid_postal: not a possible Canadian postal code (e.g. M6O 1A1)
- * - unverified: the lookup itself failed, so coverage is unknown
+ * - unverified: the radius or the lookup could not be read, so coverage is unknown
  */
 export type CoverageStatus = "covered" | "not_covered" | "invalid_postal" | "unverified";
 
@@ -753,7 +753,8 @@ export interface CoverageCheck {
   status: CoverageStatus;
   /** True only for "covered". */
   withinCoverage: boolean;
-  activeRadiusKm: number;
+  /** The office's saved radius; null when it could not be read. */
+  activeRadiusKm: number | null;
   message: string;
 }
 
@@ -767,10 +768,9 @@ const COVERAGE_MESSAGES: Record<CoverageStatus, string> = {
 // Authoritative client → caregiver coverage check for the booking forms.
 // Uses ONLY the global 'active_service_radius' from app_settings and the live
 // aggregate lookup. Per-PSW radius and 'advertising_radius_km' are not used, and
-// there is no on-device fallback: a failed lookup is "unverified", never yes or no.
+// there is no on-device or default value: a failed read is "unverified", never yes or no.
 export const isWithinAnyPSWCoverageAsync = async (clientPostalCode: string): Promise<CoverageCheck> => {
-  const { fetchActiveServiceRadius } = await import("@/lib/serviceRadiusStore");
-  const activeRadiusKm = await fetchActiveServiceRadius();
+  const activeRadiusKm = await getServiceRadiusForBooking();
   const result = (status: CoverageStatus): CoverageCheck => ({
     status,
     withinCoverage: status === "covered",
@@ -783,6 +783,8 @@ export const isWithinAnyPSWCoverageAsync = async (clientPostalCode: string): Pro
 
   const clientCoords = getCoordinatesFromPostalCode(normalized.formatted);
   if (!clientCoords) return result("not_covered");
+
+  if (activeRadiusKm === null) return result("unverified");
 
   const coverage = await getCoverageInventoryForBooking(clientCoords.lat, clientCoords.lng, activeRadiusKm);
   if (!coverage) return result("unverified");

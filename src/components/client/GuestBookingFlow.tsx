@@ -381,7 +381,7 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
     };
   };
 
-  const buildUnservedPayload = (reason: "no_coverage" | "coverage_check_failed", radiusKm?: number) => ({
+  const buildUnservedPayload = (reason: "no_coverage" | "coverage_check_failed", radiusKm: number | null = null) => ({
     // Only a completed lookup may be recorded as "no caregiver in radius".
     reason: reason === "no_coverage" ? "NO_PSW_IN_RADIUS" : "OTHER",
     notes: reason === "no_coverage" ? undefined : "Coverage check could not be completed; the area may be covered.",
