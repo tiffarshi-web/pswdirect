@@ -1,5 +1,4 @@
 import { getCoverageInventoryForBooking, getServiceRadiusForBooking } from "@/lib/nearbyPSWs";
-import { BUSINESS_CONTACT } from "@/lib/contactConfig";
 // Canadian Postal Code Utilities
 // Postal code format: A1A 1A1 (letter-number-letter space number-letter-number)
 // Also accepts A1A1A1 (without space)
@@ -512,10 +511,10 @@ const ontarioFSACoordinates: Record<string, { lat: number; lng: number; city: st
   "P0G": { lat: 46.0000, lng: -81.5000, city: "Manitoulin" },
   "P0H": { lat: 45.3500, lng: -79.2167, city: "Muskoka" },
   "P0J": { lat: 47.0833, lng: -79.3500, city: "Temiskaming" },
-  "P0K": { lat: 47.5333, lng: -79.6667, city: "Temiskaming" },
+  "P0K": { lat: 48.5234, lng: -80.3081, city: "Iroquois Falls A" },
   "P0L": { lat: 48.0000, lng: -79.7500, city: "Cochrane District" },
   "P0M": { lat: 46.0000, lng: -80.5000, city: "Sudbury District" },
-  "P0N": { lat: 48.0000, lng: -82.0000, city: "Algoma District" },
+  "P0N": { lat: 48.6027, lng: -81.0115, city: "South Porcupine" },
   "P0P": { lat: 47.0000, lng: -84.5000, city: "Algoma District" },
   "P0R": { lat: 46.5000, lng: -84.5000, city: "Algoma District" },
   "P0S": { lat: 46.5000, lng: -83.0000, city: "Algoma District" },
@@ -545,7 +544,7 @@ const ontarioFSACoordinates: Record<string, { lat: number; lng: number; city: st
   "P4P": { lat: 48.4458, lng: -81.3508, city: "Timmins" },
   "P4R": { lat: 48.4333, lng: -81.3733, city: "Timmins" },
   "P5A": { lat: 46.5167, lng: -82.7333, city: "Elliot Lake" },
-  "P5E": { lat: 46.2833, lng: -82.8333, city: "Blind River" },
+  "P5E": { lat: 46.2584, lng: -81.7665, city: "Espanola" },
   "P5N": { lat: 48.7500, lng: -80.7500, city: "Kapuskasing" },
   "P6A": { lat: 46.5292, lng: -84.3467, city: "Sault Ste. Marie" },
   "P6B": { lat: 46.5042, lng: -84.3467, city: "Sault Ste. Marie" },
@@ -561,6 +560,49 @@ const ontarioFSACoordinates: Record<string, { lat: number; lng: number; city: st
   "P8T": { lat: 50.1167, lng: -91.9167, city: "Sioux Lookout" },
   "P9A": { lat: 49.0667, lng: -88.1500, city: "Marathon" },
   "P9N": { lat: 48.8500, lng: -88.3333, city: "Nipigon" },
+  // Areas that previously fell back to one point per first letter.
+  // Centres from GeoNames postal data (geonames.org, CC BY 4.0).
+  "K0A": { lat: 45.2557, lng: -76.2754, city: "Almonte" },
+  "K0B": { lat: 45.5029, lng: -74.7479, city: "Alfred" },
+  "K0C": { lat: 45.1686, lng: -74.8966, city: "Alexandria" },
+  "K0E": { lat: 44.8734, lng: -75.4416, city: "Prescott" },
+  "K0G": { lat: 45.0466, lng: -76.4757, city: "Kemptville" },
+  "K0H": { lat: 44.7208, lng: -76.8334, city: "Inverary" },
+  "K0K": { lat: 44.3261, lng: -77.4318, city: "Picton" },
+  "K0L": { lat: 44.7767, lng: -77.9687, city: "Lakefield" },
+  "K0M": { lat: 44.8645, lng: -78.6553, city: "Bobcaygeon" },
+  "K7R": { lat: 44.2501, lng: -76.9494, city: "Napanee" },
+  "K7S": { lat: 45.4334, lng: -76.3494, city: "Arnprior" },
+  "K7V": { lat: 45.4668, lng: -76.6827, city: "Renfrew" },
+  "L0A": { lat: 44.1263, lng: -78.5193, city: "Millbrook" },
+  "L0B": { lat: 44.0773, lng: -78.7465, city: "Orono" },
+  "L0C": { lat: 44.2094, lng: -79.0725, city: "Sunderland" },
+  "L0E": { lat: 44.3199, lng: -79.2778, city: "Sutton West" },
+  "L0G": { lat: 44.0586, lng: -79.6235, city: "Queensville" },
+  "L0H": { lat: 43.9023, lng: -79.1554, city: "Gormley" },
+  "L0J": { lat: 43.8566, lng: -79.6485, city: "Kleinburg" },
+  "L0N": { lat: 44.0317, lng: -80.2068, city: "Shelburne" },
+  "L0P": { lat: 43.4906, lng: -79.9998, city: "Campbellville" },
+  "L0R": { lat: 43.1607, lng: -79.7463, city: "Waterdown" },
+  "L0S": { lat: 42.9071, lng: -79.0832, city: "Fonthill" },
+  "L3V": { lat: 44.6087, lng: -79.4207, city: "Orillia" },
+  "L3X": { lat: 44.0433, lng: -79.4912, city: "Newmarket Southwest" },
+  "L3Y": { lat: 44.0565, lng: -79.4555, city: "Newmarket Northeast" },
+  "L3Z": { lat: 44.1168, lng: -79.5663, city: "Bradford" },
+  "L4P": { lat: 44.2501, lng: -79.4663, city: "Keswick" },
+  "L4R": { lat: 44.7501, lng: -79.8830, city: "Midland" },
+  "L8B": { lat: 43.3334, lng: -79.8829, city: "Waterdown" },
+  "L9E": { lat: 43.5168, lng: -79.8829, city: "Milton" },
+  "L9J": { lat: 44.3186, lng: -79.6761, city: "Barrie" },
+  "L9L": { lat: 44.1068, lng: -78.9444, city: "Port Perry" },
+  "L9M": { lat: 44.7834, lng: -79.9164, city: "Penetanguishene" },
+  "L9N": { lat: 44.1149, lng: -79.5014, city: "Holland Landing" },
+  "L9P": { lat: 44.1001, lng: -79.1163, city: "Uxbridge" },
+  "L9R": { lat: 44.1501, lng: -79.8663, city: "Alliston" },
+  "L9V": { lat: 43.9597, lng: -80.1079, city: "Orangeville North" },
+  "N3E": { lat: 43.4193, lng: -80.3505, city: "Cambridge Northwest" },
+  "N3Y": { lat: 42.8334, lng: -80.2997, city: "Simcoe" },
+  "P7L": { lat: 48.1668, lng: -89.4168, city: "Neebing" },
 };
 
 // Fallback coordinates by first letter (provinces/broad regions)
@@ -746,6 +788,8 @@ export const isPSWWithinCheckInProximity = (
  * - not_covered: the lookup succeeded and found none
  * - invalid_postal: not a possible Canadian postal code (e.g. M6O 1A1)
  * - unverified: the radius or the lookup could not be read, so coverage is unknown
+ *
+ * Booking forms call checkBookingCoverage (bookingCoverage.ts), not this directly.
  */
 export type CoverageStatus = "covered" | "not_covered" | "invalid_postal" | "unverified";
 
@@ -755,40 +799,32 @@ export interface CoverageCheck {
   withinCoverage: boolean;
   /** The office's saved radius; null when it could not be read. */
   activeRadiusKm: number | null;
-  message: string;
 }
-
-const COVERAGE_MESSAGES: Record<CoverageStatus, string> = {
-  covered: "We have caregivers in your area!",
-  not_covered: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-  invalid_postal: "Please check this postal code. Canadian postal codes never use the letters D, F, I, O, Q or U, so one letter may be mistyped.",
-  unverified: `We couldn't check your address just now. Please try again in a moment, or call us at ${BUSINESS_CONTACT.phone}.`,
-};
 
 // Authoritative client → caregiver coverage check for the booking forms.
 // Uses ONLY the global 'active_service_radius' from app_settings and the live
 // aggregate lookup. Per-PSW radius and 'advertising_radius_km' are not used, and
 // there is no on-device or default value: a failed read is "unverified", never yes or no.
 export const isWithinAnyPSWCoverageAsync = async (clientPostalCode: string): Promise<CoverageCheck> => {
-  const activeRadiusKm = await getServiceRadiusForBooking();
-  const result = (status: CoverageStatus): CoverageCheck => ({
+  const result = (status: CoverageStatus, activeRadiusKm: number | null = null): CoverageCheck => ({
     status,
     withinCoverage: status === "covered",
     activeRadiusKm,
-    message: COVERAGE_MESSAGES[status],
   });
 
   const normalized = normalizeCanadianPostalCode(clientPostalCode);
   if (!normalized.formatted) return result("invalid_postal");
 
+  // A postal code we cannot place is unknown, not out of area.
   const clientCoords = getCoordinatesFromPostalCode(normalized.formatted);
-  if (!clientCoords) return result("not_covered");
+  if (!clientCoords) return result("unverified");
 
+  const activeRadiusKm = await getServiceRadiusForBooking();
   if (activeRadiusKm === null) return result("unverified");
 
   const coverage = await getCoverageInventoryForBooking(clientCoords.lat, clientCoords.lng, activeRadiusKm);
-  if (!coverage) return result("unverified");
-  return result(coverage.hasCoverage ? "covered" : "not_covered");
+  if (!coverage) return result("unverified", activeRadiusKm);
+  return result(coverage.hasCoverage ? "covered" : "not_covered", activeRadiusKm);
 };
 
 // Ontario cities for filter dropdowns (sorted alphabetically)

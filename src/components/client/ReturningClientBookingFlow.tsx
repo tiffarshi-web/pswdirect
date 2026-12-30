@@ -21,7 +21,10 @@ import { useServiceTasks } from "@/hooks/useServiceTasks";
 import { useStepScrollReset } from "@/hooks/useStepScrollReset";
 import { fetchPricingRatesFromDB } from "@/lib/pricingConfigStore";
 import { calculateDurationBasedPrice } from "@/lib/businessConfig";
-import { isValidCanadianPostalCode, isWithinAnyPSWCoverageAsync } from "@/lib/postalCodeUtils";
+import { checkBookingCoverage } from "@/lib/bookingCoverage";
+import { useServiceAreaStatus } from "@/hooks/useServiceAreaStatus";
+import { provinceFromPostalCode } from "@/lib/provinceConfig";
+import { ProvinceServiceAreaNotice } from "@/components/booking/ProvinceServiceAreaNotice";
 import { addBooking, createDraftBooking, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import { StripePaymentForm } from "@/components/client/StripePaymentForm";
 import { InstallAppPrompt } from "@/components/client/InstallAppPrompt";
@@ -166,6 +169,25 @@ export const ReturningClientBookingFlow = ({
     }
   }, [prefillData?.serviceType, serviceTasks]);
 
+  // The address being booked. Its own postal code is always the one checked and
+  // saved: a care recipient's address never borrows the client's postal code.
+  const savedAddress = !useDefaultAddress
+    ? null
+    : selectedRecipient?.default_address
+      ? { address: selectedRecipient.default_address, city: selectedRecipient.city || "", postalCode: selectedRecipient.postal_code || "" }
+      : clientProfile?.default_address
+        ? { address: clientProfile.default_address, city: "", postalCode: clientProfile.default_postal_code || "" }
+        : null;
+  const servicePostalCode = savedAddress
+    ? savedAddress.postalCode || savedAddress.address.match(/[A-Za-z]\d[A-Za-z][\s-]?\d[A-Za-z]\d/)?.[0] || ""
+    : postalCode;
+
+  // Same province rule as the other booking forms.
+  const serviceAreaStatus = useServiceAreaStatus({
+    province: provinceFromPostalCode(servicePostalCode),
+    postalCode: servicePostalCode,
+  });
+
   const isTransportCategory = selectedCategory === "doctor-appointment" || selectedCategory === "hospital-discharge";
 
   // Pricing
@@ -181,13 +203,12 @@ export const ReturningClientBookingFlow = ({
 
   const pricing = useMemo(() => {
     if (selectedServices.length === 0 || !selectedCategory) return null;
-    return calculateDurationBasedPrice(selectedDuration, selectedCategory, isAsap, city, postalCode, serviceDate, startTime, taxableFraction);
-  }, [selectedServices, selectedDuration, selectedCategory, isAsap, city, postalCode, serviceDate, startTime, taxableFraction, rushConfigVersion]);
+    return calculateDurationBasedPrice(selectedDuration, selectedCategory, isAsap, city, servicePostalCode, serviceDate, startTime, taxableFraction);
+  }, [selectedServices, selectedDuration, selectedCategory, isAsap, city, servicePostalCode, serviceDate, startTime, taxableFraction, rushConfigVersion]);
 
   // Helpers
   const getFullAddress = () => {
-    if (useDefaultAddress && selectedRecipient?.default_address) return selectedRecipient.default_address;
-    if (useDefaultAddress && clientProfile?.default_address) return clientProfile.default_address;
+    if (savedAddress) return savedAddress.address;
     const parts = [`${streetNumber} ${streetName}`.trim()];
     if (unitNumber) parts.push(`Unit ${unitNumber}`);
     if (city) parts.push(city);
@@ -224,23 +245,33 @@ export const ReturningClientBookingFlow = ({
   };
 
   const validateAddress = async (): Promise<boolean> => {
-    const pc = postalCode.trim() || clientProfile?.default_postal_code || "";
-    if (!pc) { setAddressError("Postal code is required"); return false; }
-    if (!isValidCanadianPostalCode(pc)) { setAddressError("Invalid postal code format"); return false; }
-
     setIsCheckingAddress(true);
     setAddressError(null);
-
-    try {
-      const result = await isWithinAnyPSWCoverageAsync(pc);
-      if (!result.withinCoverage) { setAddressError(result.message); setIsCheckingAddress(false); return false; }
-      setIsCheckingAddress(false);
-      return true;
-    } catch {
-      setAddressError("Error checking coverage. Please try again.");
-      setIsCheckingAddress(false);
-      return false;
-    }
+    const result = await checkBookingCoverage({
+      home: { address: getFullAddress(), city: savedAddress ? savedAddress.city : city, postalCode: servicePostalCode },
+      pickup: isTransportCategory
+        ? { address: pickupAddress, city: pickupCity, postalCode: pickupPostalCode }
+        : undefined,
+      lead: {
+        form: "returning client",
+        clientName: resolvedName,
+        clientPhone: resolvedPhone,
+        clientEmail: resolvedEmail,
+        services: selectedServices.map(id => serviceTasks.find(t => t.id === id)?.name || id),
+        // Date and time are chosen on the next step; send them only if already set.
+        serviceDate,
+        startTime,
+        isAsap,
+      },
+    });
+    setIsCheckingAddress(false);
+    if (result.canContinue) return true;
+    setAddressError(
+      result.status === "invalid_postal" && result.field === "home" && savedAddress
+        ? 'Your saved address needs a valid postal code. Choose "Use a different address" and enter the address with its postal code.'
+        : result.message,
+    );
+    return false;
   };
 
   // Build booking payload (used by both draft creation and fallback finalization)
@@ -284,7 +315,7 @@ export const ReturningClientBookingFlow = ({
         firstName: resolvedName.split(" ")[0] || "",
         lastName: resolvedName.split(" ").slice(1).join(" ") || "",
         address: getFullAddress(),
-        postalCode: postalCode || clientProfile?.default_postal_code || "",
+        postalCode: servicePostalCode,
         phone: resolvedPhone,
         email: resolvedEmail,
         isNewAccount: false,
@@ -296,7 +327,7 @@ export const ReturningClientBookingFlow = ({
         firstName: recipientFirstName,
         lastName: recipientLastName,
         address: getFullAddress(),
-        postalCode: postalCode || clientProfile?.default_postal_code || "",
+        postalCode: servicePostalCode,
         relationship: selectedRecipient?.relationship || "Self",
         preferredLanguages: selectedRecipient?.preferred_languages || undefined,
         preferredGender: (selectedRecipient?.preferred_gender as GenderPreference) || "no-preference",
@@ -605,11 +636,12 @@ export const ReturningClientBookingFlow = ({
   const renderStep3 = () => {
     const defaultAddr = selectedRecipient?.default_address || clientProfile?.default_address;
     return (
-      <div className="space-y-4">
+      // Locked while checking, so the address that was checked is the one booked.
+      <fieldset disabled={isCheckingAddress} className="min-w-0 space-y-4">
         <h2 className="text-lg font-semibold text-foreground">Service Location</h2>
 
         {defaultAddr && (
-          <button onClick={() => setUseDefaultAddress(true)} className={`w-full text-left p-4 rounded-xl border-2 transition-all ${useDefaultAddress ? "border-primary bg-primary/5" : "border-border"}`}>
+          <button onClick={() => setUseDefaultAddress(true)} className={`w-full text-left p-4 rounded-xl border-2 transition-all ${savedAddress ? "border-primary bg-primary/5" : "border-border"}`}>
             <div className="flex items-center gap-3">
               <MapPin className="w-5 h-5 text-primary" />
               <div><p className="font-medium text-foreground text-sm">Saved Address</p><p className="text-xs text-muted-foreground">{defaultAddr}</p></div>
@@ -617,11 +649,11 @@ export const ReturningClientBookingFlow = ({
           </button>
         )}
 
-        <button onClick={() => setUseDefaultAddress(false)} className={`w-full text-left p-4 rounded-xl border-2 transition-all ${!useDefaultAddress ? "border-primary bg-primary/5" : "border-border"}`}>
+        <button onClick={() => setUseDefaultAddress(false)} className={`w-full text-left p-4 rounded-xl border-2 transition-all ${!savedAddress ? "border-primary bg-primary/5" : "border-border"}`}>
           <p className="font-medium text-foreground text-sm">{defaultAddr ? "Use a different address" : "Enter address"}</p>
         </button>
 
-        {!useDefaultAddress && (
+        {!savedAddress && (
           <div className="space-y-3">
             <div className="grid grid-cols-3 gap-2">
               <div><Label className="text-xs">Street #</Label><Input value={streetNumber} onChange={e => setStreetNumber(e.target.value)} /></div>
@@ -633,6 +665,10 @@ export const ReturningClientBookingFlow = ({
             </div>
             <div><Label className="text-xs">Postal Code</Label><Input value={postalCode} onChange={e => setPostalCode(e.target.value)} placeholder="K8N 1A1" /></div>
           </div>
+        )}
+
+        {!serviceAreaStatus.bookable && (
+          <ProvinceServiceAreaNotice status={serviceAreaStatus} defaults={{ name: resolvedName, email: resolvedEmail, phone: resolvedPhone, city, postalCode: servicePostalCode }} />
         )}
 
         <div className="grid grid-cols-2 gap-2">
@@ -657,7 +693,7 @@ export const ReturningClientBookingFlow = ({
             <p className="text-sm text-destructive">{addressError}</p>
           </div>
         )}
-      </div>
+      </fieldset>
     );
   };
 
@@ -835,8 +871,8 @@ export const ReturningClientBookingFlow = ({
       case 1: return !!(selectedCategory && selectedServices.length > 0);
       case 2: return !!(selectedRecipientId || addingNewRecipient);
       case 3: {
-        const hasHome = !!(useDefaultAddress || (streetNumber && streetName && city && postalCode));
-        if (!hasHome) return false;
+        const hasHome = !!(savedAddress || (streetNumber && streetName && city && postalCode));
+        if (!hasHome || !serviceAreaStatus.bookable) return false;
         if (isTransportCategory && (!pickupAddress.trim() || !pickupCity.trim() || !pickupPostalCode.trim())) return false;
         return true;
       }

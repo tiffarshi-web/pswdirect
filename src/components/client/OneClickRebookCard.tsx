@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { formatServiceType } from "@/lib/businessConfig";
+import { checkBookingCoverage } from "@/lib/bookingCoverage";
 import type { Booking } from "@/hooks/useClientBookings";
 
 const COUNTDOWN_SECONDS = 10;
@@ -33,6 +34,8 @@ export const OneClickRebookCard = ({
   const navigate = useNavigate();
   const [countdown, setCountdown] = useState<number | null>(null);
   const [isCharging, setIsCharging] = useState(false);
+  const [isCheckingAddress, setIsCheckingAddress] = useState(false);
+  const [addressError, setAddressError] = useState<string | null>(null);
 
   // Compute the next slot: tomorrow at the same start_time, same duration.
   const nextSlot = useMemo(() => {
@@ -72,7 +75,34 @@ export const OneClickRebookCard = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countdown]);
 
-  const startCountdown = () => setCountdown(COUNTDOWN_SECONDS);
+  // The saved card is charged after the countdown, so the address is checked first.
+  const startCountdown = async () => {
+    setAddressError(null);
+    setIsCheckingAddress(true);
+    const result = await checkBookingCoverage({
+      home: {
+        address: lastBooking.patient_address || lastBooking.client_address,
+        postalCode: lastBooking.patient_postal_code || lastBooking.client_postal_code,
+      },
+      pickup: lastBooking.is_transport_booking && lastBooking.pickup_postal_code
+        ? { address: lastBooking.pickup_address ?? undefined, postalCode: lastBooking.pickup_postal_code }
+        : undefined,
+      lead: {
+        form: "one-click rebook",
+        clientName: lastBooking.client_name,
+        clientPhone: lastBooking.client_phone ?? undefined,
+        clientEmail: lastBooking.client_email,
+        services: lastBooking.service_type || [],
+        serviceDate: nextSlot.dateStr,
+        startTime: nextSlot.startTime,
+      },
+    });
+    setIsCheckingAddress(false);
+    if (result.canContinue) setCountdown(COUNTDOWN_SECONDS);
+    else if (result.status === "invalid_postal") {
+      setAddressError('Please confirm the address and postal code. Tap "Edit details" to continue.');
+    } else setAddressError(result.message);
+  };
   const cancelCountdown = () => setCountdown(null);
 
   const doCharge = async () => {
@@ -161,6 +191,10 @@ export const OneClickRebookCard = ({
           </div>
         </div>
 
+        {addressError && (
+          <p role="alert" className="text-sm text-destructive">{addressError}</p>
+        )}
+
         {isCountingDown ? (
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between text-xs">
@@ -200,9 +234,9 @@ export const OneClickRebookCard = ({
           </Button>
         ) : (
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <Button variant="brand" size="sm" onClick={startCountdown}>
-              <Zap className="w-4 h-4 mr-1.5" />
-              Book in 10s
+            <Button variant="brand" size="sm" onClick={startCountdown} disabled={isCheckingAddress}>
+              {isCheckingAddress ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : <Zap className="w-4 h-4 mr-1.5" />}
+              {isCheckingAddress ? "Checking..." : "Book in 10s"}
             </Button>
             <Button
               variant="outline"

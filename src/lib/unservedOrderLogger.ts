@@ -40,20 +40,38 @@ const enrichClientInfo = (d: UnservedOrderData) => {
   };
 };
 
-/**
- * Passively logs an unserved order when no PSWs are available.
- * Non-blocking: failures are silently logged to console.
- * Includes deduplication: same phone+postal+time within 15 minutes updates existing row.
- */
-export const logUnservedOrder = async (data: UnservedOrderData): Promise<void> => {
+const SAVE_ATTEMPT_TIMEOUT_MS = 8000;
+
+/** True only when the office log confirmed it stored the request. */
+const confirmsSaved = (reply: any): boolean => reply?.ok === true;
+
+const withTimeout = async (attempt: () => Promise<boolean>): Promise<boolean> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const enrichedGuard = enrichClientInfo(data);
-    const hasPhone = !!enrichedGuard.client_phone?.trim();
-    const hasEmail = !!enrichedGuard.client_email?.trim();
-    const hasPaymentIntent = !!data.paymentIntentId?.trim();
-    if (!hasPhone && !hasEmail && !hasPaymentIntent) {
+    return await Promise.race([
+      attempt(),
+      new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), SAVE_ATTEMPT_TIMEOUT_MS); }),
+    ]);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
+/**
+ * Sends a booking request that could not go ahead to the office.
+ * Never throws. Returns true only when the office log confirmed the save, so
+ * callers can tell the client to phone when it did not arrive.
+ * Deduplication: same phone+postal within 15 minutes updates the existing row.
+ */
+export const logUnservedOrder = async (data: UnservedOrderData): Promise<boolean> => {
+  try {
+    const enriched = enrichClientInfo(data);
+    const hasContact = [enriched.client_phone, enriched.client_email, data.paymentIntentId].some((v) => !!v?.trim());
+    if (!hasContact) {
       console.info("[UnservedOrder] Skipped — anonymous abandoned session (no phone/email/payment_intent_id)");
-      return;
+      return false;
     }
 
     const normalized = normalizeCanadianPostalCode(data.postalCode);
@@ -62,43 +80,54 @@ export const logUnservedOrder = async (data: UnservedOrderData): Promise<void> =
       : data.postalCode?.substring(0, 3).toUpperCase() || null;
 
     const coords = getCoordinatesFromPostalCode(data.postalCode);
-    const enriched = enrichClientInfo(data);
+    const body = {
+      postal_code_raw: normalized.formatted ?? data.postalCode,
+      postal_fsa: postalFsa,
+      city: data.city ?? null,
+      address: enriched.address,
+      service_type: data.serviceType ?? null,
+      tasks: data.tasks ?? null,
+      requested_start_time: data.requestedStartTime ?? null,
+      radius_checked_km: data.radiusCheckedKm,
+      psw_count_found: data.pswCountFound,
+      lat: coords?.lat ?? null,
+      lng: coords?.lng ?? null,
+      reason: data.reason || "NO_PSW_IN_RADIUS",
+      severity: data.severity ?? null,
+      source_table: data.sourceTable ?? null,
+      source_event_id: data.sourceEventId ?? null,
+      booking_id: data.bookingId ?? null,
+      booking_code: data.bookingCode ?? null,
+      payment_status: data.paymentStatus ?? null,
+      notes: data.notes ?? null,
+      client_name: enriched.client_name,
+      client_phone: enriched.client_phone,
+      client_email: enriched.client_email,
+      distance_km: data.distanceKm ?? null,
+    };
 
     // Route through the log-unserved-order edge function. The public RLS
     // INSERT policy has been removed; only service_role (the edge function)
     // can write to unserved_orders.
-    const { error } = await supabase.functions.invoke("log-unserved-order", {
-      body: {
-        postal_code_raw: data.postalCode,
-        postal_fsa: postalFsa,
-        city: data.city ?? null,
-        address: enriched.address,
-        service_type: data.serviceType ?? null,
-        tasks: data.tasks ?? null,
-        requested_start_time: data.requestedStartTime ?? null,
-        radius_checked_km: data.radiusCheckedKm,
-        psw_count_found: data.pswCountFound,
-        lat: coords?.lat ?? null,
-        lng: coords?.lng ?? null,
-        reason: data.reason || "NO_PSW_IN_RADIUS",
-        severity: data.severity ?? null,
-        source_table: data.sourceTable ?? null,
-        source_event_id: data.sourceEventId ?? null,
-        booking_id: data.bookingId ?? null,
-        booking_code: data.bookingCode ?? null,
-        payment_status: data.paymentStatus ?? null,
-        notes: data.notes ?? null,
-        client_name: enriched.client_name,
-        client_phone: enriched.client_phone,
-        client_email: enriched.client_email,
-        distance_km: data.distanceKm ?? null,
-      },
-    });
+    const saved =
+      (await withTimeout(async () => {
+        const { data: reply, error } = await supabase.functions.invoke("log-unserved-order", { body });
+        return !error && confirmsSaved(reply);
+      })) ||
+      // Second try without the visitor's session, so a stale sign-in cannot block it.
+      (await withTimeout(async () => {
+        const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/log-unserved-order`, {
+          method: "POST",
+          headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        return response.ok && confirmsSaved(await response.json());
+      }));
 
-    if (error) {
-      console.warn("[UnservedOrder] Failed to log via edge function:", error.message);
-    }
+    if (!saved) console.warn("[UnservedOrder] The office log did not confirm this request");
+    return saved;
   } catch (err) {
     console.warn("[UnservedOrder] Non-blocking error:", err);
+    return false;
   }
 };

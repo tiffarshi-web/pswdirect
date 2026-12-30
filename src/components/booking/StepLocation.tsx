@@ -15,7 +15,8 @@ import {
 } from "@/components/ui/select";
 import { ProvinceServiceAreaNotice } from "@/components/booking/ProvinceServiceAreaNotice";
 import { useServiceAreaStatus } from "@/hooks/useServiceAreaStatus";
-import { formatPostalCode, isValidCanadianPostalCode } from "@/lib/postalCodeUtils";
+import { provinceFromPostalCode } from "@/lib/provinceConfig";
+import { formatPostalCode } from "@/lib/postalCodeUtils";
 import type { ServiceCategory } from "@/lib/taskConfig";
 import type { BookingFormData } from "./types";
 import { CaregiverAvailabilityBadge } from "./CaregiverAvailabilityBadge";
@@ -52,6 +53,7 @@ export const StepLocation = ({
   const isHospitalDischarge = selectedCategory === "hospital-discharge";
 
   const serviceArea = useServiceAreaStatus({
+    province: provinceFromPostalCode(formData.postalCode),
     postalCode: formData.postalCode,
     addresses: [`${formData.city}, ${formData.province}`],
   });
@@ -99,6 +101,8 @@ export const StepLocation = ({
   };
 
   return (
+    // Locked while checking, so the address that was checked is the one booked.
+    <fieldset disabled={isCheckingAddress} className="min-w-0">
     <Card className="shadow-card">
       <CardHeader className="pb-4">
         <CardTitle className="text-lg flex items-center gap-2">
@@ -108,8 +112,8 @@ export const StepLocation = ({
       </CardHeader>
       <CardContent className="space-y-6">
         <CaregiverAvailabilityBadge
-          postalCode={formData.postalCode}
-          city={formData.city}
+          postalCode={isTransport ? formData.pickupPostalCode : formData.postalCode}
+          city={isTransport ? formData.pickupCity : formData.city}
         />
 
         <div className="space-y-4">
@@ -380,5 +384,6 @@ export const StepLocation = ({
         )}
       </CardContent>
     </Card>
+    </fieldset>
   );
 };

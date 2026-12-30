@@ -53,3 +53,10 @@
 - [x] One page per search theme; new pages: care after a fall, parent living alone, palliative-at-home information
 - [x] Duplicate city and Ontario addresses redirect to the matching page; sitemap regenerated (20,493 URLs, 50 km language rule unchanged)
 - [blocked] Owner to confirm: palliative wording, awake overnight care, "Wound Care/Post Surgical" booking task, homepage direct-billing claim
+
+## Booking coverage in every form (Dec 30 2026, unpublished)
+- [x] Guest, returning-client, signed-in and one-click rebook use one shared check; pick-up address for transport; checked in preview with saves and charges blocked
+- [blocked] Owner: "Doctor Escort" and "Hospital Discharge Assistance" are switched off in the office service list, so signed-in clients cannot select them
+- [blocked] Owner: hospital pick-ups are offered to caregivers by distance from the home address, not the hospital
+- [blocked] Owner: guest doctor escorts save the clinic as the pick-up address
+- [blocked] Owner: editing the address after reaching payment keeps the old address on the order

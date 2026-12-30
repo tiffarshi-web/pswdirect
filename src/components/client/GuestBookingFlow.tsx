@@ -32,9 +32,9 @@ import { getRatesForCategory, fetchPricingRatesFromDB } from "@/lib/pricingConfi
 import {
   isValidCanadianPostalCode,
   formatPostalCode,
-  isWithinAnyPSWCoverageAsync,
 } from "@/lib/postalCodeUtils";
-import { logUnservedOrder } from "@/lib/unservedOrderLogger";
+import { checkBookingCoverage } from "@/lib/bookingCoverage";
+import { provinceFromPostalCode } from "@/lib/provinceConfig";
 import { addBooking, createDraftBooking, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -270,7 +270,9 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
 
   // Province of the service address. Provinces that are not taking bookings
   // yet show a Coming Soon panel and can never reach payment.
+  // The form's province is always Ontario, so the postal code decides first.
   const serviceAreaStatus = useServiceAreaStatus({
+    province: provinceFromPostalCode(formData.postalCode),
     postalCode: formData.postalCode,
     addresses: [`${formData.city}, ${formData.province}`, formData.pickupAddress],
   });
@@ -381,115 +383,39 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
     };
   };
 
-  const buildUnservedPayload = (reason: "no_coverage" | "coverage_check_failed", radiusKm: number | null = null) => ({
-    // Only a completed lookup may be recorded as "no caregiver in radius".
-    reason: reason === "no_coverage" ? "NO_PSW_IN_RADIUS" : "OTHER",
-    notes: reason === "no_coverage" ? undefined : "Coverage check could not be completed; the area may be covered.",
-    postalCode: formData.postalCode,
-    city: formData.city || undefined,
-    serviceType: selectedServices.map(id => {
-      const svc = availableServiceTypes.find(s => s.value === id);
-      return svc?.label;
-    }).filter(Boolean).join(", ") || undefined,
-    requestedStartTime: formData.serviceDate && formData.startTime ? `${formData.serviceDate}T${formData.startTime}` : undefined,
-    radiusCheckedKm: radiusKm,
-    pswCountFound: 0,
-    clientName: `${formData.clientFirstName} ${formData.clientLastName}`.trim() || existingClient?.name || undefined,
-    clientPhone: formData.clientPhone || existingClient?.phone || undefined,
-    clientEmail: formData.clientEmail || existingClient?.email || undefined,
-    fullClientPayload: {
-      reason,
-      clientFirstName: formData.clientFirstName,
-      clientLastName: formData.clientLastName,
-      clientName: `${formData.clientFirstName} ${formData.clientLastName}`.trim() || existingClient?.name || "",
-      clientEmail: formData.clientEmail || existingClient?.email || "",
-      clientPhone: formData.clientPhone || existingClient?.phone || "",
-      streetNumber: formData.streetNumber,
-      streetName: formData.streetName,
-      streetAddress: getStreetAddress(),
-      unitNumber: formData.unitNumber,
-      city: formData.city,
-      province: formData.province,
-      postalCode: formData.postalCode,
-      address: getFullAddress(),
-      patientFirstName: serviceFor === "myself" ? formData.clientFirstName : formData.patientFirstName,
-      patientLastName: serviceFor === "myself" ? formData.clientLastName : formData.patientLastName,
-      patientName: serviceFor === "myself" ? getClientFullName() : patientFullName,
-      patientRelationship: formData.patientRelationship,
-      serviceDate: formData.serviceDate,
-      startTime: formData.startTime,
-      selectedServices,
-      serviceType: selectedServices.map(id => {
-        const svc = availableServiceTypes.find(s => s.value === id);
-        return svc?.label || id;
-      }),
-      specialNotes: formData.specialNotes,
-      buzzerCode: formData.buzzerCode,
-      entryPoint: formData.entryPoint,
-      isAsap,
-      preferredGender,
-      preferredLanguages,
-      pickupAddress: formData.pickupAddress,
-      pickupPostalCode: formData.pickupPostalCode,
-    },
-  });
-
-  const FRIENDLY_COVERAGE_MESSAGE =
-    "We're expanding to your area. Our team will contact you shortly to confirm caregiver availability.";
-
   const validateAddress = async (): Promise<boolean> => {
-    if (!getStreetAddress().trim() || !formData.city.trim()) return true;
-
-    if (!formData.postalCode.trim()) {
-      setPostalCodeError("Postal code is required");
-      return false;
-    }
-
-    if (!isValidCanadianPostalCode(formData.postalCode)) {
-      setPostalCodeError("Please enter a valid Canadian postal code (e.g., K8N 1A1)");
-      return false;
-    }
-
-    // For transport categories (hospital discharge / doctor appointment), the PSW
-    // starts at the PICKUP location (hospital/clinic), not the destination home.
-    // Coverage must be checked against the pickup postal so out-of-area homes
-    // don't silently block the booking from reaching the payment step.
-    const coveragePostal = isTransportCategory && formData.pickupPostalCode
-      ? formData.pickupPostalCode
-      : formData.postalCode;
-
     setIsCheckingAddress(true);
     setAddressError(null);
     setPostalCodeError(null);
+    setPickupPostalCodeError(null);
 
-    try {
-      const coverageCheck = await isWithinAnyPSWCoverageAsync(coveragePostal);
+    const result = await checkBookingCoverage({
+      home: { address: getFullAddress(), city: formData.city, postalCode: formData.postalCode },
+      // Hospital discharge starts at the hospital. For a doctor escort this form's
+      // "Pickup Address" card is the home address; pickupAddress holds the clinic.
+      pickup: isHospitalDischarge
+        ? { address: formData.pickupAddress, postalCode: formData.pickupPostalCode }
+        : undefined,
+      lead: {
+        form: "guest",
+        clientName: getClientFullName() || existingClient?.name,
+        clientPhone: formData.clientPhone || existingClient?.phone,
+        clientEmail: formData.clientEmail || existingClient?.email,
+        services: selectedServices.length > 0
+          ? selectedServices.map(id => availableServiceTypes.find(s => s.value === id)?.label || id)
+          : [isDoctorEscort ? "Doctor Escort" : isHospitalDischarge ? "Hospital Discharge" : "Home Care"],
+        serviceDate: formData.serviceDate,
+        startTime: formData.startTime,
+        isAsap,
+      },
+    });
+    setIsCheckingAddress(false);
+    if (result.canContinue) return true;
 
-      if (coverageCheck.status === "invalid_postal") {
-        if (coveragePostal === formData.postalCode) setPostalCodeError(coverageCheck.message);
-        else setPickupPostalCodeError(coverageCheck.message);
-        setIsCheckingAddress(false);
-        return false;
-      }
-
-      if (!coverageCheck.withinCoverage) {
-        // Contact info is already captured at this point — log full lead for admin recovery
-        const unverified = coverageCheck.status === "unverified";
-        logUnservedOrder(buildUnservedPayload(unverified ? "coverage_check_failed" : "no_coverage", coverageCheck.activeRadiusKm));
-        setAddressError(unverified ? coverageCheck.message : FRIENDLY_COVERAGE_MESSAGE);
-        setIsCheckingAddress(false);
-        return false;
-      }
-
-      setIsCheckingAddress(false);
-      return true;
-    } catch {
-      // Unexpected failure — never lose the lead, and never call the area uncovered.
-      try { logUnservedOrder(buildUnservedPayload("coverage_check_failed")); } catch { /* noop */ }
-      setAddressError("We couldn't check your address just now. Please try again in a moment.");
-      setIsCheckingAddress(false);
-      return false;
-    }
+    if (result.status !== "invalid_postal") setAddressError(result.message);
+    else if (result.field === "pickup") setPickupPostalCodeError(result.message);
+    else setPostalCodeError(result.message);
+    return false;
   };
 
 
@@ -1511,7 +1437,8 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
           STEP 4: Service-Specific Details (Address + Tasks for Home Care)
          ═══════════════════════════════════════════════════════ */}
       {currentStep === 4 && (
-        <div className="space-y-4">
+        // Locked while checking, so the address that was checked is the one booked.
+        <fieldset disabled={isCheckingAddress} className="min-w-0 space-y-4">
           {/* ── Contact Info FIRST — captured before any coverage/geocode check
                 so we never lose a lead to coverage failures. ── */}
           <Card className="shadow-card border-primary/30">
@@ -1921,7 +1848,7 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
               </Card>
             </>
           )}
-        </div>
+        </fieldset>
       )}
 
       {/* ═══════════════════════════════════════════════════════

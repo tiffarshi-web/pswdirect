@@ -28,6 +28,9 @@ export interface Booking {
   psw_license_plate: string | null;
   is_transport_booking: boolean;
   pickup_address: string | null;
+  pickup_postal_code?: string | null;
+  client_postal_code?: string | null;
+  patient_postal_code?: string | null;
   dropoff_address: string | null;
   created_at: string;
   service_province?: string | null;

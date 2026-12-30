@@ -27,11 +27,7 @@ import { useSupabaseAuth } from "@/hooks/useSupabaseAuth";
 import { useStepScrollReset } from "@/hooks/useStepScrollReset";
 import { fetchPricingRatesFromDB } from "@/lib/pricingConfigStore";
 import { calculateDurationBasedPrice } from "@/lib/businessConfig";
-import {
-  isValidCanadianPostalCode,
-  isWithinAnyPSWCoverageAsync,
-} from "@/lib/postalCodeUtils";
-import { logUnservedOrder } from "@/lib/unservedOrderLogger";
+import { checkBookingCoverage } from "@/lib/bookingCoverage";
 import { detectContactInfo } from "@/lib/careConditions";
 import { addBooking, createDraftBooking, createDraftBookingGroup, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import type { GenderPreference } from "@/lib/shiftStore";
@@ -160,6 +156,10 @@ export const ClientBookingFlow = ({
       setAddressError(null);
       setPostalCodeError(null);
     }
+    if (["pickupAddress", "pickupCity", "pickupPostalCode"].includes(field)) {
+      setAddressError(null);
+      setPickupPostalCodeError(null);
+    }
   };
 
   const updateCheckbox = (field: string, value: boolean) => {
@@ -250,75 +250,39 @@ export const ClientBookingFlow = ({
       toast.error("Please enter your address");
       return false;
     }
-    if (!formData.postalCode.trim()) {
-      setPostalCodeError("Postal code is required");
+    if (isTransportCategory && !formData.pickupAddress.trim()) {
+      toast.error("Please enter the pick-up address");
       return false;
-    }
-    if (!isValidCanadianPostalCode(formData.postalCode)) {
-      setPostalCodeError("Please enter a valid Canadian postal code (e.g., K8N 1A1)");
-      return false;
-    }
-    if (isTransportCategory) {
-      if (!formData.pickupAddress.trim()) {
-        setPickupPostalCodeError("Pick-up address is required");
-        return false;
-      }
-      if (!formData.pickupPostalCode.trim()) {
-        setPickupPostalCodeError("Pick-up postal code is required");
-        return false;
-      }
-      if (!isValidCanadianPostalCode(formData.pickupPostalCode)) {
-        setPickupPostalCodeError("Please enter a valid Canadian postal code");
-        return false;
-      }
     }
 
     setIsCheckingAddress(true);
     setAddressError(null);
     setPostalCodeError(null);
+    setPickupPostalCodeError(null);
 
-    try {
-      const coverageCheck = await isWithinAnyPSWCoverageAsync(formData.postalCode);
-      if (coverageCheck.status === "invalid_postal") {
-        setPostalCodeError(coverageCheck.message);
-        setIsCheckingAddress(false);
-        return false;
-      }
-      if (!coverageCheck.withinCoverage) {
-        const unverified = coverageCheck.status === "unverified";
-        logUnservedOrder({
-          reason: unverified ? "OTHER" : "NO_PSW_IN_RADIUS",
-          notes: unverified ? "Coverage check could not be completed; the area may be covered." : undefined,
-          postalCode: formData.postalCode,
-          city: formData.city || undefined,
-          serviceType: formData.selectedServices.map(id => serviceTasks.find(t => t.id === id)?.name).filter(Boolean).join(", ") || undefined,
-          requestedStartTime: formData.serviceDate && formData.startTime ? `${formData.serviceDate}T${formData.startTime}` : undefined,
-          radiusCheckedKm: coverageCheck.activeRadiusKm,
-          pswCountFound: 0,
-          clientName: clientName || undefined,
-          clientPhone: clientPhone || undefined,
-          clientEmail: resolvedEmail || undefined,
-          fullClientPayload: {
-            clientName: resolvedName,
-            clientEmail: resolvedEmail,
-            clientPhone: resolvedPhone,
-            address: getFullAddress(),
-            postalCode: formData.postalCode,
-            selectedServices: formData.selectedServices,
-            serviceType: formData.selectedServices.map(id => serviceTasks.find(t => t.id === id)?.name || id),
-          },
-        });
-        setAddressError(coverageCheck.message);
-        setIsCheckingAddress(false);
-        return false;
-      }
-      setIsCheckingAddress(false);
-      return true;
-    } catch {
-      setAddressError("Error validating address. Please try again.");
-      setIsCheckingAddress(false);
-      return false;
-    }
+    const result = await checkBookingCoverage({
+      home: { address: getFullAddress(), city: formData.city, postalCode: formData.postalCode },
+      pickup: isTransportCategory
+        ? { address: formData.pickupAddress, city: formData.pickupCity, postalCode: formData.pickupPostalCode }
+        : undefined,
+      lead: {
+        form: "signed-in client",
+        clientName: resolvedName,
+        clientPhone: resolvedPhone,
+        clientEmail: resolvedEmail,
+        services: formData.selectedServices.map(id => serviceTasks.find(t => t.id === id)?.name || id),
+        serviceDate: formData.serviceDate,
+        startTime: formData.startTime,
+        isAsap: formData.isAsap,
+      },
+    });
+    setIsCheckingAddress(false);
+    if (result.canContinue) return true;
+
+    if (result.status !== "invalid_postal") setAddressError(result.message);
+    else if (result.field === "pickup") setPickupPostalCodeError(result.message);
+    else setPostalCodeError(result.message);
+    return false;
   };
 
   // ── Navigation ──
