@@ -35,7 +35,6 @@ import {
   isWithinAnyPSWCoverageAsync,
 } from "@/lib/postalCodeUtils";
 import { logUnservedOrder } from "@/lib/unservedOrderLogger";
-import { initializePSWProfiles } from "@/lib/pswProfileStore";
 import { addBooking, createDraftBooking, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -382,7 +381,10 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
     };
   };
 
-  const buildUnservedPayload = (reason: "no_coverage" | "geocode_error", radiusKm?: number) => ({
+  const buildUnservedPayload = (reason: "no_coverage" | "coverage_check_failed", radiusKm?: number) => ({
+    // Only a completed lookup may be recorded as "no caregiver in radius".
+    reason: reason === "no_coverage" ? "NO_PSW_IN_RADIUS" : "OTHER",
+    notes: reason === "no_coverage" ? undefined : "Coverage check could not be completed; the area may be covered.",
     postalCode: formData.postalCode,
     city: formData.city || undefined,
     serviceType: selectedServices.map(id => {
@@ -460,15 +462,21 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
     setAddressError(null);
     setPostalCodeError(null);
 
-    initializePSWProfiles();
-
     try {
       const coverageCheck = await isWithinAnyPSWCoverageAsync(coveragePostal);
 
+      if (coverageCheck.status === "invalid_postal") {
+        if (coveragePostal === formData.postalCode) setPostalCodeError(coverageCheck.message);
+        else setPickupPostalCodeError(coverageCheck.message);
+        setIsCheckingAddress(false);
+        return false;
+      }
+
       if (!coverageCheck.withinCoverage) {
         // Contact info is already captured at this point — log full lead for admin recovery
-        logUnservedOrder(buildUnservedPayload("no_coverage", coverageCheck.activeRadiusKm));
-        setAddressError(FRIENDLY_COVERAGE_MESSAGE);
+        const unverified = coverageCheck.status === "unverified";
+        logUnservedOrder(buildUnservedPayload(unverified ? "coverage_check_failed" : "no_coverage", coverageCheck.activeRadiusKm));
+        setAddressError(unverified ? coverageCheck.message : FRIENDLY_COVERAGE_MESSAGE);
         setIsCheckingAddress(false);
         return false;
       }
@@ -476,9 +484,9 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
       setIsCheckingAddress(false);
       return true;
     } catch {
-      // Geocode/network failure — never lose the lead. Capture as unserved with full contact.
-      try { logUnservedOrder(buildUnservedPayload("geocode_error")); } catch { /* noop */ }
-      setAddressError(FRIENDLY_COVERAGE_MESSAGE);
+      // Unexpected failure — never lose the lead, and never call the area uncovered.
+      try { logUnservedOrder(buildUnservedPayload("coverage_check_failed")); } catch { /* noop */ }
+      setAddressError("We couldn't check your address just now. Please try again in a moment.");
       setIsCheckingAddress(false);
       return false;
     }

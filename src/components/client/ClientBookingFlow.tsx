@@ -32,7 +32,6 @@ import {
   isWithinAnyPSWCoverageAsync,
 } from "@/lib/postalCodeUtils";
 import { logUnservedOrder } from "@/lib/unservedOrderLogger";
-import { initializePSWProfiles } from "@/lib/pswProfileStore";
 import { detectContactInfo } from "@/lib/careConditions";
 import { addBooking, createDraftBooking, createDraftBookingGroup, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import type { GenderPreference } from "@/lib/shiftStore";
@@ -277,12 +276,19 @@ export const ClientBookingFlow = ({
     setIsCheckingAddress(true);
     setAddressError(null);
     setPostalCodeError(null);
-    initializePSWProfiles();
 
     try {
       const coverageCheck = await isWithinAnyPSWCoverageAsync(formData.postalCode);
+      if (coverageCheck.status === "invalid_postal") {
+        setPostalCodeError(coverageCheck.message);
+        setIsCheckingAddress(false);
+        return false;
+      }
       if (!coverageCheck.withinCoverage) {
+        const unverified = coverageCheck.status === "unverified";
         logUnservedOrder({
+          reason: unverified ? "OTHER" : "NO_PSW_IN_RADIUS",
+          notes: unverified ? "Coverage check could not be completed; the area may be covered." : undefined,
           postalCode: formData.postalCode,
           city: formData.city || undefined,
           serviceType: formData.selectedServices.map(id => serviceTasks.find(t => t.id === id)?.name).filter(Boolean).join(", ") || undefined,

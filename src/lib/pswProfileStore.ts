@@ -571,11 +571,3 @@ const getDefaultPSWProfiles = (): PSWProfile[] => {
   saveProfiles(defaults);
   return defaults;
 };
-
-// Initialize profiles if empty
-export const initializePSWProfiles = (): void => {
-  const stored = localStorage.getItem("pswdirect_psw_profiles");
-  if (!stored) {
-    getDefaultPSWProfiles();
-  }
-};

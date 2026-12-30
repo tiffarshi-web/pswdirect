@@ -22,7 +22,6 @@ import { useStepScrollReset } from "@/hooks/useStepScrollReset";
 import { fetchPricingRatesFromDB } from "@/lib/pricingConfigStore";
 import { calculateDurationBasedPrice } from "@/lib/businessConfig";
 import { isValidCanadianPostalCode, isWithinAnyPSWCoverageAsync } from "@/lib/postalCodeUtils";
-import { initializePSWProfiles } from "@/lib/pswProfileStore";
 import { addBooking, createDraftBooking, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import { StripePaymentForm } from "@/components/client/StripePaymentForm";
 import { InstallAppPrompt } from "@/components/client/InstallAppPrompt";
@@ -231,7 +230,6 @@ export const ReturningClientBookingFlow = ({
 
     setIsCheckingAddress(true);
     setAddressError(null);
-    initializePSWProfiles();
 
     try {
       const result = await isWithinAnyPSWCoverageAsync(pc);

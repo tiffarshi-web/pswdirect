@@ -1,4 +1,5 @@
-import { getCoverageInventory } from "@/lib/nearbyPSWs";
+import { getCoverageInventoryForBooking } from "@/lib/nearbyPSWs";
+import { BUSINESS_CONTACT } from "@/lib/contactConfig";
 // Canadian Postal Code Utilities
 // Postal code format: A1A 1A1 (letter-number-letter space number-letter-number)
 // Also accepts A1A1A1 (without space)
@@ -740,251 +741,52 @@ export const isPSWWithinCheckInProximity = (
   };
 };
 
-// Check if client postal code is within any approved PSW's service radius
-// DEPRECATED: Use isWithinAnyPSWCoverageAsync for dynamic radius support
-export const isWithinAnyPSWCoverage = (
-  clientPostalCode: string,
-  radiusKm: number = 75
-): { 
-  withinCoverage: boolean; 
-  closestDistance: number | null; 
-  nearestPSWCity: string | null;
-  message: string;
-} => {
-  // Import dynamically to avoid circular dependency
-  const stored = localStorage.getItem("pswdirect_psw_profiles");
-  if (!stored) {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      message: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-    };
-  }
+/**
+ * - covered: an eligible caregiver is within the active service radius
+ * - not_covered: the lookup succeeded and found none
+ * - invalid_postal: not a possible Canadian postal code (e.g. M6O 1A1)
+ * - unverified: the lookup itself failed, so coverage is unknown
+ */
+export type CoverageStatus = "covered" | "not_covered" | "invalid_postal" | "unverified";
 
-  let profiles;
-  try {
-    profiles = JSON.parse(stored);
-  } catch {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      message: "Error checking coverage. Please try again.",
-    };
-  }
-
-  // Filter to approved PSWs with valid home postal codes
-  const approvedPSWs = profiles.filter(
-    (p: { vettingStatus: string; homePostalCode?: string }) => 
-      p.vettingStatus === "approved" && 
-      p.homePostalCode && 
-      isValidCanadianPostalCode(p.homePostalCode)
-  );
-
-  if (approvedPSWs.length === 0) {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      message: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-    };
-  }
-
-  // Calculate distance to each PSW's home location
-  let closestDistance: number | null = null;
-  let nearestPSWCity: string | null = null;
-  let withinCoverage = false;
-
-  for (const psw of approvedPSWs) {
-    const distance = calculateDistanceBetweenPostalCodes(clientPostalCode, psw.homePostalCode);
-    
-    if (distance !== null) {
-      if (closestDistance === null || distance < closestDistance) {
-        closestDistance = distance;
-        nearestPSWCity = psw.homeCity || null;
-      }
-      
-      if (distance <= radiusKm) {
-        withinCoverage = true;
-      }
-    }
-  }
-
-  if (withinCoverage) {
-    return {
-      withinCoverage: true,
-      closestDistance: closestDistance !== null ? Math.round(closestDistance) : null,
-      nearestPSWCity,
-      message: "Great news! We have PSWs available in your area.",
-    };
-  }
-
-  return {
-    withinCoverage: false,
-    closestDistance: closestDistance !== null ? Math.round(closestDistance) : null,
-    nearestPSWCity,
-    message: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-  };
-};
-
-// Async version that fetches PSW profiles from the database and uses stored coordinates.
-//
-// DISPATCH LOGIC: This is the authoritative client→PSW matching function.
-// It uses ONLY the global 'active_service_radius' from app_settings (fetched via fetchActiveServiceRadius).
-// Per-PSW radius (psw_profiles.coverage_radius_km) is NOT used here.
-// The 'advertising_radius_km' setting is completely separate and only used in CoverageIntelligenceSection.tsx.
-export const isWithinAnyPSWCoverageAsync = async (
-  clientPostalCode: string
-): Promise<{ 
-  withinCoverage: boolean; 
-  closestDistance: number | null; 
-  nearestPSWCity: string | null;
+export interface CoverageCheck {
+  status: CoverageStatus;
+  /** True only for "covered". */
+  withinCoverage: boolean;
   activeRadiusKm: number;
   message: string;
-}> => {
+}
+
+const COVERAGE_MESSAGES: Record<CoverageStatus, string> = {
+  covered: "We have caregivers in your area!",
+  not_covered: "We are currently expanding! We haven't reached your area yet, but check back soon.",
+  invalid_postal: "Please check this postal code. Canadian postal codes never use the letters D, F, I, O, Q or U, so one letter may be mistyped.",
+  unverified: `We couldn't check your address just now. Please try again in a moment, or call us at ${BUSINESS_CONTACT.phone}.`,
+};
+
+// Authoritative client → caregiver coverage check for the booking forms.
+// Uses ONLY the global 'active_service_radius' from app_settings and the live
+// aggregate lookup. Per-PSW radius and 'advertising_radius_km' are not used, and
+// there is no on-device fallback: a failed lookup is "unverified", never yes or no.
+export const isWithinAnyPSWCoverageAsync = async (clientPostalCode: string): Promise<CoverageCheck> => {
   const { fetchActiveServiceRadius } = await import("@/lib/serviceRadiusStore");
-  const { calculateHaversineDistance } = await import("@/lib/serviceRadiusStore");
-  const { supabase } = await import("@/integrations/supabase/client");
-  
-  // Uses ONLY the global active_service_radius — NOT per-PSW coverage_radius_km
   const activeRadiusKm = await fetchActiveServiceRadius();
-  
-  // Normalize client postal code before matching
+  const result = (status: CoverageStatus): CoverageCheck => ({
+    status,
+    withinCoverage: status === "covered",
+    activeRadiusKm,
+    message: COVERAGE_MESSAGES[status],
+  });
+
   const normalized = normalizeCanadianPostalCode(clientPostalCode);
-  if (normalized.error) {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      activeRadiusKm,
-      message: "Invalid postal code format. Please enter a valid Canadian postal code.",
-    };
-  }
-  
-  // Get client coordinates from postal code
+  if (!normalized.formatted) return result("invalid_postal");
+
   const clientCoords = getCoordinatesFromPostalCode(normalized.formatted);
-  if (!clientCoords) {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      activeRadiusKm,
-      message: "Unable to verify your location. Please check your postal code.",
-    };
-  }
+  if (!clientCoords) return result("not_covered");
 
-  // Aggregate-only lookup: coverage yes/no and languages. No city, distance or individuals.
-  const inRadius = await getCoverageInventory(clientCoords.lat, clientCoords.lng, activeRadiusKm);
-  if (!inRadius) {
-    console.warn("[Coverage] coverage lookup failed, using fallback");
-    return isWithinAnyPSWCoverageFallback(clientCoords, activeRadiusKm, normalized.formatted);
-  }
-  if (inRadius.hasCoverage) {
-    return {
-      withinCoverage: true,
-      closestDistance: null,
-      nearestPSWCity: null,
-      activeRadiusKm,
-      message: "We have caregivers in your area!",
-    };
-  }
-  return {
-    withinCoverage: false,
-    closestDistance: null,
-    nearestPSWCity: null,
-    activeRadiusKm,
-    message: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-  };
-};
-
-// Fallback coverage check using localStorage when DB is unavailable
-const isWithinAnyPSWCoverageFallback = (
-  clientCoords: { lat: number; lng: number },
-  activeRadiusKm: number,
-  clientPostalCode: string
-): { 
-  withinCoverage: boolean; 
-  closestDistance: number | null; 
-  nearestPSWCity: string | null;
-  activeRadiusKm: number;
-  message: string;
-} => {
-  const stored = localStorage.getItem("pswdirect_psw_profiles");
-  if (!stored) {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      activeRadiusKm,
-      message: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-    };
-  }
-
-  let profiles;
-  try {
-    profiles = JSON.parse(stored);
-  } catch {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      activeRadiusKm,
-      message: "Error checking coverage. Please try again.",
-    };
-  }
-
-  const approvedPSWs = profiles.filter(
-    (p: { vettingStatus: string; homePostalCode?: string }) => 
-      p.vettingStatus === "approved" && 
-      p.homePostalCode && 
-      isValidCanadianPostalCode(p.homePostalCode)
-  );
-
-  if (approvedPSWs.length === 0) {
-    return {
-      withinCoverage: false,
-      closestDistance: null,
-      nearestPSWCity: null,
-      activeRadiusKm,
-      message: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-    };
-  }
-
-  let closestDistance: number | null = null;
-  let nearestPSWCity: string | null = null;
-  let withinCoverage = false;
-
-  for (const psw of approvedPSWs) {
-    const distance = calculateDistanceBetweenPostalCodes(clientPostalCode, psw.homePostalCode);
-    if (distance !== null) {
-      if (closestDistance === null || distance < closestDistance) {
-        closestDistance = distance;
-        nearestPSWCity = psw.homeCity || null;
-      }
-      if (distance <= activeRadiusKm) {
-        withinCoverage = true;
-      }
-    }
-  }
-
-  if (withinCoverage) {
-    return {
-      withinCoverage: true,
-      closestDistance: closestDistance !== null ? Math.round(closestDistance) : null,
-      nearestPSWCity,
-      activeRadiusKm,
-      message: "Great news! We have PSWs available in your area.",
-    };
-  }
-
-  return {
-    withinCoverage: false,
-    closestDistance: closestDistance !== null ? Math.round(closestDistance) : null,
-    nearestPSWCity,
-    activeRadiusKm,
-    message: "We are currently expanding! We haven't reached your area yet, but check back soon.",
-  };
+  const coverage = await getCoverageInventoryForBooking(clientCoords.lat, clientCoords.lng, activeRadiusKm);
+  if (!coverage) return result("unverified");
+  return result(coverage.hasCoverage ? "covered" : "not_covered");
 };
 
 // Ontario cities for filter dropdowns (sorted alphabetically)

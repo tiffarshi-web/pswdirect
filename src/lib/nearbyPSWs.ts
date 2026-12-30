@@ -83,3 +83,43 @@ export const getCoverageInventory = async (lat: number, lng: number, radiusKm: n
     languages: Array.isArray(row.languages) ? row.languages : [],
   };
 };
+
+const COVERAGE_ATTEMPT_TIMEOUT_MS = 8000;
+
+/** Same aggregate lookup without the visitor's session, so a stale sign-in cannot reject it. */
+const getCoverageInventoryAnonymously = async (lat: number, lng: number, radiusKm: number): Promise<CoverageInventory | null> => {
+  const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/get_city_coverage_public`, {
+    method: "POST",
+    headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_lat: lat, p_lng: lng, p_radius_km: radiusKm }),
+  });
+  if (!response.ok) return null;
+  const data = await response.json();
+  const row = Array.isArray(data) ? data[0] : data;
+  if (typeof row?.has_coverage !== "boolean") return null;
+  return { hasCoverage: row.has_coverage, languages: Array.isArray(row.languages) ? row.languages : [] };
+};
+
+/**
+ * Coverage evidence for a booking decision. Retries a failed lookup, then
+ * returns null: "could not check", which callers must never read as "no".
+ */
+export const getCoverageInventoryForBooking = async (lat: number, lng: number, radiusKm: number): Promise<CoverageInventory | null> => {
+  const attempts = [getCoverageInventory, getCoverageInventoryAnonymously, getCoverageInventoryAnonymously];
+  for (const [index, attempt] of attempts.entries()) {
+    if (index > 0) await new Promise((resolve) => setTimeout(resolve, 400 * index));
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const result = await Promise.race([
+        attempt(lat, lng, radiusKm),
+        new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), COVERAGE_ATTEMPT_TIMEOUT_MS); }),
+      ]);
+      if (result) return result;
+    } catch {
+      // Network failure: try again.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+};
