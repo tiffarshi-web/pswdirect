@@ -29,7 +29,7 @@ import { fetchPricingRatesFromDB } from "@/lib/pricingConfigStore";
 import { calculateDurationBasedPrice } from "@/lib/businessConfig";
 import { checkBookingCoverage } from "@/lib/bookingCoverage";
 import { detectContactInfo } from "@/lib/careConditions";
-import { addBooking, createDraftBooking, createDraftBookingGroup, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
+import { addBooking, createDraftBooking, createDraftBookingGroup, draftBookingKey, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import type { GenderPreference } from "@/lib/shiftStore";
 
 interface ClientBookingFlowProps {
@@ -70,10 +70,10 @@ export const ClientBookingFlow = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingComplete, setBookingComplete] = useState(false);
   const [completedBooking, setCompletedBooking] = useState<BookingData | null>(null);
-  const [draftBooking, setDraftBooking] = useState<{ bookingUuid: string; bookingCode: string } | null>(null);
+  const [draftBooking, setDraftBooking] = useState<{ bookingUuid: string; bookingCode: string; key: string } | null>(null);
   // Multi-day: extra service dates (same time + duration on each).
   const [additionalDates, setAdditionalDates] = useState<string[]>([]);
-  const [draftGroup, setDraftGroup] = useState<{ groupId: string; groupCode: string; visitCount: number; total: number } | null>(null);
+  const [draftGroup, setDraftGroup] = useState<{ groupId: string; groupCode: string; visitCount: number; total: number; key: string } | null>(null);
   const validAdditionalDates = additionalDates.filter((d) => !!d);
   // Multi-day is permitted for Home Care only (server enforces the same rule).
   const isMultiDay =
@@ -379,6 +379,11 @@ export const ClientBookingFlow = ({
             : formData.pickupAddress.trim())
         : undefined,
       pickupPostalCode: isTransportCategory ? formData.pickupPostalCode : undefined,
+      dropoffAddress: serviceCategory === "doctor-appointment"
+        ? formData.doctorOfficeName.trim() || undefined
+        : serviceCategory === "hospital-discharge" && !formData.dropoffSameAsHome
+          ? [formData.dropoffAddress, formData.dropoffCity, formData.dropoffPostalCode].map((v) => v.trim()).filter(Boolean).join(", ") || undefined
+          : undefined,
       isTransportBooking: isTransportCategory,
       pswAssigned: null,
       specialNotes: formData.specialNotes,
@@ -418,8 +423,14 @@ export const ClientBookingFlow = ({
       return;
     }
 
-    // If we already created a draft (e.g. user went back then forward), reuse it.
-    if (draftBooking || draftGroup) {
+    const payload = buildBookingPayload();
+    if (!payload) {
+      toast.error("Could not prepare booking");
+      return;
+    }
+    // Reuse the draft only when nothing changed since it was created.
+    const draftKey = draftBookingKey(payload, isMultiDay ? allServiceDates : []);
+    if ((draftBooking || draftGroup) && (draftBooking ?? draftGroup)!.key === draftKey) {
       setShowPaymentStep(true);
       return;
     }
@@ -433,13 +444,9 @@ export const ClientBookingFlow = ({
       }
       setIsSubmitting(true);
       try {
-        const payload = buildBookingPayload();
-        if (!payload) {
-          toast.error("Could not prepare booking");
-          return;
-        }
         const group = await createDraftBookingGroup(payload, uniqueDates);
-        setDraftGroup({ groupId: group.groupId, groupCode: group.groupCode, visitCount: group.visitCount, total: group.total });
+        setDraftBooking(null);
+        setDraftGroup({ groupId: group.groupId, groupCode: group.groupCode, visitCount: group.visitCount, total: group.total, key: draftKey });
         setShowPaymentStep(true);
       } catch (err: any) {
         console.error("❌ Could not reserve multi-day booking:", err);
@@ -452,13 +459,9 @@ export const ClientBookingFlow = ({
 
     setIsSubmitting(true);
     try {
-      const payload = buildBookingPayload();
-      if (!payload) {
-        toast.error("Could not prepare booking");
-        return;
-      }
       const draft = await createDraftBooking(payload);
-      setDraftBooking({ bookingUuid: draft.bookingUuid, bookingCode: draft.bookingCode });
+      setDraftGroup(null);
+      setDraftBooking({ bookingUuid: draft.bookingUuid, bookingCode: draft.bookingCode, key: draftKey });
       setShowPaymentStep(true);
     } catch (err: any) {
       console.error("❌ Could not reserve booking before payment:", err);

@@ -167,6 +167,7 @@ serve(async (req) => {
           is_transport_booking: src.is_transport_booking || false,
           pickup_address: src.pickup_address,
           pickup_postal_code: src.pickup_postal_code,
+          dropoff_address: src.dropoff_address,
           special_notes: src.special_notes,
           care_conditions: src.care_conditions || [],
           care_conditions_other: src.care_conditions_other,

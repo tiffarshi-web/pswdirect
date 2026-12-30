@@ -35,7 +35,7 @@ import {
 } from "@/lib/postalCodeUtils";
 import { checkBookingCoverage } from "@/lib/bookingCoverage";
 import { provinceFromPostalCode } from "@/lib/provinceConfig";
-import { addBooking, createDraftBooking, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
+import { addBooking, createDraftBooking, draftBookingKey, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { getTasks, calculateTimeRemaining, calculateTaskBasedPrice, getServiceCategoryForTasks, type TaskConfig, type ServiceCategory } from "@/lib/taskConfig";
@@ -164,7 +164,7 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
 
   const [paymentIntentId, setPaymentIntentId] = useState<string | null>(null);
   const [showPaymentStep, setShowPaymentStep] = useState(false);
-  const [draftBooking, setDraftBooking] = useState<{ bookingUuid: string; bookingCode: string } | null>(null);
+  const [draftBooking, setDraftBooking] = useState<{ bookingUuid: string; bookingCode: string; key: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const flowContainerRef = useRef<HTMLDivElement>(null);
   const pickupCardRef = useRef<HTMLDivElement>(null);
@@ -738,7 +738,7 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
         lastName: isReturningClient ? existingClient?.name.split(" ").slice(1).join(" ") || "" : formData.clientLastName,
         address: getFullAddress(),
         postalCode: formData.postalCode,
-        phone: isReturningClient ? existingClient?.phone || "" : formData.clientPhone,
+        phone: formData.clientPhone || existingClient?.phone || "",
         email: isReturningClient ? existingClient?.email || "" : formData.clientEmail,
         isNewAccount: !isReturningClient,
         streetNumber: formData.streetNumber,
@@ -769,8 +769,13 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
             preferredLanguages: preferredLanguages.length > 0 ? preferredLanguages : undefined,
             preferredGender: preferredGender,
           },
-      pickupAddress: isTransportBooking ? formData.pickupAddress : undefined,
-      pickupPostalCode: isTransportBooking ? formData.pickupPostalCode : undefined,
+      // Doctor escort: the "Pickup Address" card is the home address and
+      // formData.pickupAddress is the clinic, which is where the trip ends.
+      pickupAddress: isDoctorEscort ? getFullAddress() : isHospitalDischarge ? formData.pickupAddress : undefined,
+      pickupPostalCode: isDoctorEscort ? formData.postalCode : isHospitalDischarge ? formData.pickupPostalCode : undefined,
+      dropoffAddress: isDoctorEscort
+        ? [formData.doctorOfficeName, formData.doctorSuiteNumber && `Suite ${formData.doctorSuiteNumber}`, formData.pickupAddress, formData.pickupPostalCode].filter(Boolean).join(", ")
+        : undefined,
       isTransportBooking,
       pswAssigned: null,
       specialNotes: formData.specialNotes,
@@ -816,8 +821,14 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
       return;
     }
 
-    // If a draft already exists (user went back then forward), reuse it.
-    if (draftBooking) {
+    const payload = buildBookingPayload();
+    if (!payload) {
+      toast.error("Could not prepare booking");
+      return;
+    }
+    // Reuse the draft only when nothing changed since it was created.
+    const draftKey = draftBookingKey(payload);
+    if (draftBooking && draftBooking.key === draftKey) {
       setShowPaymentStep(true);
       setCurrentStep(6);
       return;
@@ -825,13 +836,8 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
 
     setIsSubmitting(true);
     try {
-      const payload = buildBookingPayload();
-      if (!payload) {
-        toast.error("Could not prepare booking");
-        return;
-      }
       const draft = await createDraftBooking(payload);
-      setDraftBooking({ bookingUuid: draft.bookingUuid, bookingCode: draft.bookingCode });
+      setDraftBooking({ bookingUuid: draft.bookingUuid, bookingCode: draft.bookingCode, key: draftKey });
       setShowPaymentStep(true);
       setCurrentStep(6);
     } catch (err: any) {

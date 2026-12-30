@@ -634,13 +634,13 @@ export const ActiveShiftTab = ({ shift: initialShift, onBack, onComplete }: Acti
                   <ExternalLink className="w-4 h-4 text-primary" />
                 </button>
                 <button 
-                  onClick={() => launchNavigation(shift.patientAddress)}
+                  onClick={() => launchNavigation(shift.dropoffAddress || shift.patientAddress)}
                   className="w-full flex items-center justify-between p-3 bg-white dark:bg-background rounded-lg border border-border hover:border-primary transition-colors text-left"
                 >
                   <div>
                     <p className="text-xs text-muted-foreground">Drop-off Location</p>
-                    <p className="text-sm font-medium text-foreground">{shift.patientAddress}</p>
-                    <p className="text-xs text-muted-foreground">{shift.postalCode}</p>
+                    <p className="text-sm font-medium text-foreground">{shift.dropoffAddress || shift.patientAddress}</p>
+                    {!shift.dropoffAddress && <p className="text-xs text-muted-foreground">{shift.postalCode}</p>}
                   </div>
                   <ExternalLink className="w-4 h-4 text-primary" />
                 </button>
@@ -945,7 +945,7 @@ export const ActiveShiftTab = ({ shift: initialShift, onBack, onComplete }: Acti
                 <p className="text-xs text-muted-foreground">
                   {isTransportShift ? "Drop-off" : "Address"}
                 </p>
-                <p className="text-sm text-foreground">{shift.patientAddress}</p>
+                <p className="text-sm text-foreground">{(isTransportShift && shift.dropoffAddress) || shift.patientAddress}</p>
               </div>
             </CardContent>
           </Card>

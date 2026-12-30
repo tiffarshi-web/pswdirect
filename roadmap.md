@@ -57,6 +57,6 @@
 ## Booking coverage in every form (Dec 30 2026, unpublished)
 - [x] Guest, returning-client, signed-in and one-click rebook use one shared check; pick-up address for transport; checked in preview with saves and charges blocked
 - [blocked] Owner: "Doctor Escort" and "Hospital Discharge Assistance" are switched off in the office service list, so signed-in clients cannot select them
-- [blocked] Owner: hospital pick-ups are offered to caregivers by distance from the home address, not the hospital
-- [blocked] Owner: guest doctor escorts save the clinic as the pick-up address
-- [blocked] Owner: editing the address after reaching payment keeps the old address on the order
+- [x] Orders, caregiver matching, alerts and address retries start from the pick-up for transport; guest doctor escorts save the clinic as drop-off; edits after reaching payment create a fresh unpaid order (server parts not deployed)
+- [blocked] Owner: sign-out distance is measured from the pick-up, so hospital discharges ending at home go to office review; needs a live database rule change
+- [blocked] Real tests after publishing: request reaching the office log, a hospital order alerting caregivers near the hospital, a paid order

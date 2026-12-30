@@ -9,6 +9,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { authorizeCronCaller } from "../_shared/authorizeBookingCaller.ts";
 import { sendProgressierPush } from "../_shared/progressierPush.ts";
 import { isPaymentCleared } from "../_shared/paymentSafety.ts";
+import { startLocation } from "../_shared/startLocation.ts";
 import { readServiceRadiusKm } from "../_shared/serviceRadius.ts";
 
 const corsHeaders = {
@@ -105,7 +106,7 @@ Deno.serve(async (req) => {
 
     const { data: candidates, error: fetchError } = await supabase
       .from("bookings")
-      .select("id, booking_code, client_name, client_email, client_phone, scheduled_date, start_time, end_time, hours, service_type, is_asap, is_transport_booking, patient_postal_code, patient_address, preferred_gender, preferred_languages, payment_status, stripe_payment_intent_id, created_at")
+      .select("id, booking_code, client_name, client_email, client_phone, scheduled_date, start_time, end_time, hours, service_type, is_asap, is_transport_booking, pickup_address, pickup_postal_code, patient_postal_code, patient_address, preferred_gender, preferred_languages, payment_status, stripe_payment_intent_id, created_at")
       .eq("status", "pending")
       .is("psw_assigned", null)
       // QA ISOLATION: synthetic test bookings never enter escalation.
@@ -118,7 +119,7 @@ Deno.serve(async (req) => {
     const twoHoursAgo = new Date(now.getTime() - 2 * 60 * 60 * 1000).toISOString();
     const { data: asapCandidates } = await supabase
       .from("bookings")
-      .select("id, booking_code, client_name, client_email, client_phone, scheduled_date, start_time, end_time, hours, service_type, is_asap, is_transport_booking, patient_postal_code, patient_address, preferred_gender, preferred_languages, payment_status, stripe_payment_intent_id, created_at")
+      .select("id, booking_code, client_name, client_email, client_phone, scheduled_date, start_time, end_time, hours, service_type, is_asap, is_transport_booking, pickup_address, pickup_postal_code, patient_postal_code, patient_address, preferred_gender, preferred_languages, payment_status, stripe_payment_intent_id, created_at")
       .eq("status", "pending")
       .is("psw_assigned", null)
       // QA ISOLATION: synthetic test bookings never enter escalation.
@@ -217,12 +218,13 @@ Deno.serve(async (req) => {
       const deepLinkPath = `/psw/jobs/${booking.booking_code}`;
       const deepLinkUrl = `${SITE_URL}${deepLinkPath}`;
 
-      // ── Geocode patient location ──
+      // ── Geocode where the caregiver starts (pick-up for transport) ──
+      const startPostal = startLocation(booking).postalCode;
       let lat: number | null = null;
       let lng: number | null = null;
-      if (booking.patient_postal_code) {
+      if (startPostal) {
         try {
-          const pc = booking.patient_postal_code.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+          const pc = startPostal.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
           const formatted = pc.length === 6 ? `${pc.slice(0, 3)} ${pc.slice(3)}` : pc;
           try {
             const { googleGeocodePostal, googleMapsConfigured } = await import("../_shared/googleGeocode.ts");
@@ -275,11 +277,15 @@ Deno.serve(async (req) => {
 
         if (nearbyPsws && nearbyPsws.length > 0) {
           const pswIds = nearbyPsws.map((p: any) => p.id);
-          const { data: profiles } = await supabase
+          const { data: profiles, error: profilesError } = await supabase
             .from("psw_profiles")
             .select("id, email, first_name, has_own_transport")
             .in("id", pswIds);
 
+          if (profilesError) {
+            console.error(`[${booking.booking_code}] Escalation lookup failed:`, profilesError.message);
+            continue;
+          }
           if (profiles) {
             let filtered = profiles;
             // Transport hard filter: only for Doctor Escort / Hospital Discharge

@@ -179,8 +179,8 @@ export const PSWUpcomingTab = ({ onSelectShift }: PSWUpcomingTabProps) => {
                 <div className="space-y-2 text-sm mb-3">
                   <div className="flex items-center gap-2 text-muted-foreground"><Clock className="w-4 h-4" /><span>{shift.scheduledStart} - {shift.scheduledEnd}</span></div>
                   <div className="flex items-center gap-2 text-muted-foreground">
-                    <MapPin className="w-4 h-4" /><span className="flex-1">{shift.patientAddress}</span>
-                    <Button variant="ghost" size="sm" className="h-6 px-2" onClick={(e) => launchNavigation(shift.patientAddress, e)}>
+                    <MapPin className="w-4 h-4" /><span className="flex-1">{shift.isTransportShift && shift.pickupAddress ? `Pick-up: ${shift.pickupAddress}` : shift.patientAddress}</span>
+                    <Button variant="ghost" size="sm" className="h-6 px-2" onClick={(e) => launchNavigation((shift.isTransportShift && shift.pickupAddress) || shift.patientAddress, e)}>
                       <Navigation className="w-3 h-3" />
                     </Button>
                   </div>

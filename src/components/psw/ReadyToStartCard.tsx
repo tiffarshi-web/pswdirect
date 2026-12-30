@@ -96,7 +96,7 @@ export const ReadyToStartCard = ({ onSelectShift }: ReadyToStartCardProps) => {
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
               <MapPin className="w-4 h-4 shrink-0" />
-              <span>{shift.patientAddress}</span>
+              <span>{shift.isTransportShift && shift.pickupAddress ? `Pick-up: ${shift.pickupAddress}` : shift.patientAddress}</span>
             </div>
             {shift.services?.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-4">

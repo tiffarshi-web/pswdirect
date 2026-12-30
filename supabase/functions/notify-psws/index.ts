@@ -5,6 +5,7 @@ import { sendNativePush } from "../_shared/fcmPush.ts";
 import { resilientGeocode, isGeocodeSuccess, extractCity } from "../_shared/resilientGeocode.ts";
 import { getQaBookingInfo, resolveQaRecipient, qaSafeContent } from "../_shared/qaIsolation.ts";
 import { isPaymentCleared } from "../_shared/paymentSafety.ts";
+import { startLocation } from "../_shared/startLocation.ts";
 import { readServiceRadiusKm } from "../_shared/serviceRadius.ts";
 
 const corsHeaders = {
@@ -136,21 +137,20 @@ serve(async (req) => {
     const {
       booking_id,
       booking_code: bookingCodeRaw,
-      city,
       service_type,
       scheduled_date,
       start_time,
       end_time,
       hours,
       is_asap,
-      patient_postal_code,
-      patient_address,
       patient_lat,
       patient_lng,
       preferred_gender,
       preferred_languages,
       is_transport_booking,
     } = body;
+    // Replaced below by the pick-up address for transport orders.
+    let { city, patient_postal_code, patient_address } = body;
 
     // ── Resolve booking_code from booking_id when not supplied ──
     // Prevents broken deep links like /psw/jobs/undefined on admin-triggered pings.
@@ -158,10 +158,16 @@ serve(async (req) => {
     if (booking_id) {
       const { data: bRow, error: bErr } = await supabase
         .from("bookings")
-        .select("booking_code, payment_status, stripe_payment_intent_id")
+        .select("booking_code, payment_status, stripe_payment_intent_id, is_transport_booking, pickup_address, pickup_postal_code")
         .eq("id", booking_id)
         .maybeSingle();
       if (bErr) console.warn("⚠️ booking lookup failed:", bErr.message);
+      const start = bRow ? startLocation(bRow) : null;
+      if (start?.isPickup) {
+        patient_address = start.address || null;
+        patient_postal_code = start.postalCode;
+        city = extractCity(start.address, null) || "";
+      }
       if (!booking_code) {
         booking_code = bRow?.booking_code || undefined;
         if (booking_code) console.log(`🔗 Resolved booking_code=${booking_code} from booking_id=${booking_id}`);
@@ -325,7 +331,7 @@ serve(async (req) => {
       try {
         const { data } = await supabase
           .from("bookings")
-          .select("service_latitude, service_longitude, geocode_status, geocode_source, pickup_address, pickup_postal_code, dropoff_address, client_address, client_postal_code, patient_address, patient_postal_code, service_province")
+          .select("service_latitude, service_longitude, geocode_status, geocode_source, is_transport_booking, pickup_address, pickup_postal_code, dropoff_address, client_address, client_postal_code, patient_address, patient_postal_code, service_province")
           .eq("id", booking_id)
           .maybeSingle();
         bookingRow = data || null;
@@ -354,7 +360,9 @@ serve(async (req) => {
         { addr: bookingRow?.pickup_address, postal: bookingRow?.pickup_postal_code, label: "pickup" },
         { addr: bookingRow?.client_address, postal: bookingRow?.client_postal_code, label: "client" },
       ];
-      for (const slot of slots) {
+      // Transport is matched from the pick-up only; the home is its destination.
+      const usable = bookingRow && startLocation(bookingRow).isPickup ? slots.filter((slot) => slot.label === "pickup") : slots;
+      for (const slot of usable) {
         if (!slot.addr && !slot.postal) continue;
         const result = await resilientGeocode({
           address: slot.addr || null,
@@ -534,11 +542,15 @@ serve(async (req) => {
       // Get full profile data (email, phone, transport)
       const pswIds = filtered.map((p: any) => p.id);
       if (pswIds.length > 0) {
-        const { data: profileData } = await supabase
+        const { data: profileData, error: profileError } = await supabase
           .from("psw_profiles")
           .select("id, email, phone, first_name, has_own_transport")
           .in("id", pswIds);
 
+        if (profileError) {
+          lookupFailed = true;
+          matchLog.profile_error = profileError.message;
+        }
         if (profileData) {
           let profiles = profileData;
           // Transport filter (hard): only for Doctor Escort / Hospital Discharge, NOT Home Care

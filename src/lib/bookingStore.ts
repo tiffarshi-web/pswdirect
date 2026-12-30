@@ -217,6 +217,7 @@ export const addBooking = async (booking: Omit<BookingData, "id" | "createdAt">)
       is_transport_booking: booking.isTransportBooking || false,
       pickup_address: booking.pickupAddress || null,
       pickup_postal_code: booking.pickupPostalCode || null,
+      dropoff_address: booking.dropoffAddress || null,
       special_notes: booking.specialNotes || null,
       care_conditions: booking.careConditions || [],
       care_conditions_other: booking.careConditionsOther || null,
@@ -301,6 +302,17 @@ export interface DraftBookingResult {
   status: string;
 }
 
+/**
+ * Identifies what a draft order was created for. When the client goes back and
+ * changes anything, the key changes and a new draft is needed: reusing the old
+ * one would book the old address, date or service.
+ */
+export const draftBookingKey = (booking: Omit<BookingData, "id" | "createdAt">, dates: string[] = []): string => {
+  const { emailNotifications: _e, adminNotifications: _a, ...order } = booking;
+  // ASAP times follow the clock, so they are not a change the client made.
+  return JSON.stringify(order.isAsap ? { ...order, date: "", startTime: "", endTime: "" } : { ...order, dates });
+};
+
 export const createDraftBooking = async (
   booking: Omit<BookingData, "id" | "createdAt">
 ): Promise<DraftBookingResult> => {
@@ -340,6 +352,7 @@ export const createDraftBooking = async (
       is_transport_booking: booking.isTransportBooking || false,
       pickup_address: booking.pickupAddress || null,
       pickup_postal_code: booking.pickupPostalCode || null,
+      dropoff_address: booking.dropoffAddress || null,
       special_notes: booking.specialNotes || null,
       care_conditions: booking.careConditions || [],
       care_conditions_other: booking.careConditionsOther || null,
@@ -417,7 +430,7 @@ export const createDraftBookingGroup = async (
       is_transport_booking: booking.isTransportBooking || false,
       pickup_address: booking.pickupAddress || null,
       pickup_postal_code: booking.pickupPostalCode || null,
-      dropoff_address: (booking as any).dropoffAddress || null,
+      dropoff_address: booking.dropoffAddress || null,
       special_notes: booking.specialNotes || null,
       care_conditions: booking.careConditions || [],
       care_conditions_other: booking.careConditionsOther || null,

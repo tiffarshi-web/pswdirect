@@ -4,6 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "npm:stripe@14.21.0";
 import { verifyStripePayment } from "../_shared/verifyStripePayment.ts";
 import { extractCity } from "../_shared/resilientGeocode.ts";
+import { startLocation } from "../_shared/startLocation.ts";
 import {
   computeOrderTotals,
   resolveServiceCode,
@@ -1092,9 +1093,18 @@ serve(async (req) => {
 
     // ── Geocode service address (resilient pipeline; never fails the order) ──
     try {
-      const serviceAddress = patient_address || client_address || "";
-      const usesPatientAddress = !!patient_address;
-      const rawAddressSnapshot = [serviceAddress, normalizedPatientPostal || normalizedClientPostal || ""]
+      const start = startLocation({
+        is_transport_booking,
+        pickup_address,
+        pickup_postal_code: normalizedPickupPostal,
+        patient_address,
+        patient_postal_code: normalizedPatientPostal,
+        client_address,
+        client_postal_code: normalizedClientPostal,
+      });
+      const serviceAddress = start.address;
+      const fallbackPostal = start.isPickup ? start.postalCode : normalizedPatientPostal || normalizedClientPostal || null;
+      const rawAddressSnapshot = [serviceAddress, fallbackPostal || ""]
         .filter(Boolean)
         .join(" ")
         .trim();
@@ -1110,7 +1120,8 @@ serve(async (req) => {
       // 0) Trust client autocomplete coords if provided
       const cLat = parseFloat(geocode_lat);
       const cLng = parseFloat(geocode_lng);
-      if (!isNaN(cLat) && !isNaN(cLng) && cLat !== 0 && cLng !== 0) {
+      // The address search fills the home address, so it cannot place a pick-up.
+      if (!start.isPickup && !isNaN(cLat) && !isNaN(cLng) && cLat !== 0 && cLng !== 0) {
         geoLat = cLat;
         geoLng = cLng;
         geoSource = client_geocode_source || "client_autocomplete";
@@ -1153,7 +1164,7 @@ serve(async (req) => {
           const { validateGeocode } = await import("../_shared/geoSanity.ts");
           if (googleMapsConfigured()) {
             attempts++;
-            const postalForQuery = (usesPatientAddress ? normalizedPatientPostal : normalizedClientPostal) || "";
+            const postalForQuery = start.postalCode || "";
             const cleaned = stripUnitNoise(serviceAddress);
             const query = [cleaned, postalForQuery, "Ontario", "Canada"].filter(Boolean).join(", ");
             const hit = await googleGeocodeAddress(query);
@@ -1202,7 +1213,7 @@ serve(async (req) => {
                 // Only validate against a postal code belonging to the same
                 // address being geocoded — a client billing postal in another
                 // city would wrongly reject a valid patient-address match.
-                postalCode: (usesPatientAddress ? normalizedPatientPostal : normalizedClientPostal) || null,
+                postalCode: start.postalCode,
                 address: serviceAddress,
               });
               if (!sanity.ok) {
@@ -1237,8 +1248,8 @@ serve(async (req) => {
 
 
       // 2) Postal-code centroid fallback
-      if (geoLat === null && (normalizedPatientPostal || normalizedClientPostal)) {
-        const pc = (normalizedPatientPostal || normalizedClientPostal || "")
+      if (geoLat === null && fallbackPostal) {
+        const pc = fallbackPostal
           .replace(/[^A-Za-z0-9]/g, "")
           .toUpperCase();
         if (pc.length >= 3) {
@@ -1265,7 +1276,7 @@ serve(async (req) => {
           const { resilientGeocode, isGeocodeSuccess } = await import("../_shared/resilientGeocode.ts");
           const rescue = await resilientGeocode({
             address: serviceAddress || null,
-            postalCode: normalizedPatientPostal || normalizedClientPostal || null,
+            postalCode: fallbackPostal,
             city: null,
             province: "ON",
           });

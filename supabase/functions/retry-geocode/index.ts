@@ -1,6 +1,7 @@
 // retry-geocode — admin-callable: re-runs the geocode pipeline for a single booking.
 // Reuses full-address → retry → postal-centroid logic. Never deletes/duplicates orders.
 
+import { startLocation } from "../_shared/startLocation.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -72,7 +73,7 @@ serve(async (req) => {
 
     const { data: booking, error: bErr } = await supabase
       .from("bookings")
-      .select("id, booking_code, patient_address, client_address, patient_postal_code, client_postal_code, geocode_attempts")
+      .select("id, booking_code, patient_address, client_address, patient_postal_code, client_postal_code, is_transport_booking, pickup_address, pickup_postal_code, geocode_attempts")
       .eq("id", booking_id)
       .maybeSingle();
     if (bErr || !booking) {
@@ -102,12 +103,9 @@ serve(async (req) => {
       });
     }
 
-    const serviceAddress = booking.patient_address || booking.client_address || "";
-    // The postal reference MUST belong to the same address we are geocoding.
-    // Using the client's billing postal against the patient's street address
-    // rejects perfectly valid matches in a different city.
-    const usingPatientAddress = !!booking.patient_address;
-    const postal = (usingPatientAddress ? booking.patient_postal_code : booking.client_postal_code) || "";
+    const start = startLocation(booking);
+    const serviceAddress = start.address;
+    const postal = start.postalCode || "";
     let geoLat: number | null = null;
     let geoLng: number | null = null;
     let source: string | null = null;

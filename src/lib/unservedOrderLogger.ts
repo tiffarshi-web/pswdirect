@@ -92,7 +92,7 @@ export const logUnservedOrder = async (data: UnservedOrderData): Promise<boolean
       psw_count_found: data.pswCountFound,
       lat: coords?.lat ?? null,
       lng: coords?.lng ?? null,
-      reason: data.reason || "NO_PSW_IN_RADIUS",
+      reason: data.reason || "OTHER",
       severity: data.severity ?? null,
       source_table: data.sourceTable ?? null,
       source_event_id: data.sourceEventId ?? null,

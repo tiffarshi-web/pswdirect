@@ -84,7 +84,7 @@ serve(async (req) => {
 
     const reason = body.reason && ALLOWED_REASONS.has(body.reason)
       ? body.reason
-      : "NO_PSW_IN_RADIUS";
+      : "OTHER"; // never claim "no caregiver nearby" unless the caller said so
     const severity = body.severity && ALLOWED_SEVERITY.has(body.severity)
       ? body.severity
       : null;
@@ -102,7 +102,7 @@ serve(async (req) => {
         .gte("created_at", fifteenMinAgo)
         .limit(1);
       if (existing && existing.length > 0) {
-        await supabase.from("unserved_orders").update({
+        const { error: updateError } = await supabase.from("unserved_orders").update({
           service_type: clip(body.service_type),
           tasks: body.tasks ?? null,
           address: clip(body.address),
@@ -110,7 +110,7 @@ serve(async (req) => {
           radius_checked_km: body.radius_checked_km ?? null,
           psw_count_found: body.psw_count_found ?? null,
           reason,
-          severity,
+          ...(severity ? { severity } : {}), // required column: keep the saved one
           source_table: clip(body.source_table, 128),
           source_event_id: clip(body.source_event_id, 128),
           booking_id: body.booking_id ?? null,
@@ -120,6 +120,13 @@ serve(async (req) => {
           client_name: clip(body.client_name, 200),
           client_email: clip(body.client_email, 200),
         }).eq("id", existing[0].id);
+        if (updateError) {
+          console.error("[log-unserved-order] update failed:", updateError.message);
+          return new Response(
+            JSON.stringify({ error: "log_failed" }),
+            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+          );
+        }
         return new Response(
           JSON.stringify({ ok: true, updated: existing[0].id }),
           { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },

@@ -25,7 +25,7 @@ import { checkBookingCoverage } from "@/lib/bookingCoverage";
 import { useServiceAreaStatus } from "@/hooks/useServiceAreaStatus";
 import { provinceFromPostalCode } from "@/lib/provinceConfig";
 import { ProvinceServiceAreaNotice } from "@/components/booking/ProvinceServiceAreaNotice";
-import { addBooking, createDraftBooking, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
+import { addBooking, createDraftBooking, draftBookingKey, finalizeDraftBookingPaymentLink, type BookingData } from "@/lib/bookingStore";
 import { StripePaymentForm } from "@/components/client/StripePaymentForm";
 import { InstallAppPrompt } from "@/components/client/InstallAppPrompt";
 import { SERVICE_TYPE_OPTIONS, getDurationOptions, getMinDurationForCategory } from "@/components/booking/types";
@@ -126,7 +126,7 @@ export const ReturningClientBookingFlow = ({
   const [useSavedCard, setUseSavedCard] = useState(true);
   const [showStripeForm, setShowStripeForm] = useState(false);
   const [agreedToPolicy, setAgreedToPolicy] = useState(false);
-  const [draftBooking, setDraftBooking] = useState<{ bookingUuid: string; bookingCode: string } | null>(null);
+  const [draftBooking, setDraftBooking] = useState<{ bookingUuid: string; bookingCode: string; key: string } | null>(null);
 
   // Submission
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -336,6 +336,9 @@ export const ReturningClientBookingFlow = ({
         ? (pickupCity.trim() ? `${pickupAddress.trim()}, ${pickupCity.trim()}` : pickupAddress.trim())
         : undefined,
       pickupPostalCode: isTransportCategory ? pickupPostalCode : undefined,
+      dropoffAddress: selectedCategory === "doctor-appointment"
+        ? [doctorOfficeName, doctorSuiteNumber && `Suite ${doctorSuiteNumber}`].filter(Boolean).join(", ") || undefined
+        : undefined,
       isTransportBooking: isTransportCategory,
       pswAssigned: null,
       specialNotes: specialNotes || selectedRecipient?.special_instructions || "",
@@ -354,17 +357,19 @@ export const ReturningClientBookingFlow = ({
   const proceedToPayment = async () => {
     if (!pricing || pricing.total < 20) { toast.error("Minimum booking is $20"); return; }
 
-    if (draftBooking) {
+    const payload = buildBookingPayload();
+    if (!payload) { toast.error("Could not prepare booking"); return; }
+    // Reuse the draft only when nothing changed since it was created.
+    const draftKey = draftBookingKey(payload);
+    if (draftBooking && draftBooking.key === draftKey) {
       setShowStripeForm(true);
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const payload = buildBookingPayload();
-      if (!payload) { toast.error("Could not prepare booking"); return; }
       const draft = await createDraftBooking(payload);
-      setDraftBooking({ bookingUuid: draft.bookingUuid, bookingCode: draft.bookingCode });
+      setDraftBooking({ bookingUuid: draft.bookingUuid, bookingCode: draft.bookingCode, key: draftKey });
       setShowStripeForm(true);
     } catch (err: any) {
       console.error("❌ Could not reserve booking before payment:", err);

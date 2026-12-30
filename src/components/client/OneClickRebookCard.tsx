@@ -78,6 +78,12 @@ export const OneClickRebookCard = ({
   // The saved card is charged after the countdown, so the address is checked first.
   const startCountdown = async () => {
     setAddressError(null);
+    // Older doctor escorts could store the clinic as the pick-up, so the client
+    // confirms the addresses instead of being charged for them again.
+    if (lastBooking.is_transport_booking && !lastBooking.dropoff_address && /doctor|escort/i.test((lastBooking.service_type || []).join(" "))) {
+      setAddressError('Please confirm the pick-up and appointment addresses. Tap "Edit details" to continue.');
+      return;
+    }
     setIsCheckingAddress(true);
     const result = await checkBookingCoverage({
       home: {
