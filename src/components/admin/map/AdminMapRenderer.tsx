@@ -51,7 +51,7 @@ export const AdminMapRenderer = ({
 
       {psws.map((p) => (
         <div key={`psw-${p.id}`}>
-          {(showRadii || visibleRadii.has(p.id)) && (
+          {radiusKm !== null && (showRadii || visibleRadii.has(p.id)) && (
             <Circle
               center={[p.coords.lat, p.coords.lng]}
               radius={radiusKm * 1000}

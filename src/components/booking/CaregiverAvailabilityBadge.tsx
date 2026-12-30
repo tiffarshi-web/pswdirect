@@ -36,7 +36,8 @@ export const CaregiverAvailabilityBadge = ({ postalCode, city, className = "" }:
     (async () => {
       const at = await coords();
       if (!at) return;
-      const inv = await getCoverageInventory(at.lat, at.lng, await fetchActiveServiceRadius());
+      const radiusKm = await fetchActiveServiceRadius();
+      const inv = radiusKm === null ? null : await getCoverageInventory(at.lat, at.lng, radiusKm);
       if (!cancelled) setCovered(inv ? inv.hasCoverage : null);
     })();
     return () => { cancelled = true; };

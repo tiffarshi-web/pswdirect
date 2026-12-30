@@ -9,6 +9,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { authorizeCronCaller } from "../_shared/authorizeBookingCaller.ts";
 import { sendProgressierPush } from "../_shared/progressierPush.ts";
 import { isPaymentCleared } from "../_shared/paymentSafety.ts";
+import { readServiceRadiusKm } from "../_shared/serviceRadius.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -163,6 +164,17 @@ Deno.serve(async (req) => {
       .eq("status", "accepted");
     const adminEmailList = adminEmails?.map((a: any) => a.email) || [];
 
+    // Without the saved radius nobody can be matched safely; nothing is logged,
+    // so the next scheduled run picks these orders up again.
+    const radiusKm = await readServiceRadiusKm(supabase);
+    if (radiusKm === null) {
+      console.error("Escalation skipped: saved service radius could not be read");
+      return new Response(JSON.stringify({ error: "service_radius_unavailable" }), {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     let urgentCount = 0;
     let criticalCount = 0;
 
@@ -204,14 +216,6 @@ Deno.serve(async (req) => {
         : booking.service_type || "Care Service";
       const deepLinkPath = `/psw/jobs/${booking.booking_code}`;
       const deepLinkUrl = `${SITE_URL}${deepLinkPath}`;
-
-      // ── Get service radius ──
-      let radiusKm = 50;
-      try {
-        const { data: rd } = await supabase
-          .from("app_settings").select("setting_value").eq("setting_key", "active_service_radius").maybeSingle();
-        if (rd?.setting_value) { const p = Number(rd.setting_value); if (!isNaN(p) && p > 0) radiusKm = p; }
-      } catch { /* default */ }
 
       // ── Geocode patient location ──
       let lat: number | null = null;
@@ -260,9 +264,14 @@ Deno.serve(async (req) => {
       let matchedPswNames: { email: string; first_name: string }[] = [];
 
       if (lat !== null && lng !== null) {
-        const { data: nearbyPsws } = await supabase.rpc("get_nearby_psws", {
+        const { data: nearbyPsws, error: nearbyError } = await supabase.rpc("get_nearby_psws", {
           p_lat: lat, p_lng: lng, p_radius_km: radiusKm,
         });
+        if (nearbyError) {
+          // Not "nobody nearby": leave the stage unlogged so the next run retries.
+          console.error(`[${booking.booking_code}] Escalation lookup failed:`, nearbyError.message);
+          continue;
+        }
 
         if (nearbyPsws && nearbyPsws.length > 0) {
           const pswIds = nearbyPsws.map((p: any) => p.id);

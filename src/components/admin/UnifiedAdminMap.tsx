@@ -654,6 +654,8 @@ export const UnifiedAdminMap = () => {
               <div className="flex-1">
                 {radiusLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
+                ) : radiusDraft === null ? (
+                  <p className="text-sm text-destructive">The saved radius could not be read. Reload the page to try again.</p>
                 ) : (
                   <Slider
                     value={[radiusDraft]}
@@ -666,7 +668,7 @@ export const UnifiedAdminMap = () => {
                 )}
               </div>
               <Badge variant="default" className="font-bold">
-                {radiusSaving ? <Loader2 className="w-3 h-3 animate-spin" /> : `${radiusDraft}km`}
+                {radiusSaving ? <Loader2 className="w-3 h-3 animate-spin" /> : radiusDraft === null ? "—" : `${radiusDraft}km`}
               </Badge>
             </div>
           </div>

@@ -61,7 +61,7 @@ export interface AdminMapRendererProps {
   orders: OrderRow[];
   showRadii: boolean;
   visibleRadii: Set<string>;
-  radiusKm: number;
+  radiusKm: number | null;
   onToggleRadius: (id: string) => void;
   onCopy: (text: string, label: string) => void;
   onAssign: (order: OrderRow) => void;

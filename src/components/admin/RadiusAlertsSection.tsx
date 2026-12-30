@@ -87,7 +87,7 @@ export const RadiusAlertsSection = () => {
               </div>
               <div>
                 <p className="font-medium text-foreground">
-                  Active Service Radius: {isRadiusLoading ? "..." : `${activeServiceRadius} km`}
+                  Active Service Radius: {isRadiusLoading ? "..." : activeServiceRadius === null ? "could not be read" : `${activeServiceRadius} km`}
                 </p>
                 <p className="text-sm text-muted-foreground">PSW-based coverage zone</p>
               </div>
@@ -109,7 +109,7 @@ export const RadiusAlertsSection = () => {
                 Out-of-Radius Booking Attempts
               </CardTitle>
               <CardDescription>
-                Clients who tried to book from outside the {activeServiceRadius}km service zone
+                Clients who tried to book from outside the {activeServiceRadius === null ? "" : `${activeServiceRadius}km `}service zone
                 {noProvinceCount > 0 && (
                   <span className="block mt-1">
                     {noProvinceCount} older alert{noProvinceCount === 1 ? "" : "s"} with no recorded province {noProvinceCount === 1 ? "is" : "are"} not shown under any province.
@@ -177,7 +177,7 @@ export const RadiusAlertsSection = () => {
               <MapPin className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
               <p className="text-muted-foreground">No out-of-radius attempts recorded</p>
               <p className="text-sm text-muted-foreground mt-1">
-                All recent booking attempts are within the {activeServiceRadius}km service area
+                All recent booking attempts are within the {activeServiceRadius === null ? "" : `${activeServiceRadius}km `}service area
               </p>
             </div>
           )}

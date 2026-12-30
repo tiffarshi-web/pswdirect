@@ -3,12 +3,12 @@ import { useState, useEffect, useCallback } from "react";
 import { 
   fetchActiveServiceRadius, 
   updateActiveServiceRadius,
-  DEFAULT_SERVICE_RADIUS_KM 
 } from "@/lib/serviceRadiusStore";
 import { supabase } from "@/integrations/supabase/client";
 
 export const useActiveServiceRadius = () => {
-  const [radius, setRadius] = useState<number>(DEFAULT_SERVICE_RADIUS_KM);
+  // null until read, and when the saved radius could not be read.
+  const [radius, setRadius] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 

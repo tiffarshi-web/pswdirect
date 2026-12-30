@@ -217,8 +217,8 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
                 Areas We Serve Near {city}
               </h2>
               <p className="text-muted-foreground text-center mb-6">
-                Our 75km service radius means home care from PSW Direct covers {city} and
-                surrounding communities:
+                PSW Direct accepts home care requests for {city} and surrounding
+                communities. Coverage is confirmed for your exact address:
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 {nearbyCities.map((nc) => (

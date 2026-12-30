@@ -92,7 +92,7 @@ export const PSWAvailableJobsTab = () => {
   const [isLoadingProfile, setIsLoadingProfile] = useState(true);
   const [isRefreshingJobs, setIsRefreshingJobs] = useState(false);
   const [isClaiming, setIsClaiming] = useState(false);
-  const [serviceRadiusKm, setServiceRadiusKm] = useState<number>(75);
+  const [serviceRadiusKm, setServiceRadiusKm] = useState<number | null>(null);
   const [serverDistances, setServerDistances] = useState<Record<string, number>>({});
   const [payEstimates, setPayEstimates] = useState<Record<string, PswPayEstimate>>({});
   const [feedError, setFeedError] = useState<"offline" | "server" | null>(null);
@@ -105,7 +105,7 @@ export const PSWAvailableJobsTab = () => {
   const location = useVerifiedLocation({ pswId: user?.id ?? null });
 
   useEffect(() => {
-    fetchActiveServiceRadius().then(setServiceRadiusKm);
+    fetchActiveServiceRadius().then((saved) => { if (saved !== null) setServiceRadiusKm(saved); });
     const channel = supabase
       .channel("psw-radius-sync")
       .on(
@@ -265,7 +265,8 @@ export const PSWAvailableJobsTab = () => {
   const isWithinRadius = (shift: ShiftRecord): boolean => {
     if (!pswProfile?.homePostalCode && !pswProfile?.homeLat) return true;
     const distance = getDistanceToJob(shift);
-    if (distance === null) return true;
+    // Unknown radius: the server already limited this list to the saved radius.
+    if (distance === null || serviceRadiusKm === null) return true;
     return distance <= serviceRadiusKm;
   };
 
@@ -374,7 +375,7 @@ export const PSWAvailableJobsTab = () => {
   if (!isApproved) {
     return (
       <div className="space-y-4">
-        <div><h2 className="text-xl font-semibold text-foreground">Available Jobs</h2><p className="text-sm text-muted-foreground mt-1">Jobs within {serviceRadiusKm}km of your location</p></div>
+        <div><h2 className="text-xl font-semibold text-foreground">Available Jobs</h2><p className="text-sm text-muted-foreground mt-1">{serviceRadiusKm === null ? "Jobs near your location" : `Jobs within ${serviceRadiusKm}km of your location`}</p></div>
         <Card className="shadow-card border-amber-200 bg-amber-50 dark:bg-amber-950/20">
           <CardContent className="p-6 text-center">
             <AlertTriangle className="w-12 h-12 text-amber-600 mx-auto mb-4" />
@@ -392,7 +393,7 @@ export const PSWAvailableJobsTab = () => {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-semibold text-foreground">Available Jobs</h2>
-            <p className="text-sm text-muted-foreground mt-1">Jobs within {serviceRadiusKm}km of your location</p>
+            <p className="text-sm text-muted-foreground mt-1">{serviceRadiusKm === null ? "Jobs near your location" : `Jobs within ${serviceRadiusKm}km of your location`}</p>
           </div>
           <Button variant="outline" size="sm" onClick={loadShifts} disabled={isRefreshingJobs} className="gap-2">
             <RefreshCw className={`w-4 h-4 ${isRefreshingJobs ? "animate-spin" : ""}`} />
@@ -418,7 +419,7 @@ export const PSWAvailableJobsTab = () => {
       <div className="space-y-4">
         <LocationNotice />
         <div className="flex items-start justify-between gap-3">
-          <div><h2 className="text-xl font-semibold text-foreground">Available Jobs Today</h2><p className="text-sm text-muted-foreground mt-1">Jobs within {serviceRadiusKm}km of your location</p></div>
+          <div><h2 className="text-xl font-semibold text-foreground">Available Jobs Today</h2><p className="text-sm text-muted-foreground mt-1">{serviceRadiusKm === null ? "Jobs near your location" : `Jobs within ${serviceRadiusKm}km of your location`}</p></div>
           <Button variant="outline" size="icon" onClick={loadShifts} disabled={isRefreshingJobs} aria-label="Refresh available jobs">
             <RefreshCw className={`w-4 h-4 ${isRefreshingJobs ? "animate-spin" : ""}`} />
           </Button>
@@ -458,7 +459,7 @@ export const PSWAvailableJobsTab = () => {
       <div>
         <h2 className="text-xl font-semibold text-foreground">Available Jobs Today</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          {visibleShifts.length} job{visibleShifts.length !== 1 ? "s" : ""} within {serviceRadiusKm}km
+          {visibleShifts.length} job{visibleShifts.length !== 1 ? "s" : ""} {serviceRadiusKm === null ? "nearby" : `within ${serviceRadiusKm}km`}
           {lastUpdated && ` · updated ${new Date(lastUpdated).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`}
         </p>
       </div>

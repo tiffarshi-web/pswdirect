@@ -14,10 +14,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { RefreshCw, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  DEFAULT_DISPATCH_RADIUS_KM,
   describeExclusion,
   formatLocationAge,
 } from "@/lib/dispatchLocation";
+import { useActiveServiceRadius } from "@/hooks/useActiveServiceRadius";
 
 interface OrderOption {
   id: string;
@@ -102,7 +102,8 @@ export const AdminDispatchMap = () => {
     loadCandidates();
   }, [loadCandidates]);
 
-  const radiusKm = candidates.find((c) => c.radius_km)?.radius_km ?? DEFAULT_DISPATCH_RADIUS_KM;
+  const { radius: savedRadiusKm } = useActiveServiceRadius();
+  const radiusKm = candidates.find((c) => c.radius_km)?.radius_km ?? savedRadiusKm;
   const eligible = candidates.filter((c) => c.is_eligible);
   const excluded = candidates.filter((c) => !c.is_eligible && c.exclusion_reason);
 
@@ -118,7 +119,7 @@ export const AdminDispatchMap = () => {
             <MapPin className="h-4 w-4" /> Dispatch map
           </CardTitle>
           <p className="mt-1 text-sm text-muted-foreground">
-            {radiusKm} km matching radius, caregiver distance and why each caregiver was excluded.
+            {radiusKm === null ? "Matching radius" : `${radiusKm} km matching radius`}, caregiver distance and why each caregiver was excluded.
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={loadCandidates} disabled={loading} className="gap-2">
@@ -163,11 +164,13 @@ export const AdminDispatchMap = () => {
         ) : (
           <MapContainer center={center} zoom={9} className="h-[420px] w-full overflow-hidden rounded-lg">
             <TileLayer />
-            <Circle
-              center={center}
-              radius={radiusKm * 1000}
-              pathOptions={{ color: "#2563eb", fillColor: "#2563eb", fillOpacity: 0.06, weight: 2 }}
-            />
+            {radiusKm !== null && (
+              <Circle
+                center={center}
+                radius={radiusKm * 1000}
+                pathOptions={{ color: "#2563eb", fillColor: "#2563eb", fillOpacity: 0.06, weight: 2 }}
+              />
+            )}
             <Marker position={center} icon={pinIcon("green")}>
               <Popup>
                 <div className="text-xs">
@@ -212,7 +215,7 @@ export const AdminDispatchMap = () => {
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-orange-500" /> Eligible caregiver
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-blue-600" /> {radiusKm} km radius
+            <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-blue-600" /> {radiusKm === null ? "Radius could not be read" : `${radiusKm} km radius`}
           </span>
         </div>
 

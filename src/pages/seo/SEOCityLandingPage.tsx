@@ -329,7 +329,7 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
                 Home Care Serving the Greater {city} Area
               </h2>
               <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
-                PSW Direct caregivers serve {city} and surrounding communities within a 75km radius.
+                PSW Direct caregivers serve {city} and surrounding communities.
                 If you are searching for home care near {city}, our team covers the following
                 areas — so local families can book vetted in-home care without delay.
               </p>

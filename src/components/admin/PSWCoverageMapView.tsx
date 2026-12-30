@@ -70,7 +70,7 @@ export const PSWCoverageMapView = () => {
   const [showPendingJobs, setShowPendingJobs] = useState(true);
   const [visibleRadii, setVisibleRadii] = useState<Set<string>>(new Set());
 
-  const [radiusDraft, setRadiusDraft] = useState<number>(MAX_SERVICE_RADIUS_KM);
+  const [radiusDraft, setRadiusDraft] = useState<number | null>(null);
   const saveDebounceRef = useRef<number | null>(null);
 
   const { radius: activeServiceRadius, isLoading: radiusLoading, isSaving: radiusSaving, setActiveRadius } = useActiveServiceRadius();
@@ -293,6 +293,8 @@ export const PSWCoverageMapView = () => {
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Loader2 className="w-4 h-4 animate-spin" /> Loading...
                 </div>
+              ) : radiusDraft === null ? (
+                <p className="text-sm text-destructive">The saved radius could not be read. Reload the page to try again.</p>
               ) : (
                 <Slider
                   value={[radiusDraft]}
@@ -307,7 +309,7 @@ export const PSWCoverageMapView = () => {
             </div>
             <div className="w-24 text-right">
               <Badge variant="default" className="text-lg font-bold px-3 py-1">
-                {radiusSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : `${radiusDraft}km`}
+                {radiusSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : radiusDraft === null ? "—" : `${radiusDraft}km`}
               </Badge>
             </div>
           </div>
@@ -358,7 +360,7 @@ export const PSWCoverageMapView = () => {
               <span className="w-3 h-3 bg-blue-500 rounded-full" /> Pending Job
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="w-3 h-3 bg-green-200 rounded-full border border-green-400" /> {radiusDraft}km Service Radius
+              <span className="w-3 h-3 bg-green-200 rounded-full border border-green-400" /> {radiusDraft === null ? "" : `${radiusDraft}km `}Service Radius
             </span>
           </CardDescription>
         </CardHeader>
@@ -386,7 +388,7 @@ export const PSWCoverageMapView = () => {
               {showApproved && approvedWithCoords.map((psw) =>
                 psw.coords && (
                   <div key={psw.id}>
-                    {visibleRadii.has(psw.id) && (
+                    {radiusDraft !== null && visibleRadii.has(psw.id) && (
                       <Circle
                         center={[psw.coords.lat, psw.coords.lng]}
                         radius={radiusDraft * 1000}
@@ -418,7 +420,7 @@ export const PSWCoverageMapView = () => {
                               }`}
                               onClick={() => toggleRadius(psw.id)}
                             >
-                              {visibleRadii.has(psw.id) ? `Hide ${radiusDraft}km Radius` : `Show ${radiusDraft}km Radius`}
+                              {visibleRadii.has(psw.id) ? "Hide Radius" : "Show Radius"}
                             </button>
                           </div>
                         </div>

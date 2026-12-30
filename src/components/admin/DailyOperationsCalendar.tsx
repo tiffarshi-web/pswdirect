@@ -36,7 +36,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { formatServiceType, OFFICE_LOCATION, SERVICE_RADIUS_KM } from "@/lib/businessConfig";
+import { formatServiceType, OFFICE_LOCATION } from "@/lib/businessConfig";
 import { sendEmail } from "@/lib/notificationService";
 import { format, isSameDay, differenceInHours, parseISO, isToday, isFuture, startOfMonth, endOfMonth, startOfDay, endOfDay, subMonths, addMonths } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
@@ -470,7 +470,7 @@ export const DailyOperationsCalendar = () => {
       });
       
       toast.success("📧 Manual ping sent!", {
-        description: `Email alerts sent to PSWs within ${SERVICE_RADIUS_KM}km of ${order.postalCode}`,
+        description: `Alert email sent for the order near ${order.postalCode}`,
       });
     } catch (error) {
       toast.error("Failed to send ping");

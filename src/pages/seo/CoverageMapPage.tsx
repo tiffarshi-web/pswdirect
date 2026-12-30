@@ -113,7 +113,7 @@ const structuredData = {
 const CoverageMapPage = () => {
   const [locations, setLocations] = useState<PSWLocation[]>([]);
   const [loading, setLoading] = useState(true);
-  const [serviceRadiusKm, setServiceRadiusKm] = useState<number>(75);
+  const [serviceRadiusKm, setServiceRadiusKm] = useState<number | null>(null);
 
   useEffect(() => {
     const load = async () => {
@@ -135,7 +135,7 @@ const CoverageMapPage = () => {
     load();
   }, []);
 
-  const serviceRadiusM = serviceRadiusKm * 1000;
+  const serviceRadiusM = serviceRadiusKm === null ? null : serviceRadiusKm * 1000;
 
   const uniqueCities = useMemo(() => {
     const cities = new Set(locations.map((l) => l.home_city).filter(Boolean));
@@ -200,7 +200,7 @@ const CoverageMapPage = () => {
               >
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
                 <MapBounds locations={locations} />
-                {locations.map((loc, i) => (
+                {serviceRadiusM !== null && locations.map((loc, i) => (
                   <Circle
                     key={i}
                     center={[loc.home_lat, loc.home_lng]}
@@ -217,7 +217,7 @@ const CoverageMapPage = () => {
             )}
           </div>
           <p className="text-sm text-muted-foreground text-center mt-3">
-            Each circle represents a {serviceRadiusKm} km service radius around a vetted PSW.{" "}
+            {serviceRadiusKm !== null && <>Each circle represents a {serviceRadiusKm} km service radius around a vetted PSW.{" "}</>}
             <strong>{locations.length}</strong> Personal Support Workers currently on the platform.
           </p>
         </section>

@@ -5,6 +5,7 @@ import { sendNativePush } from "../_shared/fcmPush.ts";
 import { resilientGeocode, isGeocodeSuccess, extractCity } from "../_shared/resilientGeocode.ts";
 import { getQaBookingInfo, resolveQaRecipient, qaSafeContent } from "../_shared/qaIsolation.ts";
 import { isPaymentCleared } from "../_shared/paymentSafety.ts";
+import { readServiceRadiusKm } from "../_shared/serviceRadius.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -458,13 +459,12 @@ serve(async (req) => {
       } catch (e) { console.warn(`⚠️ [${booking_code}] Geocode persist error (non-fatal):`, e); }
     }
 
-    // ── Step 2: Get service radius (default 75 km matches production active_service_radius) ──
-    let radiusKm = 75;
-    try {
-      const { data: rd } = await supabase
-        .from("app_settings").select("setting_value").eq("setting_key", "active_service_radius").maybeSingle();
-      if (rd?.setting_value) { const p = Number(rd.setting_value); if (!isNaN(p) && p > 0) radiusKm = p; }
-    } catch { /* default */ }
+    // ── Step 2: Get the radius the office saved ──
+    // null = could not be read. No number is guessed: the authoritative gate
+    // below then applies the database's own copy of the setting, and nobody is
+    // notified unless that gate succeeds.
+    const radiusKm = await readServiceRadiusKm(supabase);
+    let lookupFailed = false;
 
     matchLog.radius_km = radiusKm;
 
@@ -472,10 +472,11 @@ serve(async (req) => {
     let matchedPsws: { id: string; email: string; phone?: string; first_name: string }[] = [];
 
     const { data: nearbyPsws, error: rpcError } = await supabase.rpc("get_nearby_psws", {
-      p_lat: lat, p_lng: lng, p_radius_km: radiusKm,
+      p_lat: lat, p_lng: lng, p_radius_km: radiusKm ?? 1000,
     });
 
     if (rpcError) {
+      lookupFailed = true;
       console.error(`❌ [${booking_code}] get_nearby_psws RPC error:`, rpcError);
       matchLog.rpc_error = rpcError.message;
     }
@@ -575,6 +576,7 @@ serve(async (req) => {
         if (eligErr) {
           console.warn(`[${booking_code}] eligible_psws_for_booking failed — keeping filter result:`, eligErr.message);
           matchLog.authoritative_gate = { applied: false, error: eligErr.message };
+          if (radiusKm === null) { matchedPsws = []; lookupFailed = true; }
         } else {
           const eligibleMap = new Map<string, any>((eligible || []).map((e: any) => [e.psw_id, e]));
           const before = matchedPsws.length;
@@ -594,7 +596,11 @@ serve(async (req) => {
       } catch (e) {
         console.warn(`[${booking_code}] eligibility gate threw (ignored):`, e);
         matchLog.authoritative_gate = { applied: false, error: String(e) };
+        if (radiusKm === null) { matchedPsws = []; lookupFailed = true; }
       }
+    } else if (radiusKm === null && matchedPsws.length > 0) {
+      matchedPsws = [];
+      lookupFailed = true;
     }
 
     const matchingEmails = matchedPsws.map(p => p.email).filter(Boolean);
@@ -604,7 +610,8 @@ serve(async (req) => {
 
     // ── If zero PSWs matched after all filters, mark as unserved ──
     if (matchingEmails.length === 0) {
-      const unservedReason = (nearbyPsws?.length || 0) === 0 ? "NO_PSW_IN_RADIUS" : "NO_PSW_AFTER_FILTERS";
+      // A lookup that failed is not evidence that nobody is in the radius.
+      const unservedReason = lookupFailed ? "DISPATCH_FAILED" : (nearbyPsws?.length || 0) === 0 ? "NO_PSW_IN_RADIUS" : "NO_PSW_AFTER_FILTERS";
       matchLog.reason = unservedReason;
       console.warn(`⚠️ [${booking_code}] No eligible PSWs — reason: ${unservedReason}`);
 

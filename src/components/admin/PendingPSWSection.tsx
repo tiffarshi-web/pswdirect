@@ -50,7 +50,6 @@ import { useActiveServiceRadius } from "@/hooks/useActiveServiceRadius";
 
 // Re-export for backward compatibility
 type PSWProfile = PSAProfile;
-import { SERVICE_RADIUS_KM } from "@/lib/businessConfig";
 import { sendPSWApprovedNotification } from "@/lib/notificationService";
 import ApprovalEmailPreview from "./ApprovalEmailPreview";
 import { supabase } from "@/integrations/supabase/client";
@@ -741,6 +740,9 @@ export const PendingPSWSection = () => {
         closestDistance = distance;
         closestCity = psw.homeCity || null;
       }
+    }
+    if (closestDistance !== null && activeServiceRadius === null) {
+      return { withinRadius: false, message: `${Math.round(closestDistance)}km from nearest PSW; saved service radius could not be read` };
     }
     if (closestDistance !== null && closestDistance <= activeServiceRadius) {
       return { withinRadius: true, message: `Within ${Math.round(closestDistance)}km of ${closestCity || "approved PSW"}` };
