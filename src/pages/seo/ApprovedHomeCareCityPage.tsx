@@ -183,6 +183,8 @@ export default function ApprovedHomeCareCityPage({ cityKey }: { cityKey: string 
             {isSitemapEligiblePath(pswPath) && <li><Link to={pswPath} className="hover:underline">Hire a personal support worker in {n}</Link></li>}
             <li><Link to="/private-home-care-ontario" className="hover:underline">How private home care works in Ontario</Link></li>
             <li><Link to="/home-care-ontario" className="hover:underline">Home care in Ontario – city planning and confirmed requests</Link></li>
+            <li><Link to="/home-care-cost-ontario" className="hover:underline">Home care costs per hour, with weekly examples</Link></li>
+            <li><Link to="/elderly-care-at-home" className="hover:underline">Sample elderly care plans for 4, 8 and 12 hours a week</Link></li>
             <li><Link to="/guides/cost-of-home-care-ontario" className="hover:underline">Planning home-care costs in Ontario</Link></li>
             <li><Link to="/guides/signs-your-parent-needs-home-care" className="hover:underline">When a parent may need help at home</Link></li>
             <li><Link to="/guides/how-to-hire-a-personal-support-worker" className="hover:underline">Choosing a personal support worker</Link></li>

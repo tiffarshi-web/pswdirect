@@ -10,7 +10,7 @@ export interface CareIntentPageConfig {
   description: string;
   h1: string;
   intro: string;
-  sections: { heading: string; paragraphs?: string[]; bullets?: string[]; source?: { label: string; href: string } }[];
+  sections: { heading: string; paragraphs?: string[]; table?: { caption: string; head: string[]; rows: string[][] }; bullets?: string[]; source?: { label: string; href: string } }[];
   faqs: PlanningFAQ[];
   /** Information about care PSW Direct does not provide: no price, booking button or city links. */
   informationOnly?: { contactLabel: string; contactHref: string; note: string };
@@ -86,7 +86,14 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     sections: [
       { heading: "When families choose private care", bullets: ["They need help now while an assessment for public home care is under way", "Public visits cover some tasks, but not evenings, meals or company", "They want to pick the time of day instead of being given a window", "A family caregiver needs planned time off"] },
       { heading: "What you are paying for", paragraphs: ["The rate covers a personal support worker's time in the home, doing the non-clinical tasks agreed in the booking. Two hours is the shortest home-care visit, so the smallest booking is $80 before any applicable tax. A four-hour visit is $160.", "It does not cover nursing, wound care, medication management or rehabilitation. Doctor escort and hospital pickup are separate services with their own price."] },
-      { heading: "Private and public home care can work together", paragraphs: ["If you qualify, the Ontario government pays for home care arranged through Ontario Health atHome. You can also pay for your own care through a private company. If you use both, share the public visit times so the two do not overlap."], source: ONTARIO_HOME_CARE },
+      { heading: "Private and public home care can work together", paragraphs: ["If you qualify, the Ontario government pays for home care arranged through Ontario Health atHome. You can also pay for your own care through a private company. If you use both, share the public visit times so the two do not overlap."],
+        table: { caption: "Publicly funded care is arranged by Ontario Health atHome, not by PSW Direct.", head: ["Compare", "Private visit with PSW Direct", "Publicly funded home care"], rows: [
+          ["How it starts", "You send a request. No referral is needed", "A referral, which family can make with the person's consent"],
+          ["Who sets the hours", "You do, in 2-hour increments", "A care coordinator, after an assessment"],
+          ["Who pays", "You do", "The Ontario government, if the person qualifies"],
+          ["What it can include", "Non-clinical personal care, meals and company", "Personal support and, depending on the assessment, nursing or therapy"],
+          ["When it is certain", "When a caregiver accepts the visit", "When the care coordinator confirms the plan"],
+        ] }, source: ONTARIO_HOME_CARE },
       { heading: "Booking for a parent in another city", paragraphs: ["Many people who book do not live with the person receiving care. You can arrange the visit, set the tasks and read the care sheet afterwards. Have these ready:"], bullets: ["The full care address, buzzer or lockbox instructions and where to park", "A phone number for your parent and one for someone nearby", "A short list of tasks in order of importance", "Written instructions from the hospital, pharmacy or care team, if there are any"] },
       { heading: "Coverage differs from place to place", paragraphs: ["Bookings are open in Ontario, but that is not a promise of service at every address. Smaller and more remote communities can involve longer travel, so offer more than one possible date."] },
     ],
@@ -126,6 +133,8 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     sections: [
       { heading: "How a PSW is found for your address", bullets: ["You enter the care address, tasks, date and hours", "Eligible caregivers within reach see the request with the general area only", "A caregiver accepts, and only then is your visit confirmed", "The accepted caregiver receives the exact address and your instructions"] },
       { heading: "What the profiles tell you, and what they do not", paragraphs: ["The directory shows approved caregivers by first name, city and languages. It helps you see who works with PSW Direct in your area. It is not a live calendar, and a profile does not mean that person is free on your date."] },
+      { heading: "What approval does and does not tell you", paragraphs: ["Before approval, caregivers complete a police check and credential review. That is a check of documents. It does not certify a specialist skill such as dementia training, and it does not tell you how someone handles a particular transfer. Put the experience that matters to you in the request."] },
+      { heading: "Before you cancel your other plans", bullets: ["The visit shows a caregiver has accepted, not only that it was submitted", "The date, start time and address are exactly right", "The task that worries you most is written in the request", "Someone can be reached by phone for the whole visit"] },
       { heading: "Looking for PSW work instead?", paragraphs: ["Caregivers who want to join PSW Direct should use the PSW sign-up page. The booking form is for people who need care."] },
     ],
     faqs: [
@@ -198,6 +207,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     sections: [
       { heading: "What a PSW can help with", bullets: ["Bathing, grooming, dressing and using the bathroom", "Moving around the home with familiar aids", "Preparing meals and light, care-related tidying", "Reminders for medication the person takes themselves", "Company and a familiar routine"] },
       { heading: "What a two-hour visit at home can look like", bullets: ["First 15 minutes: hello, read the notes, check how the night went", "Next hour: wash, dress and get settled in a favourite chair", "Next half hour: breakfast or lunch, dishes and a reminder to take medication", "Last 15 minutes: tidy up, put the phone and water within reach, and record the visit"] },
+      { heading: "Hands-on help, or someone close by", paragraphs: ["\"Needs help with bathing\" can mean a steady arm in the shower or just a person in the next room. Say which one it is, because it affects who is suitable.", "Then describe the home, so the first visit starts well:"], bullets: ["Bathroom: tub or walk-in shower, grab bars, bath chair", "Transfers: how the person gets out of bed and off the toilet now, and who helps", "Stairs, pets, smoking and where supplies are kept", "What they like to do without help, so nobody takes it over"] },
       { heading: "What needs someone else", paragraphs: ["Nursing, wound care, injections, medication changes and rehabilitation exercises belong with a regulated health professional. If you are not sure which you need, read our guide to the difference between a PSW and a nurse."] },
       { heading: "How PSWs are screened", paragraphs: ["Before approval, caregivers complete a police check and credential review. Screening is not a promise about any one visit, so tell us about transfers, equipment or behaviour that calls for specific experience."] },
     ],
@@ -226,7 +236,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "Is there a contract?", a: "No long-term contract. Cancellations are non-refundable, so confirm your dates before submitting." },
     ],
     cityLinks: PSW,
-    related: [L.companion, L.respite, L.psw, L.tasks],
+    related: [L.palliative, L.companion, L.respite, L.psw, L.tasks],
   },
   "in-home-care": {
     title: "What Is In-Home Care? What Happens in a Visit | PSW Direct",
@@ -262,7 +272,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "Does OHIP pay for PSW Direct visits?", a: "No. PSW Direct visits are paid privately. Publicly funded care is arranged through Ontario Health atHome." },
     ],
     cityLinks: HOME,
-    related: [L.private, L.insurance, L.hospital, L.cost],
+    related: [L.palliative, L.private, L.insurance, L.hospital, L.cost],
   },
   "in-home-care-services": {
     title: "In-Home Care Services: What a PSW Visit Includes | PSW Direct",
@@ -318,7 +328,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "Can you start this week?", a: "You can request it. Timing is confirmed only when a suitable caregiver accepts." },
     ],
     cityLinks: SENIOR,
-    related: [L.senior, L.signs, L.parents, { to: "/home-care-near-me", label: "Check home care at your address" }],
+    related: [{ to: "/elderly-care-at-home", label: "Sample elderly care plans" }, L.senior, L.signs, L.parents, { to: "/home-care-near-me", label: "Check home care at your address" }],
   },
   "senior-care-near-me": {
     title: "Senior Care Near Me: Compare Your Ontario Options | PSW Direct",
@@ -364,8 +374,13 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     intro: "When a parent lives alone, the worry is usually about the hours nobody sees. Regular visits give those hours some shape, and give you someone who notices how they are managing.",
     sections: [
       { heading: "Work out what you are really worried about", bullets: ["Food: is the fridge full of old containers, or nearly empty?", "Washing: have showers become rare because getting in feels risky?", "Medication: are the packs finished on the right days?", "Company: how many days pass without a real conversation?", "Nights: do they get up often, and is the way to the bathroom lit?"] },
+      { heading: "Find the longest gap in the week", paragraphs: ["Take one normal week and mark every time someone sees or speaks to your parent: a neighbour, a daughter's call, a delivery. Then look at the longest stretch with nothing in it. For many families it is not a weekday. It is Saturday evening to Monday morning. Put a visit inside that gap instead of beside a day when family is already there."] },
       { heading: "Match each worry to a visit", paragraphs: ["Put the visit where the problem is. If showers are the concern, book mornings. If supper is being skipped, book late afternoon. Two 2-hour visits a week cost $160 before any applicable tax, and can cover a shower, two meals, laundry and some company."] },
-      { heading: "What visits cannot replace", bullets: ["An emergency button or another way to call for help", "Supervision through the night or between visits", "A home-safety or medical assessment"] },
+      { heading: "What visits cannot replace", table: { caption: "A visit and the rest of the plan do different jobs.", head: ["Need", "During a visit", "Also needed"], rows: [
+          ["Proper meals", "Lunch is cooked and shared", "Groceries or meal delivery on other days"],
+          ["Someone noticing changes", "The visit is recorded in a care sheet", "A family member who reads it and follows up"],
+          ["Medication on time", "A reminder at that time of day", "Pharmacy packaging or another daily prompt"],
+        ] }, bullets: ["An emergency button or another way to call for help", "Supervision through the night or between visits", "A home-safety or medical assessment"] },
       { heading: "Cover the hours in between", bullets: ["Agree on a daily phone call, and what happens if it is not answered", "Give a neighbour a key and your number", "Decide who is called first, second and third", "Write down what the caregiver should do if nobody answers the door, and put it in the booking"] },
       { heading: "When living alone may no longer be working", paragraphs: ["Repeated falls, getting lost, leaving the stove on or losing weight are reasons to ask for an assessment, not just more visits. Talk to the family doctor, or call Ontario Health atHome at 1-833-515-1234. Anyone can make a referral with the person's consent."], source: OHAH_REFERRAL },
     ],
@@ -388,6 +403,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { heading: "How to raise it", bullets: ["Pick a calm moment, not right after a fall or an argument", "Say what you have seen, not what you fear", "Ask what they would like to stop doing themselves", "Offer a trial visit, not a permanent change"] },
       { heading: "Good first tasks", paragraphs: ["Choose something useful that does not feel like losing control: lunch and dishes, laundry, or a shower with someone nearby. Once your parent knows the caregiver, more personal help is easier to discuss."] },
       { heading: "If they say no", paragraphs: ["An adult who understands the choice can turn down help. Leave the door open, ask a doctor or friend they trust to bring it up, and get advice if you are worried about their safety. Care is never forced during a visit."] },
+      { heading: "Consent, and who decides", paragraphs: ["You can make the booking, but your parent should know about the visit and agree to the tasks. If they cannot make their own care decisions, the person with legal authority to do so needs to be involved."], bullets: ["Tell your parent who is coming, when and what for", "Agree on who to call if they say no to help that day", "Be there, or on the phone, for the start of the first visit"] },
     ],
     faqs: [
       { q: "What if my parent is embarrassed about bathing?", a: "Ask which parts they would like to do alone. You can choose a female or male caregiver preference when you book." },
@@ -463,11 +479,13 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { heading: "Before leaving the hospital, ask", bullets: ["What can they do alone, and what do they need help with?", "What are the limits on lifting, stairs, bathing and food?", "What equipment is needed, and when will it arrive?", "Has publicly funded home care been ordered, and when does it start?", "Who do we call with questions after hours?"] },
       { heading: "Choose the right service", bullets: ["Home Care, $40/hour in 2-hour increments: help with washing, dressing, meals and moving around once they are home", "Hospital Discharge, $50/hour plus HST: support on the day itself, with pickup or a ride home only if selected and confirmed"] },
       { heading: "The first three days at home", paragraphs: ["Plan for more help than you think you need, then cut back. Mornings and shower days are usually hardest. Wait until a caregiver has accepted before you tell the hospital that help is in place."] },
+      { heading: "Discharge times move, so plan for it", bullets: ["Ask the unit for a likely time and what could delay it", "If the time is uncertain, request the first home visit for the next morning", "Do not agree to a discharge that depends on a visit nobody has accepted", "Tell us about new equipment, such as a walker or commode, before the visit"] },
     ],
     faqs: [
       { q: "Can I book before the discharge date is certain?", a: "You can, but cancellations are non-refundable. Ask the unit how firm the date is, and call us if you are unsure how to time the request." },
       { q: "Can a PSW change dressings or manage new medication?", a: "No. Wound care and medication management are for the regulated care team. Ask the hospital who will do these at home." },
       { q: "Is care after hospital free in Ontario?", a: "If the person qualifies, publicly funded home care can be arranged through Ontario Health atHome. Ask the hospital team before discharge. PSW Direct visits are paid privately." },
+      { q: "When should we call 911 instead of waiting for a visit?", a: "For new chest pain, trouble breathing, sudden confusion or heavy bleeding, call 911. A PSW visit is help with daily tasks, not medical monitoring." },
     ],
     cityLinks: AFTER_HOSPITAL,
     related: [L.checklist, L.surgery, L.pickup, { to: "/care-for-elderly-after-hospital", label: "Care for an elderly parent after hospital" }],
@@ -537,6 +555,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { heading: "First, get medical help", paragraphs: ["If the person cannot get up, may be badly hurt or you are not sure, call 911. PSW Direct is not an emergency service.", "Even without pain, public health advice is to see a doctor after a fall, because an injury may not be obvious. Tell the doctor how it happened, including any dizziness beforehand and what medication they take."], source: { label: "Eastern Ontario Health Unit: if you fall", href: "https://eohu.ca/en/my-health/if-you-fall" } },
       { heading: "Tasks that often get harder", bullets: ["Stepping in and out of the bath or shower", "Bending for socks, shoes and laundry", "Carrying a kettle, a plate or a basket while walking", "Getting up from a low chair, bed or toilet", "Going down the hall at night", "Going out at all, because confidence is gone"] },
       { heading: "How a PSW visit can help", paragraphs: ["Having someone there at the hardest moments can make the day easier. Nobody can promise there will not be another fall."], bullets: ["Being close by during a shower, washing and dressing", "Walking alongside while the person uses the aid they were given", "Making meals and carrying what needs carrying", "Keeping the usual path clear of shoes, cords and clutter", "Company, so moving around does not become something to avoid"] },
+      { heading: "When they are afraid of falling again", paragraphs: ["Many people quietly do less after a fall. They skip the shower, stop using the stairs and sit for longer. Moving less can make walking harder over time, so ask the doctor or physiotherapist what is safe to keep doing.", "Then ask which one task frightens them most. Having someone close by for that task can help them carry on with it."] },
       { heading: "What to leave to someone else", bullets: ["Checking for injuries or deciding whether walking is safe: a doctor or nurse", "Exercises, walking aids and transfer methods: a physiotherapist", "Grab bars, rails and changes to the home: an occupational therapist and an installer"] },
       { heading: "Tell us this when you book", bullets: ["When and where the fall happened, and what the doctor said", "What they can do alone now, compared with last month", "The walker, cane or other aid they use, and any transfer instructions", "Whether one person can safely help them stand", "Who to call if they are dizzy, in new pain or fall again"] },
     ],
@@ -546,6 +565,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "My parent is still in hospital after a fall. Where do I start?", a: "Ask the hospital team what help is needed at home and whether publicly funded home care has been ordered. Then use our page on home care after hospital discharge to choose the right booking." },
       { q: "How many hours should we book?", a: "Start with the riskiest task. A morning visit of two hours can cover a shower, dressing and breakfast, for $80 before any applicable tax. Cut back when the person is steady again and the doctor agrees." },
       { q: "Can a PSW teach strength or balance exercises?", a: "No. Ask the doctor about physiotherapy or a local falls-prevention program." },
+      { q: "What happens if someone falls during a visit?", a: "If the person may be hurt or cannot get up, the caregiver should call 911 and then the contact you named, and should not lift them. Give a number that will be answered for the whole visit." },
     ],
     cityLinks: MOBILITY,
     related: [L.hospital, L.alone, L.bathing, L.overnight, L.signs, L.cost],
@@ -557,6 +577,13 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     intro: "You can request a personal support worker for overnight hours. A caregiver has to be able to accept those hours, so plan early and keep a backup until someone has.",
     sections: [
       { heading: "Why families ask for overnight help", bullets: ["Someone needs a hand to the bathroom during the night", "A parent with memory loss is up and unsettled after dark", "The first nights after hospital or surgery feel risky", "The family caregiver has not slept properly in weeks"] },
+      { heading: "Keep a log for three nights first", paragraphs: ["Write down the time, what woke the person and what helped. The pattern may show that you need something smaller than a full night."], table: { caption: "A first step to try or ask about, not medical advice.", head: ["What the log shows", "A first step"], rows: [
+          ["Trouble getting to bed, then sleeps well", "Request an evening visit instead of a night"],
+          ["One or two trips to the bathroom", "Ask the doctor about the cause, and about lighting or a commode"],
+          ["Up and walking, unsure what time it is", "Ask for a health assessment, and tell us about any risk of leaving the house before you request"],
+          ["You are awake all night and cannot recover", "Book a daytime rest block while you ask about nights"],
+          ["Pain, breathing trouble or equipment alarms", "Call the clinical team. This is not PSW work"],
+        ] } },
       { heading: "Say exactly what the night involves", bullets: ["Start and end times, and who is there at each end", "Whether you need the caregiver awake all night", "How often the person usually gets up, and what help they need", "Where the caregiver will sit, and which lights and doors matter", "Who to call at 3 a.m."] },
       { heading: "What overnight care costs", paragraphs: ["Overnight hours use the home-care rate of $40/hour in 2-hour increments. An 8-hour night is $320 and a 10-hour night is $400, before any applicable tax. A rush fee may apply to requests marked ASAP. Your total is shown before you submit."] },
       { heading: "The limits", paragraphs: ["This is non-clinical help, not nursing or medical monitoring. It does not guarantee that a fall or wandering will be prevented. If the person needs constant supervision, ask the care team what is safe."] },
@@ -579,8 +606,15 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     intro: "Company is a real need, not a luxury. A companion visit gives an older adult someone to talk to and something to look forward to, with light help along the way.",
     sections: [
       { heading: "What a good visit can look like", bullets: ["Coffee and the newspaper, then making lunch together", "Cards, music, knitting or old photos", "Help with a video call to grandchildren", "Watering plants, folding laundry or sorting a drawer"] },
+      { heading: "Build the visit around one interest", table: { caption: "Tell us the interest and leave what is needed within reach.", head: ["If they enjoy", "A visit might be", "Have ready"], rows: [
+          ["Cooking", "Making a familiar recipe and eating it together", "Ingredients and the recipe"],
+          ["Family stories", "Sorting a box of photos and writing names on the back", "Photos, a pencil and good light"],
+          ["Cards or puzzles", "A game at their pace, with tea halfway", "Large-print cards and a clear table"],
+          ["Quiet", "Sitting together with the paper and few questions", "Nothing. Tell us they prefer silence"],
+        ] } },
       { heading: "Help the visit go well", bullets: ["Share a few topics they love, and any to avoid", "Mention hearing, vision and the best place to sit", "Say if they tire easily or need quiet time", "Tell them the visitor's name and why they are coming"] },
       { heading: "Adding practical help", paragraphs: ["You can combine company with meals, light tidying, medication reminders or personal care in the same visit. The rate does not change. Outings and rides are not automatically part of a companion visit, so call first if that is what you have in mind."] },
+      { heading: "When it may be more than loneliness", paragraphs: ["A low mood that lasts, not eating, giving up things they loved or talk of not wanting to go on should go to a doctor. In a crisis, call or text 9-8-8, or call 911. A companion visit is not treatment or supervision."], source: { label: "9-8-8 Suicide Crisis Helpline", href: "https://988.ca/" } },
     ],
     faqs: [
       { q: "How often should a companion visit?", a: "Once a week is a good start. A regular day gives the person something to look forward to. Add visits if they are enjoying them." },
@@ -618,6 +652,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     sections: [
       { heading: "What common bookings cost", bullets: ["One 2-hour visit: $80", "One 4-hour visit: $160", "Two 2-hour visits a week: $160 a week, about $690 a month", "Five 2-hour visits a week: $400 a week, about $1,730 a month", "An 8-hour overnight request: $320"] },
       { heading: "What can change the total", bullets: ["Applicable tax, shown before you submit", "A rush fee if you mark the request ASAP", "Doctor escort or hospital discharge, which are $50/hour plus HST"] },
+      { heading: "If you need two services in one week", paragraphs: ["Say your father has two 2-hour home visits and a 3-hour specialist appointment with an escort. Home care is 4 hours at $40, or $160 before any applicable tax. The escort is 3 hours at $50, or $150 plus HST. They are booked separately because they are different services."] },
       { heading: "Ways to use fewer hours well", bullets: ["Group small tasks into one visit", "Put the visit at the hardest time of day", "Ask Ontario Health atHome what publicly funded help you qualify for", "Check community programs for meals and company"], source: ONTARIO_HOME_CARE },
     ],
     faqs: [
@@ -625,6 +660,8 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "What do other providers charge?", a: "Rates, minimum visits and extra fees vary. Ask each provider for a written total for the same tasks and hours, including tax, and compare those." },
       { q: "What happens if I cancel?", a: "Cancellations are non-refundable. Check the date, address and hours before you submit." },
       { q: "How are the monthly examples worked out?", a: "They use an average of 4.33 weeks a month at $40/hour, rounded, before any applicable tax." },
+      { q: "How much is 20 hours of home care a week?", a: "At $40/hour, 20 hours is $800 a week before any applicable tax." },
+      { q: "Can I claim home care on my taxes?", a: "We cannot tell you whether a claim will be accepted. Ask the Canada Revenue Agency or a tax professional about your situation, and keep your receipts." },
     ],
     cityLinks: HOME,
     related: [L.pswCost, { to: "/elderly-care-at-home", label: "Sample weekly plans" }, L.insurance, L.private],
@@ -635,6 +672,11 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     h1: "How Much Does a PSW Cost Per Hour in Ontario?",
     intro: "Through PSW Direct, a personal support worker for home care costs $40/hour with a 2-hour minimum. Other providers set their own rates. This page covers what you pay as a client, not what a PSW earns.",
     sections: [
+      { heading: "PSW rates by service", table: { caption: "Rates for new bookings. The booking screen shows your final total.", head: ["Service", "Rate", "What the PSW is there to do"], rows: [
+          ["Home care", "$40/hour in 2-hour increments", "Personal care, meals, company and light care-related tidying"],
+          ["Doctor escort", "$50/hour plus HST", "Go with someone to a medical appointment and back"],
+          ["Hospital discharge", "$50/hour plus HST", "Help someone leave the hospital and settle in at home"],
+        ] } },
       { heading: "The hourly rate includes", bullets: ["The caregiver's time for the agreed non-clinical tasks", "Personal care, companionship, meals and light housekeeping at one rate", "A care sheet that records the visit", "Customer support, 24 hours a day, 7 days a week"] },
       { heading: "The hourly rate does not include", bullets: ["Applicable tax, shown separately", "A rush fee on requests marked ASAP", "Supplies such as gloves, continence products or groceries", "Doctor escort and hospital discharge, at $50/hour plus HST"] },
       { heading: "Work out your week", paragraphs: ["Hours per visit × visits per week × $40 = your weekly cost before any applicable tax. For a month, multiply by 4.33. For example, three 2-hour visits a week is 2 × 3 × $40 = $240 a week, or about $1,040 a month."] },
@@ -647,6 +689,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "Can I set a budget and work backwards?", a: "Yes. Divide your weekly budget by $40 to get the hours, then round down to an even number, because visits are booked in 2-hour increments." },
       { q: "When do I pay?", a: "You pay when you book. The visit is then confirmed once a suitable caregiver accepts it." },
       { q: "I am a PSW. Is this my pay rate?", a: "No, this is the client price. Information about working with PSW Direct is on the caregiver sign-up page." },
+      { q: "Is a PSW cheaper than a nurse?", a: "They do different work, so the price is not the right test. If the need is clinical, a PSW visit does not replace a nurse." },
     ],
     cityLinks: PSW,
     related: [L.cost, L.psw, L.overnight, L.private, L.insurance],
@@ -698,9 +741,17 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { heading: "What palliative care means", paragraphs: ["Palliative care is for people with a serious, life-limiting illness and for their families. It aims to relieve suffering and improve quality of life. It is not only for the last days: it can be given at any stage, often alongside treatment for the illness itself."], source: ONTARIO_PALLIATIVE },
       { heading: "Who to call first", bullets: ["The family doctor, nurse practitioner or specialist who already knows the illness", "Ontario Health atHome, 1-833-515-1234, which coordinates care at home and can refer to a residential hospice", "The hospital team, if the person is in hospital now. Ask before discharge what will be in place at home"], paragraphs: ["You can call Ontario Health atHome yourself. A referral can come from the patient, a family member or a friend, with the patient's consent."], source: OHAH_REFERRAL },
       { heading: "What a palliative team can bring to the home", bullets: ["Doctors, nurse practitioners and nurses who manage pain and other symptoms", "Personal support arranged through the care plan", "Help from pharmacy, physiotherapy and social services", "Emotional, spiritual and bereavement support for the family"], source: { label: "Ontario Health atHome: palliative care", href: "https://www.ontariohealthathome.ca/home-care/palliative-care/" } },
+      { heading: "Questions to ask the care team", bullets: ["Which changes should we expect, and which ones should we call about?", "Who can give medication when a nurse is not here?", "How much help with washing and turning can we get through the public plan?", "Who do we phone at night and on weekends?", "What are the options if being at home stops working?"] },
       { heading: "What it costs", paragraphs: ["The Ontario government says patients do not pay for medically necessary palliative care services at home, in a hospice or in hospital. Ask your care coordinator what is included in your plan and what is not."], source: ONTARIO_PALLIATIVE },
       { heading: "Support for the family caregiver", paragraphs: ["The Ontario Caregiver Helpline is open 24 hours a day, 7 days a week at 1-833-416-2273. Your care coordinator can also tell you about respite, visiting volunteers and hospice day programs near you."], source: ONTARIO_PALLIATIVE },
-      { heading: "Where PSW Direct fits, and where it does not", paragraphs: ["PSW Direct arranges private, non-clinical home-care visits, such as help with washing, meals, light tidying and company. We do not provide nursing, pain or symptom management, medication administration, hospice services or end-of-life care.", "If a palliative team is already involved, ask them first what help is missing. Then call us before you request a visit, so we can talk about whether ordinary home care is suitable. It never replaces the palliative team."] },
+      { heading: "Where PSW Direct fits, and where it does not", paragraphs: ["PSW Direct arranges private, non-clinical home-care visits, such as help with washing, meals, light tidying and company. We do not provide nursing, pain or symptom management, medication administration, hospice services or end-of-life care. The table shows who does what.", "If a palliative team is already involved, ask them first what help is missing. Then call us before you request a visit, so we can talk about whether ordinary home care is suitable. It never replaces the palliative team."],
+        table: { caption: "A home-care visit is not part of a palliative care plan.", head: ["Need", "Palliative care team", "PSW Direct home-care visit"], rows: [
+          ["Pain and other symptoms", "Assesses and treats them", "Does not assess or treat. Tells the family contact what was noticed"],
+          ["Medication", "Prescribes it and arranges who gives it", "A reminder only, for medication the person takes themselves"],
+          ["Wounds, catheters and pumps", "Nursing care", "Not provided"],
+          ["Washing, meals and tidying", "Personal support may be in the care plan. Ask before you pay privately", "Everyday help, only if the team says it is suitable"],
+          ["Emotional and bereavement support", "Counselling and spiritual care", "Company only, not counselling"],
+        ] } },
     ],
     faqs: [
       { q: "Does PSW Direct provide palliative care?", a: "No. We arrange non-clinical home-care visits. Palliative care is provided by doctors, nurses and other professionals, and is arranged through a health care provider or Ontario Health atHome." },

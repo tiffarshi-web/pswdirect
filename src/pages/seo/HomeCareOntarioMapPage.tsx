@@ -208,7 +208,7 @@ const HomeCareOntarioMapPage = () => (
           <Link to="/ontario-home-care-services" className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all text-center group">
             <Stethoscope className="w-8 h-8 text-primary mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-2 group-hover:text-primary transition-colors">Doctor Escort</h3>
-            <p className="text-sm text-muted-foreground">Safe transportation and accompaniment to medical appointments.</p>
+            <p className="text-sm text-muted-foreground">Someone to go with your loved one to a medical appointment. Transportation only when selected and confirmed.</p>
           </Link>
           <Link to="/ontario-home-care-services" className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all text-center group">
             <Shield className="w-8 h-8 text-primary mx-auto mb-3" />

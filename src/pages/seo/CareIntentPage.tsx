@@ -62,6 +62,16 @@ export default function CareIntentPage({ slug }: { slug: string }) {
           {config.sections.map(section => <section key={section.heading}>
             <h2 className="text-2xl font-semibold mb-4">{section.heading}</h2>
             {section.paragraphs?.map(text => <p key={text} className="text-muted-foreground mb-3">{text}</p>)}
+            {section.table && <div className="overflow-x-auto rounded-md border border-border mb-4">
+              <table className={`w-full text-left text-sm ${section.table.head.length > 2 ? "min-w-[34rem]" : ""}`}>
+                <caption className="caption-bottom px-4 py-3 text-left text-muted-foreground">{section.table.caption}</caption>
+                <thead className="bg-muted"><tr>{section.table.head.map(cell => <th key={cell} scope="col" className="px-4 py-3 font-semibold">{cell}</th>)}</tr></thead>
+                <tbody className="divide-y divide-border">{section.table.rows.map(([first, ...rest]) => <tr key={first}>
+                  <th scope="row" className="px-4 py-3 align-top font-medium">{first}</th>
+                  {rest.map((cell, i) => <td key={i} className="px-4 py-3 align-top text-muted-foreground">{cell}</td>)}
+                </tr>)}</tbody>
+              </table>
+            </div>}
             {section.bullets && <ul className="list-disc pl-5 space-y-2 text-muted-foreground">{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}
             {section.source && <p className="text-sm mt-3"><a href={section.source.href} target="_blank" rel="noopener" className="text-primary hover:underline">{section.source.label}</a></p>}
           </section>)}

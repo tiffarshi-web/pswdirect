@@ -247,7 +247,7 @@ const AppRoutes = () => (
       <Route path="/caregiver-near-me" element={<CareIntentPage slug="caregiver-near-me" />} />
       
       {/* SEO City Landing Pages */}
-      {seoRoutes.map(({ slug, city }) => (
+      {seoRoutes.filter(({ slug }) => !isRedirectedSlug(slug)).map(({ slug, city }) => (
         <Route key={slug} path={`/${slug}`} element={<SEOCityLandingPage city={city} slug={slug} />} />
       ))}
       
@@ -445,7 +445,7 @@ const AppRoutes = () => (
       ))}
 
       {/* City + Near Me Combo Pages */}
-      {cityNearMeRoutes.map(({ slug, city, variant }) => (
+      {cityNearMeRoutes.filter(({ slug }) => !isRedirectedSlug(slug)).map(({ slug, city, variant }) => (
         <Route key={slug} path={`/${slug}`} element={<CityNearMePage city={city} slug={slug} variant={variant} />} />
       ))}
 

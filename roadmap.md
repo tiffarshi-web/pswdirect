@@ -60,3 +60,10 @@
 - [x] Orders, caregiver matching, alerts and address retries start from the pick-up for transport; guest doctor escorts save the clinic as drop-off; edits after reaching payment create a fresh unpaid order (server parts not deployed)
 - [blocked] Owner: sign-out distance is measured from the pick-up, so hospital discharges ending at home go to office review; needs a live database rule change
 - [blocked] Real tests after publishing: request reaching the office log, a hospital order alerting caregivers near the hospital, a paid order
+
+## SEO search-intent pages, second pass (Dec 31 2026, unpublished)
+- [x] Useful sections from draft commit f26ce34c ported onto the live pages; no live address choice changed
+- [x] Four Search Console duplicates redirect to their open page; sitemap rebuilt (20,532 URLs, +39 language pages from new caregiver evidence within 50 km)
+- [x] Unconfirmed driving, errand and prescription-pickup claims removed from escort, transport and discharge pages
+- [blocked] Owner: redirect the remaining addresses of the same four duplicate families (psw-{city}, psw-{city}-near-me, caregiver-{city}-near-me, transportation-assistance-{city})?
+- [blocked] Owner: retire or align the separate backend sitemap, which still lists hidden and redirected addresses

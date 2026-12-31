@@ -134,9 +134,9 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
   "islamabad-community-doctor-escort-ontario": {
     slug: "islamabad-community-doctor-escort-ontario",
     title: "Urdu-Speaking Doctor Escort in Ontario | Appointment Support | PSW Direct",
-    description: "An Urdu-speaking caregiver to accompany your parent to Ontario medical appointments — door-to-door support, note-taking and safe return home. From $50/hr, no contracts.",
+    description: "An Urdu-speaking caregiver to go with your parent to an Ontario medical appointment and back. $50/hour plus HST. Transportation and language match are confirmed when you book.",
     headline: "Urdu-Speaking Doctor Appointment Escorts in Ontario",
-    subheadline: "A vetted caregiver picks your parent up, stays through the appointment, writes down what the doctor said, and brings them safely home — in Urdu or Punjabi, anywhere in Ontario.",
+    subheadline: "Ask for a vetted caregiver who speaks Urdu or Punjabi to go with your parent, wait through the appointment and return home with them. A language match is a preference and is confirmed when a caregiver accepts.",
     breadcrumbTrail: [
       { name: "Islamabad Community Care", url: "/islamabad-community-care-ontario" },
       { name: "Doctor Escort", url: "/islamabad-community-doctor-escort-ontario" },
@@ -146,7 +146,7 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
         heading="Never Send a Parent to an Appointment Alone Again"
         body={[
           "Medical appointments are where language gaps do the most damage. A specialist speaks quickly, changes a medication, mentions a follow-up test — and an elder who nods politely walks out unsure what any of it meant. Our escorts accompany your parent from their front door to the clinic and back, keep the conversation clear, and write down instructions, prescriptions and follow-up dates for the family.",
-          "Escorts cover family doctor visits, specialist consultations, dialysis, chemotherapy, cataract and day-surgery appointments, imaging, blood work and physiotherapy across Ontario. The caregiver waits during the appointment, helps with mobility and washrooms, and can pick up prescriptions on the way home when the family asks.",
+          "Escorts cover family doctor visits, specialist consultations, dialysis, chemotherapy, cataract and day-surgery appointments, imaging, blood work and physiotherapy across Ontario. The caregiver waits during the appointment, and helps with mobility and washrooms.",
           "Doctor escort is $50/hour plus HST. Appointment accompaniment is non-clinical: the PSW provides companionship and practical support but does not interpret medical advice or record a clinical summary. Service is provided in Ontario, Canada only.",
         ]}
         related={[
@@ -158,7 +158,7 @@ const islamabadCommunityPages: Record<string, HighConvertPageConfig> = {
     ),
     faqs: [
       { question: "Does the caregiver stay during the appointment?", answer: "Yes. The escort stays with your parent throughout the visit, helps them communicate, and records the doctor's instructions for the family." },
-      { question: "Do escorts provide the transportation?", answer: "Escort shifts are booked door-to-door and the caregiver accompanies your parent for the full trip. Transportation arrangements are confirmed when you book." },
+      { question: "Do escorts provide the transportation?", answer: "Only when transportation is selected and confirmed for your booking. Otherwise, arrange the ride yourself and the caregiver travels with your parent." },
       { question: "What does a doctor escort cost?", answer: "Doctor escort is $50/hour plus HST in Ontario, with no contract." },
       { question: "Can the escort speak Urdu with the doctor's office?", answer: "Yes. The caregiver speaks Urdu or Punjabi with your parent and English with clinic staff, so nothing is lost between them." },
     ],

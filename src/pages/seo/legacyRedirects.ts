@@ -106,6 +106,13 @@ for (const city of ONTARIO_CUSTOMER_CITIES) {
 addRedirect("home-care-st.thomas", "home-care-st-thomas");
 addRedirect("home-care-st.-thomas", "home-care-st-thomas");
 
+// Search Console "Excluded by noindex" examples, Dec 2026: noindex copies of an open page.
+// Listed one by one on purpose; the rest of each family keeps its current behaviour.
+addRedirect("transportation-assistance-oshawa", "doctor-escort-oshawa");
+addRedirect("psw-bowmanville-near-me", "home-care-bowmanville");
+addRedirect("caregiver-burlington-near-me", "home-care-burlington");
+addRedirect("psw-pembroke", "home-care-pembroke");
+
 /** Slug -> canonical slug (both without a leading slash). */
 export const SEO_REDIRECTS: ReadonlyMap<string, string> = redirects;
 

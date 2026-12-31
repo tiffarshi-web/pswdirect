@@ -104,6 +104,8 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     pricing: ["Home support is $40/hour, booked in 2-hour increments. Any applicable taxes and your total are shown before you submit a booking."],
     trustSignals: [],
     faqs: [
+      { q: "Should we arrange help before the operation?", a: "Prepare the details before surgery: the likely discharge day, stairs, bathroom setup and who can stay the first night. Submit the request when the date is firm, because cancellations are non-refundable." },
+      { q: "Which tasks are usually hardest in the first week?", a: "It depends on the operation. Bending, reaching, carrying and showering are common problems. Ask the surgical team what is not allowed, then request help with exactly those tasks." },
       { q: "Can a PSW change wounds or manage post-surgery medication?", a: "No. Wound care, medication management and other clinical procedures are outside this non-clinical service. Arrange these with the appropriate regulated professional." },
       { q: "How soon can help begin after discharge?", a: "Request your preferred date and hours. Address coverage and a suitable caregiver accepting the request must be confirmed during booking; same-day, overnight or continuous visits are not guaranteed." },
       { q: "Does home support include hospital pickup?", a: "No. Choose Home Care for daily help once at home. Hospital pickup and transport are a separate Hospital Discharge service, with its own price shown when booking." },
@@ -136,6 +138,8 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     pricing: ["Dementia-related daily home support is $40/hour, booked in 2-hour increments. Any applicable taxes and your total are shown before you submit a booking."],
     trustSignals: [],
     faqs: [
+      { q: "How can we make a new caregiver's first visit easier?", a: "Keep it short and familiar. Ask someone the person trusts to make the introduction, start with an ordinary activity such as tea or folding laundry, and leave personal care for a later visit if you can. Write down the words the person uses for the bathroom, for pain and for wanting to be left alone." },
+      { q: "What time of day should we request?", a: "Choose a time when help is needed and the person is usually calm. If late afternoon is unsettled, a visit that starts earlier gives everyone time to get used to each other first." },
       { q: "Are all caregivers dementia specialists?", a: "No specialist-training claim is made. Describe your loved one's needs so the individual caregiver's suitability can be considered before acceptance." },
       { q: "Can I request respite while I am away?", a: "You can request a planned home-care visit for daily tasks and companionship. Agree on the routine, contacts and handover, and wait for caregiver acceptance before relying on the visit." },
       { q: "Is dementia care available 24 hours a day?", a: "Customer support is available 24 hours a day, 7 days a week. This does not mean 24-hour dementia care, continuous supervision or a guaranteed care schedule." },
@@ -225,6 +229,8 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     pricing: ["Respite home-care visits are $40/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking. Doctor escort and hospital pickup are separate services."],
     trustSignals: [],
     faqs: [
+      { q: "How long should a respite visit be?", a: "Long enough for the thing you need to do. A 2-hour visit suits an appointment close to home. Four hours is more realistic for sleep, work or seeing a friend, because the first part goes to the handover." },
+      { q: "I feel guilty leaving. What can help?", a: "Try one visit while you stay in another room, then a short trip out, before you plan a longer break. Tell the person who is coming and when you will be back." },
       { q: "Can I stay home while the caregiver helps?", a: "Yes, you can request help while resting at home or attending to other responsibilities. Explain who will be present, the agreed tasks and the handover; suitability and acceptance still need confirmation." },
       { q: "What should a family handover include?", a: "Share the routine, communication preferences, supplies, equipment and care-team instructions. Name a reachable contact and who resumes care afterwards. Wait for confirmed caregiver acceptance before relying on replacement care." },
       { q: "Can respite support someone living with dementia?", a: "You can request familiar daily tasks and companionship and explain individual needs. The caregiver's suitability must be confirmed; specialist training, clinical supervision and continuous dementia coverage are not promised." },
@@ -280,7 +286,7 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     faqs: [
       { q: "How quickly can care start after discharge?", a: "Most families schedule the first shift to begin at the hospital or on the ride home. Same-day starts are not guaranteed; coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts." },
       { q: "Do you work with the hospital discharge team?", a: "Yes. Families frequently share discharge summaries with the PSW so care instructions are followed from hour one." },
-      { q: "Can PSWs pick up prescriptions?", a: "Yes — errands including pharmacy pickup are included where the family authorizes them." },
+      { q: "Can PSWs pick up prescriptions?", a: "Do not plan on it. Arrange for family or the pharmacy to deliver prescriptions, and call us before booking if that is a problem." },
       { q: "Do you support publicly funded home care?", a: "Yes. Ontario Health atHome nursing and therapy hours frequently coexist with private PSW hours; we coordinate around scheduled visits." },
       { q: "What if the client needs to be readmitted?", a: "The PSW notifies the family, and upcoming bookings can be paused or cancelled under the cancellation terms shown at booking." },
       { q: "Can discharge care continue as long-term home care?", a: "Yes. Many families begin with discharge care and transition seamlessly to ongoing daily or weekly support once recovery stabilizes." },
@@ -315,7 +321,6 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
       "Accompaniment into the clinic waiting room",
       "Note-taking during the appointment where the client consents",
       "Help clarifying medication and follow-up instructions",
-      "Pharmacy pickup on the way home if required",
       "Safe return home and settled into their routine",
       "Written update to the family via the app",
     ],
@@ -330,7 +335,6 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
       { q: "Does the PSW drive the client?", a: "PSW Direct's core service is escort — the PSW accompanies the client. Some cities have paired transport options with specific driver-caregivers; check the booking screen for local availability." },
       { q: "Can the PSW go into the exam room?", a: "Only if the client agrees. Most clients want the PSW present for note-taking; some prefer the PSW to wait in the waiting room." },
       { q: "Do you support hospital-based appointments?", a: "Yes. Escort to clinics at UHN, Sunnybrook, Toronto General, Hamilton Health Sciences, London Health Sciences, and other major Ontario hospitals is a common booking." },
-      { q: "Can escorts help with pharmacy pickup?", a: "Yes — on the way home, with family authorization." },
       { q: "How far in advance should I book?", a: "24–48 hours' notice is recommended. Short-notice requests can be submitted but are not guaranteed." },
     ],
   },

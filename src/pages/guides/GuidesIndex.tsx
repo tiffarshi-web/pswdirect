@@ -29,6 +29,12 @@ const guides = [
     title: "PSW vs Nurse: What's the Difference?",
     description: "Understand the roles, training, and scope of practice that separate PSWs from registered nurses.",
   },
+  {
+    slug: "palliative-care-at-home",
+    path: "/palliative-care-at-home",
+    title: "Palliative Care at Home in Ontario",
+    description: "Who provides palliative care, who to call first, and how it differs from non-medical home help. PSW Direct does not provide palliative care.",
+  },
 ];
 
 const GuidesIndex = () => (
@@ -65,7 +71,7 @@ const GuidesIndex = () => (
           {guides.map((g) => (
             <Link
               key={g.slug}
-              to={`/guides/${g.slug}`}
+              to={g.path ?? `/guides/${g.slug}`}
               className="block bg-card rounded-xl p-6 shadow-card border border-border hover:border-primary/40 transition-colors group"
             >
               <div className="flex items-start justify-between gap-4">

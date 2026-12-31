@@ -78,6 +78,7 @@ const PSWWorkerCityPage = ({ city, slug }: Props) => {
   // Related city pages for internal linking
   const relatedPages = [
     { label: `Home Care in ${city}`, path: `/home-care-${citySlug}` },
+    { label: "What a personal support worker does at home", path: "/personal-support-worker" },
     { label: "How a PSW near you is matched", path: "/psw-near-me" },
     { label: "PSW or nurse: which do you need?", path: "/guides/psw-vs-nurse-difference" },
     { label: "What the hourly rate includes", path: "/psw-hourly-rate" },

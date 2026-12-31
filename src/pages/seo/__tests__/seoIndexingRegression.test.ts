@@ -56,7 +56,7 @@ const registrySlugs = (): Set<string> => {
   const push = (rows: Array<{ slug: string } | string>) =>
     rows.forEach((r) => all.add(typeof r === "string" ? r : r.slug));
 
-  push(seoRoutes);
+  push(seoRoutes.filter((r) => !isRedirectedSlug(r.slug)));
   push(homeCareCityRoutes);
   push(APPROVED_HOME_CARE_CITIES);
   push(ONTARIO_HUBS);
@@ -72,7 +72,7 @@ const registrySlugs = (): Set<string> => {
   push(privateHomeCareCityRoutes.filter((r) => !isRedirectedSlug(r.slug)));
   push(pswWorkerCityRoutes);
   push(caregiverCityRoutes);
-  push(cityNearMeRoutes);
+  push(cityNearMeRoutes.filter((r) => !isRedirectedSlug(r.slug)));
   push(expandedCityServiceRoutes.filter((r) => !isRedirectedSlug(r.slug)));
   push(Object.keys(CARE_INTENT_PAGES));
   push(["urgent-caregiver-services", "home-care-services"]);
