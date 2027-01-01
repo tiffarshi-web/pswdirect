@@ -137,7 +137,7 @@ const PSWProfileSEO = () => {
         "@id": serviceId,
         name: "Personal Support Worker Services",
         serviceType: "Personal Support Worker Services",
-        description: `Home care, companionship, mobility support, elderly caregiver services, and doctor escort in ${city}${nearbyCities.length > 0 ? ` and nearby ${nearbyCities.slice(0, 3).join(", ")}` : ""}`,
+        description: `Home care, companionship, mobility support, and elderly caregiver services in ${city}${nearbyCities.length > 0 ? ` and nearby ${nearbyCities.slice(0, 3).join(", ")}` : ""}`,
         provider: { "@id": personId },
         areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
         offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", price: "40", priceCurrency: "CAD", unitText: "per hour" } },
@@ -148,7 +148,7 @@ const PSWProfileSEO = () => {
         name: "PSW Direct",
         url: SITE_URL,
         telephone: "+1-249-288-4787",
-        priceRange: "$40-$50",
+        priceRange: "$40/hour",
         areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
         address: { "@type": "PostalAddress", addressRegion: "Ontario", addressCountry: "CA" },
       },
@@ -163,8 +163,7 @@ const PSWProfileSEO = () => {
     { icon: Heart, label: "Personal Care Assistance", desc: "Bathing, grooming, dressing, and daily hygiene support" },
     { icon: Users, label: "Senior Companionship", desc: "Social engagement, emotional support, and supervision" },
     { icon: Shield, label: "Mobility Support", desc: "Transfers, walking assistance, and fall prevention" },
-    { icon: Stethoscope, label: "Doctor Escort", desc: "Accompaniment to medical appointments and specialist visits" },
-    { icon: Home, label: "Hospital Discharge Support", desc: "Safe transition from hospital to home with recovery assistance" },
+    { icon: Home, label: "Help After a Hospital Stay", desc: "Non-medical help at home with washing, dressing and meals" },
   ];
 
   return (
@@ -322,10 +321,6 @@ const PSWProfileSEO = () => {
               <div>
                 <p className="text-primary text-3xl font-bold">$40</p>
                 <p className="text-muted-foreground text-sm">Home Care / hr</p>
-              </div>
-              <div>
-                <p className="text-primary text-3xl font-bold">$50</p>
-                <p className="text-muted-foreground text-sm">Doctor Escort / hr</p>
               </div>
             </div>
           </div>

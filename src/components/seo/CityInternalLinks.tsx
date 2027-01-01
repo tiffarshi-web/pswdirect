@@ -24,8 +24,8 @@ const FALLBACK_NEARBY = SEO_CITIES.slice(0, 12).map((c) => c.label);
 
 const SERVICES = [
   { label: "Home Care", to: "/home-care-services" },
-  { label: "Doctor Escort", to: "/doctor-escort-service" },
-  { label: "Hospital Discharge", to: "/hospital-discharge-care" },
+  { label: "Doctor Escort: Ask the Office", to: "/doctor-escort-service" },
+  { label: "Hospital Discharge: Ask the Office", to: "/hospital-discharge-care" },
 ];
 
 const POPULAR = [

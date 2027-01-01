@@ -77,7 +77,7 @@ export default function HomeCareOntarioLandingPage() {
           <ol className="list-decimal pl-5 space-y-4 text-muted-foreground"><li>Share the Ontario address, desired date and hours, daily care needs, language preferences and access instructions.</li><li>Review the service and price before submitting your request. A nearby directory listing is not a promise of an available caregiver.</li><li>Check that your request has been accepted before making arrangements that depend on the visit. Care reports document the completed visit.</li></ol>
           <h2 className="text-2xl font-semibold mt-8 mb-4">Confirm care at your address</h2>
           <p className="text-muted-foreground mb-5">Ontario bookings are open, but that does not mean every Ontario address is served. Call with your location and care needs, or enter your address in the booking form. Caregiver suitability, travel and scheduling must be assessed for your request.</p>
-          <p className="text-muted-foreground mb-5">Doctor escort and hospital discharge support start at ${seoStartingRate("doctor-escort")}/hour. These are separate services; an escort is not emergency medical transport.</p>
+          <p className="text-muted-foreground mb-5">Doctor escort and hospital discharge help are separate from a home-care visit. Call the office to confirm whether they are currently available. Neither is emergency medical transport.</p>
           <div className="flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/">Request home care</Link></Button><SeoCallCta /></div>
           <p className="text-sm text-muted-foreground mt-3">Contact our support team 24 hours a day, 7 days a week. Care visits remain subject to confirmed address coverage and caregiver acceptance.</p>
         </section>

@@ -72,7 +72,7 @@ const HomeCareOntarioMapPage = () => (
           description: "Home care services across Ontario",
           url: SITE_URL,
           telephone: BUSINESS_CONTACT.phoneInternational,
-          priceRange: "$40-$50",
+          priceRange: "$40/hour",
           areaServed: SEO_CITIES.map((c) => ({
             "@type": "City",
             name: c.label,
@@ -205,15 +205,15 @@ const HomeCareOntarioMapPage = () => (
             <h3 className="font-bold text-foreground mb-2 group-hover:text-primary transition-colors">Home Care</h3>
             <p className="text-sm text-muted-foreground">Daily living assistance, personal care, and companionship across Ontario.</p>
           </Link>
-          <Link to="/ontario-home-care-services" className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all text-center group">
+          <Link to="/doctor-escort-service" className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all text-center group">
             <Stethoscope className="w-8 h-8 text-primary mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-2 group-hover:text-primary transition-colors">Doctor Escort</h3>
-            <p className="text-sm text-muted-foreground">Someone to go with your loved one to a medical appointment. Transportation only when selected and confirmed.</p>
+            <p className="text-sm text-muted-foreground">Someone to go with your loved one to a medical appointment. Call the office to confirm current availability.</p>
           </Link>
-          <Link to="/ontario-home-care-services" className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all text-center group">
+          <Link to="/hospital-discharge-care" className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all text-center group">
             <Shield className="w-8 h-8 text-primary mx-auto mb-3" />
             <h3 className="font-bold text-foreground mb-2 group-hover:text-primary transition-colors">Hospital Discharge</h3>
-            <p className="text-sm text-muted-foreground">Post-hospital support to ensure a safe transition back home.</p>
+            <p className="text-sm text-muted-foreground">Help on the day someone leaves hospital. Call the office to confirm current availability.</p>
           </Link>
         </div>
       </section>

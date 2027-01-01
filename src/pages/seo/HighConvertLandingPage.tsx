@@ -24,6 +24,7 @@ import {
 import { SEO_CITIES, cityToSlug } from "@/lib/seoCityData";
 import { isSitemapEligiblePath } from "@/lib/seoEligibilityManifest";
 import CareNeedLinks from "@/components/seo/CareNeedLinks";
+import { OFFICE_CONFIRM_NOTE } from "@/lib/officeConfirmedServices";
 
 /** Static fallback neighborhoods/regions when no nearby cities are mapped */
 const STATIC_NEARBY_FALLBACK = [
@@ -39,7 +40,7 @@ const buildLocalIntro = (city: string, nearby: string[]): string => {
     nearby.length > 0
       ? `We also accept requests from nearby communities; exact-address coverage is checked for each request.`
       : `Whether you live in central ${city} or one of its surrounding neighbourhoods, you can request a vetted personal support worker; timing is confirmed when a caregiver accepts.`;
-  return `${variation} Every personal support worker (PSW) on our platform is credential-verified, police-checked, and reviewed before being approved on the platform. ${nearbyPhrase} From a few hours of companionship to non-clinical dementia-related daily support, you submit a request; exact-address coverage and care suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Overnight or extended shifts can be requested; each is confirmed separately and continuous coverage is not guaranteed. Home care is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit, and customer support is available 24/7.`;
+  return `${variation} Every personal support worker (PSW) on our platform is credential-verified, police-checked, and reviewed before being approved on the platform. ${nearbyPhrase} From a few hours of companionship to non-clinical dementia-related daily support, you submit a request; exact-address coverage and care suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Overnight or extended shifts can be requested; neither availability, a caregiver who stays awake nor continuous coverage is guaranteed. Home care is $40/hour in two-hour increments. Your total is shown before you submit, and customer support is available 24/7.`;
 };
 
 export interface HighConvertPageConfig {
@@ -65,6 +66,8 @@ export interface HighConvertPageConfig {
   cityVariant?: boolean;
   /** Optional rich long-form content rendered below the hero (for non-city pages that need more unique text to avoid soft-404). */
   extraContent?: ReactNode;
+  /** The office must confirm this service: every booking button becomes a call to the office. */
+  officeConfirmed?: boolean;
 }
 
 const defaultFaqs = (city?: string): { question: string; answer: string }[] => {
@@ -88,7 +91,7 @@ const defaultFaqs = (city?: string): { question: string; answer: string }[] => {
     },
     {
       question: `How much does home care cost in ${loc}?`,
-      answer: `Home care is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit.`,
+      answer: `Home care is $40/hour in two-hour increments. Your total is shown before you submit.`,
     },
     {
       question: "Are your PSWs vetted?",
@@ -106,12 +109,12 @@ const services = [
   {
     icon: Stethoscope,
     title: "Doctor Escort",
-    desc: "Non-clinical accompaniment to doctor appointments at $50/hour plus HST. Transportation is included only if selected and confirmed during booking.",
+    desc: "Someone to go with a person to a medical appointment. Not currently offered for online booking; call the office to confirm availability.",
   },
   {
     icon: Users,
     title: "Hospital Discharge",
-    desc: "Non-clinical help settling in after discharge at $50/hour plus HST. Pickup or a ride home is included only if selected and confirmed during booking.",
+    desc: "Help on the day someone leaves hospital. Not currently offered for online booking; call the office to confirm availability.",
   },
 ];
 
@@ -122,6 +125,19 @@ const trustBullets = [
   "Pay hourly — no contracts ever",
 ];
 
+const officeTrustBullets = [
+  "Non-clinical personal support",
+  "Availability confirmed by the office",
+  "Price confirmed before you agree",
+  "No ambulance, nursing or medical transport",
+];
+
+const officeHowItWorks = [
+  { step: "1", title: "Call the Office", desc: "Share the date, addresses and the help the person needs." },
+  { step: "2", title: "Ask What Is Possible", desc: "The office tells you whether this is currently available and what it would cost." },
+  { step: "3", title: "Wait for Confirmation", desc: "Keep another plan in place until a visit has been confirmed." },
+];
+
 const howItWorks = [
   { step: "1", title: "Submit a Request", desc: "Tell us what care you need, when, and your exact address." },
   { step: "2", title: "Coverage Checked", desc: "Exact-address coverage and care suitability are checked." },
@@ -129,7 +145,7 @@ const howItWorks = [
 ];
 
 const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) => {
-  const { city, slug, title, description, headline, subheadline, robots, breadcrumbTrail, faqs: customFaqs, extraContent } = config;
+  const { city, slug, title, description, headline, subheadline, robots, breadcrumbTrail, faqs: customFaqs, extraContent, officeConfirmed } = config;
   const canonicalUrl = `${SITE_URL}/${slug}`;
   const loc = city || "Ontario";
 
@@ -138,7 +154,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
   const variedFaqs = city ? getFaqs(city) : [];
   const faqs = customFaqs || (city ? variedFaqs.concat(defaultFaqs(city).slice(0, 2)).slice(0, 6) : defaultFaqs(city));
   const dynamicServices = city ? getServices(city) : services;
-  const dynamicHowItWorks = city ? getHowItWorks(city) : howItWorks;
+  const dynamicHowItWorks = officeConfirmed ? officeHowItWorks : city ? getHowItWorks(city) : howItWorks;
   const dynamicWhyChoose = city ? getWhyChoose(city) : null;
   const dynamicCta = city ? getCtaCopy(city) : null;
   const localIntro = city ? buildLocalIntro(city, nearbyCities) : null;
@@ -155,6 +171,12 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
     }
     return [];
   })();
+
+  const callButton = (
+    <Button asChild size="lg" className="text-lg px-8 py-6">
+      <a href={BUSINESS_CONTACT.phoneTel}><Phone className="w-5 h-5 mr-2" /> Call {BUSINESS_CONTACT.phone}</a>
+    </Button>
+  );
 
   return (
     <>
@@ -189,8 +211,8 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
             description,
             url: canonicalUrl,
             telephone: BUSINESS_CONTACT.phoneInternational,
-            priceRange: "$40-$50",
-            serviceType: ["Home Care", "Personal Support Worker", "Senior Care", "Doctor Escort", "Hospital Discharge"],
+            priceRange: "$40/hour",
+            serviceType: ["Home Care", "Personal Support Worker", "Senior Care"],
             areaServed: city
               ? [
                   { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
@@ -220,7 +242,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
             description,
             url: canonicalUrl,
             telephone: BUSINESS_CONTACT.phoneInternational,
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             serviceType: "Home Care",
             areaServed: city
               ? { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } }
@@ -244,7 +266,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
             <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Exact-address coverage checked</span>
             <span className="inline-flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5" /> No contracts</span>
             <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Confirmed after caregiver acceptance</span>
-            <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Request care online or by phone</span>
+            <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> {officeConfirmed ? "Call the office to confirm availability" : "Request care online or by phone"}</span>
           </div>
         </div>
 
@@ -271,22 +293,29 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight">{headline}</h1>
           <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">{subheadline}</p>
 
+          {officeConfirmed && <p className="font-semibold text-foreground max-w-2xl mx-auto mb-6">{OFFICE_CONFIRM_NOTE}</p>}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-            <Link to="/">
-              <Button size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">
-                Request Care
+            {officeConfirmed ? (
+              <Button asChild size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">
+                <a href={BUSINESS_CONTACT.phoneTel}><Phone className="w-5 h-5 mr-2" /> Call {BUSINESS_CONTACT.phone}</a>
               </Button>
-            </Link>
-            <Link to="/psw-hourly-rate">
+            ) : (
+              <Link to="/">
+                <Button size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">
+                  Request Care
+                </Button>
+              </Link>
+            )}
+            <Link to={officeConfirmed ? "/home-care-services" : "/psw-hourly-rate"}>
               <Button size="lg" variant="outline" className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 w-full sm:w-auto">
-                See Pricing
+                {officeConfirmed ? "See Home Care Instead" : "See Pricing"}
               </Button>
             </Link>
           </div>
 
           {/* Trust bullets */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
-            {trustBullets.map((b) => (
+            {(officeConfirmed ? officeTrustBullets : trustBullets).map((b) => (
               <div key={b} className="flex items-center gap-2 text-sm text-muted-foreground">
                 <CheckCircle className="w-4 h-4 text-primary shrink-0" />
                 <span>{b}</span>
@@ -321,7 +350,7 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
               Home Care Services{city ? ` in ${city}` : " Across Ontario"}
             </h2>
             <p className="text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
-              Non-clinical, by-request support — from daily personal care to doctor appointment accompaniment. Each visit is confirmed only after a suitable caregiver accepts.
+              Non-clinical help with daily personal care, meals and company at home. Each visit is confirmed only after a suitable caregiver accepts.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {dynamicServices.map(({ icon: Icon, title: t, desc }) => (
@@ -360,13 +389,13 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
         {/* Mid-page CTA */}
         <section className="px-4 py-10 bg-primary/5">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">{dynamicCta?.heading || "Request Care Online"}</h2>
-            <p className="text-muted-foreground mb-6">{dynamicCta?.body || "Tell us what you need and we check address coverage and suitability; your visit is confirmed only after a suitable caregiver accepts."}</p>
-            <Link to="/">
+            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">{officeConfirmed ? "Ask the Office First" : dynamicCta?.heading || "Request Care Online"}</h2>
+            <p className="text-muted-foreground mb-6">{officeConfirmed ? OFFICE_CONFIRM_NOTE : dynamicCta?.body || "Tell us what you need and we check address coverage and suitability; your visit is confirmed only after a suitable caregiver accepts."}</p>
+            {officeConfirmed ? callButton : <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">
                 Book Care Now <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-            </Link>
+            </Link>}
           </div>
         </section>
 
@@ -480,16 +509,16 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
         <section className="px-4 py-12 md:py-16 bg-secondary text-secondary-foreground">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
-              Ready to Request Home Care{city ? ` in ${city}` : ""}?
+              {officeConfirmed ? "Questions About This Service?" : `Ready to Request Home Care${city ? ` in ${city}` : ""}?`}
             </h2>
             <p className="opacity-80 mb-8 max-w-xl mx-auto">
-              Submit a request online or by phone; the visit is confirmed only after a suitable caregiver accepts. Customer support is available 24/7.
+              {officeConfirmed ? "Customer support is available 24/7 by phone. Do not rely on a visit until it has been confirmed." : "Submit a request online or by phone; the visit is confirmed only after a suitable caregiver accepts. Customer support is available 24/7."}
             </p>
-            <Link to="/">
+            {officeConfirmed ? callButton : <Link to="/">
               <Button size="lg" className="text-lg px-8 py-6">
                 Request a PSW Now <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-            </Link>
+            </Link>}
           </div>
         </section>
 
@@ -520,18 +549,20 @@ const HighConvertLandingPage = ({ config }: { config: HighConvertPageConfig }) =
 
         {/* Sticky CTA — mobile full-width, desktop compact bottom-right */}
         <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background/95 backdrop-blur-sm border-t border-border p-3">
-          <Link to="/" className="block">
+          {officeConfirmed ? <Button asChild className="w-full py-5 text-base font-semibold">
+            <a href={BUSINESS_CONTACT.phoneTel}><Phone className="w-4 h-4 mr-2" /> Call {BUSINESS_CONTACT.phone}</a>
+          </Button> : <Link to="/" className="block">
             <Button className="w-full py-5 text-base font-semibold">
               Book Care Now <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
-          </Link>
+          </Link>}
         </div>
         <div className="fixed bottom-6 right-6 z-50 hidden md:block">
-          <Link to="/">
+          {officeConfirmed ? callButton : <Link to="/">
             <Button size="lg" className="shadow-lg text-base px-6 py-5 rounded-full">
               Book Care Now <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
-          </Link>
+          </Link>}
         </div>
       </div>
     </>

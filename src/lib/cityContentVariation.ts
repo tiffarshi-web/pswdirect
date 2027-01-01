@@ -95,9 +95,9 @@ const allServices: ServiceDef[] = [
     icon: Moon,
     title: "Overnight Home Care",
     descs: [
-      (c) => `Overnight shifts can be requested in ${c} for non-clinical help such as bathroom assistance; each shift is confirmed separately.`,
-      (c) => `Request overnight help in ${c} with repositioning and bathroom trips; each shift is confirmed separately.`,
-      (c) => `Request overnight support in ${c}; a shift is confirmed only when a suitable caregiver accepts, and continuous coverage is not guaranteed.`,
+      (c) => `Overnight shifts can be requested in ${c} for non-clinical help; neither availability nor a caregiver who stays awake is guaranteed.`,
+      (c) => `Request overnight help in ${c} for non-clinical tasks; neither availability nor a caregiver who stays awake is guaranteed.`,
+      (c) => `Request overnight support in ${c}; a shift is confirmed only when a suitable caregiver accepts, and neither awake nor continuous coverage is guaranteed.`,
     ],
   },
   {
@@ -205,7 +205,7 @@ const howVariants: ((city: string) => HowStep[])[] = [
     { step: "3", title: "Caregiver Accepts", desc: `A vetted PSW near ${c} must accept before the visit is confirmed.` },
   ],
   (c) => [
-    { step: "1", title: "Tell Us What You Need", desc: `Describe the care required — meal prep, mobility help, overnight care, or full-day support in ${c}.` },
+    { step: "1", title: "Tell Us What You Need", desc: `Describe the care required — meal prep, mobility help, company or respite in ${c}.` },
     { step: "2", title: "Choose Your Time", desc: `Request the time you need a caregiver in ${c}, in two-hour increments.` },
     { step: "3", title: "Visit Confirmed", desc: `Exact-address coverage and suitability in ${c} are checked; the visit is confirmed only after a suitable caregiver accepts.` },
   ],
@@ -245,7 +245,7 @@ interface FAQ { question: string; answer: string; }
 
 const faqSets: ((city: string) => FAQ[])[] = [
   (c) => [
-    { question: `How much does home care cost in ${c}?`, answer: `Home care in ${c} is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit.` },
+    { question: `How much does home care cost in ${c}?`, answer: `Home care in ${c} is $40/hour in two-hour increments. Your total is shown before you submit.` },
     { question: `What services are available in ${c}?`, answer: `We offer personal care, companionship, meal prep, medication reminders, mobility support, and non-clinical post-hospital help in ${c}. Overnight and extended shifts can be requested; each is confirmed separately.` },
     { question: `Can I book same-day care in ${c}?`, answer: `You can request a preferred time, including same day, but it is not guaranteed. Coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
     { question: `Are your ${c} caregivers verified?`, answer: `Every PSW serving ${c} undergoes police background checks, certification verification, and identity validation before joining our platform.` },
@@ -259,7 +259,7 @@ const faqSets: ((city: string) => FAQ[])[] = [
     { question: `What areas near ${c} do you serve?`, answer: `Requests from ${c} and surrounding communities are accepted; exact-address coverage is checked for each request.` },
   ],
   (c) => [
-    { question: `How is home care priced in ${c}?`, answer: `Home care is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit.` },
+    { question: `How is home care priced in ${c}?`, answer: `Home care is $40/hour in two-hour increments. Your total is shown before you submit.` },
     { question: `Can I book overnight care in ${c}?`, answer: `You can request overnight or extended shifts in ${c} for non-clinical help such as bathroom assistance. Each shift is confirmed separately after a suitable caregiver accepts, and continuous coverage is not guaranteed. In an emergency, call 911.` },
     { question: `What qualifications do your ${c} PSWs have?`, answer: `All caregivers hold valid PSW certification, current police checks, and are verified through our multi-step vetting process.` },
     { question: `Is there a minimum booking in ${c}?`, answer: `Home care visits are booked in two-hour increments. There are no long-term contracts.` },

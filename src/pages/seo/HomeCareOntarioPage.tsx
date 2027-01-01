@@ -86,7 +86,7 @@ const HomeCareOntarioPage = () => {
             description: "Affordable home care across Ontario. Vetted personal support workers for senior care, in-home care, and companionship.",
             url: canonicalUrl,
             telephone: "+1-249-288-4787",
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             serviceType: ["Home Care", "Senior Care", "In-Home Care", "Personal Support Worker", "Private Caregiver"],
             areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
           })}

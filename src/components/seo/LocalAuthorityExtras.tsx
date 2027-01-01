@@ -87,8 +87,8 @@ const LocalAuthorityExtras = ({ city, serviceLabel, service: serviceKey }: Props
               <span>
                 <strong>Veterans Affairs Canada (VAC)</strong> funds in-home
                 personal support for eligible veterans through the Veterans
-                Independence Program (VIP). PSW Direct accepts approved VAC
-                and Blue Cross authorizations.
+                Independence Program (VIP). Contact VAC about your own file and
+                call our office before you book; we cannot confirm coverage.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -104,9 +104,8 @@ const LocalAuthorityExtras = ({ city, serviceLabel, service: serviceKey }: Props
               <span>
                 <strong>Extended health benefits</strong> — Manulife, Sun
                 Life, Green Shield, Canada Life, and similar group plans
-                frequently reimburse a portion of private PSW hours. Coverage
-                varies by plan; we provide detailed invoices to support
-                reimbursement.
+                may or may not cover private PSW hours. Ask your plan before
+                you book; we cannot confirm coverage or repayment.
               </span>
             </li>
             <li className="flex items-start gap-3">

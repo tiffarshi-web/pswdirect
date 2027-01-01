@@ -100,7 +100,7 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
       { title: "Choose Home Care when booking", body: "Select the everyday personal-care, meal, companionship or respite tasks needed. Explain that the person is recovering after surgery, including any movement restrictions." },
       { title: "Confirm before relying on the visit", body: "Review the total and request. Address coverage and caregiver acceptance are confirmed during booking. Arrange other support for any time outside the accepted visit." },
     ],
-    ontarioContext: ["PSWs provide non-clinical daily support, not surgery, nursing, wound care, medication management or rehabilitation. Your regulated care team directs treatment and assesses recovery. No recovery outcome is guaranteed.", "Support after you are already home is booked as Home Care. Hospital Discharge is a separate booking option for hospital pickup and transport home; it is not included in a $40/hour home-care visit."],
+    ontarioContext: ["PSWs do not provide wound treatment or clinical care. They help with everyday tasks; nursing, medication management and rehabilitation stay with the care team. Your regulated care team directs treatment and assesses recovery. No recovery outcome is guaranteed.", "Support after you are already home is booked as Home Care. Hospital pickup and the ride home are not included in a $40/hour home-care visit. Call the office to confirm whether discharge-day help is currently available."],
     pricing: ["Home support is $40/hour, booked in 2-hour increments. Any applicable taxes and your total are shown before you submit a booking."],
     trustSignals: [],
     faqs: [
@@ -108,7 +108,7 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
       { q: "Which tasks are usually hardest in the first week?", a: "It depends on the operation. Bending, reaching, carrying and showering are common problems. Ask the surgical team what is not allowed, then request help with exactly those tasks." },
       { q: "Can a PSW change wounds or manage post-surgery medication?", a: "No. Wound care, medication management and other clinical procedures are outside this non-clinical service. Arrange these with the appropriate regulated professional." },
       { q: "How soon can help begin after discharge?", a: "Request your preferred date and hours. Address coverage and a suitable caregiver accepting the request must be confirmed during booking; same-day, overnight or continuous visits are not guaranteed." },
-      { q: "Does home support include hospital pickup?", a: "No. Choose Home Care for daily help once at home. Hospital pickup and transport are a separate Hospital Discharge service, with its own price shown when booking." },
+      { q: "Does home support include hospital pickup?", a: "No. Choose Home Care for daily help once at home. Hospital pickup is not part of that visit. Call the office to confirm whether discharge-day help is currently available." },
       { q: "What should we share before a visit?", a: "Explain the daily tasks needed, movement restrictions, transfer equipment, dietary instructions and who to contact with concerns. Clinical instructions must come from the care team." },
     ],
     relatedHubs: ["dementia-care-ontario", "respite-care-ontario"],
@@ -188,7 +188,7 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
     pricing: [
       "Personal care visits start at $40/hour with no minimums beyond the platform's shift-length rules and no ongoing contract.",
       "Most families book recurring weekday personal-care visits — often a 1–2 hour morning shift — with additional hours added as needs increase.",
-      "Third-party invoices are available for VAC, Blue Cross, and private long-term care insurance policies.",
+      "Visits are paid for privately. Ask your insurer or benefits program about coverage before you book.",
     ],
     trustSignals: SHARED_TRUST,
     faqs: [
@@ -226,7 +226,7 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
       { title: "Review and confirm before relying on relief", body: "Review the price, applicable taxes and total before submitting. Address coverage, suitability and caregiver acceptance must be confirmed during booking. Agree on arrival and end-of-visit handover." },
     ],
     ontarioContext: ["Respite here is non-clinical personal support, not nursing, wound care, medication management, rehabilitation or clinical supervision. No dementia-specialist qualification, safety guarantee or recovery outcome is promised.", "Tell us about complex transfers, supervision concerns, swallowing instructions or changing needs so suitability can be considered. Clinical assessment remains with regulated professionals. Emergency, same-day, overnight and continuous replacement care are not guaranteed."],
-    pricing: ["Respite home-care visits are $40/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking. Doctor escort and hospital pickup are separate services."],
+    pricing: ["Respite home-care visits are $40/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking. Doctor escort and hospital pickup are not included; call the office to confirm whether they are currently available."],
     trustSignals: [],
     faqs: [
       { q: "How long should a respite visit be?", a: "Long enough for the thing you need to do. A 2-hour visit suits an appointment close to home. Four hours is more realistic for sleep, work or seeing a friend, because the first part goes to the handover." },
@@ -242,101 +242,16 @@ export const ONTARIO_HUBS: OntarioHubConfig[] = [
 
 
 
-  // HOSPITAL DISCHARGE
+  // Rendered by OfficeConfirmedCarePage: the office must confirm these services.
   {
-    slug: "hospital-discharge-ontario",
-    serviceLabel: "Hospital Discharge Care",
-    serviceLower: "hospital discharge care",
-    cityLinkPrefix: "hospital-discharge",
-    title: "Hospital Discharge Care in Ontario | Home Recovery Support | PSW Direct",
-    description: "In-home support for the days after hospital discharge, across Ontario. PSW Direct provides vetted PSWs for non-clinical daily support after discharge. Hospital discharge is $50/hour plus HST.",
-    h1: "Hospital Discharge Care in Ontario",
-    intro:
-      "PSW Direct accepts requests for non-clinical Personal Support Worker visits in the days and weeks after a hospital discharge across Ontario. PSWs help families with daily routines while the clinical team directs recovery; no outcome is guaranteed.",
-    overview: [
-      "Hospital discharge is a fragile window. Clients are physically weaker than they realize, medication lists have often changed, follow-up appointments are booked but confusing, and family caregivers are running on adrenaline. Preventable readmissions in this window are one of the most common — and most avoidable — bad outcomes in the Ontario healthcare system.",
-      "PSW Direct lets families request support for the highest-risk period: the first 48–72 hours at home, the first week, and the two- to three-week ramp back to independence. Ontario Health atHome usually covers publicly funded nursing and therapy where eligible; private PSW hours cover the personal support in between.",
-      "Our PSWs review discharge paperwork with the family, help set up the recovery space, prepare meals aligned with any dietary restrictions, remind clients of medications, keep the client safely mobile, and escort follow-up visits and imaging. If warning signs appear — new pain, unexpected fever, breathing changes — the PSW notifies the family immediately so the client's care team can be contacted.",
-      "Discharge from major Ontario hospitals — including University Health Network, Sunnybrook, St. Michael's, Toronto General, Hamilton General, Juravinski, London Health Sciences, and The Ottawa Hospital — often includes recommendations for supplementary in-home support. PSW Direct is a common way families operationalize those recommendations without waiting weeks for coordination.",
-    ],
-    whoItsFor: [
-      "Clients returning home after a hospital admission or day surgery",
-      "Seniors living alone who cannot yet manage independently",
-      "Families whose primary caregiver is working during recovery",
-      "Post-orthopedic, cardiac, and abdominal-surgery discharges",
-      "Clients discharged with new mobility, medication, or diet restrictions",
-    ],
-    whatsIncluded: [
-      "Ride-home coordination and safe home entry",
-      "Setup of recovery space and safe walking paths",
-      "Bathing, dressing, toileting per discharge restrictions",
-      "Meal preparation aligned with new dietary orders",
-      "Medication reminders per the discharge medication list",
-      "Escort to follow-up appointments and imaging",
-      "Family updates and warning-sign reporting",
-      "Coordination with Ontario Health atHome nursing and therapy visits",
-    ],
-    process: SHARED_PROCESS,
-    ontarioContext: SHARED_ONTARIO_CONTEXT,
-    pricing: [
-      "Discharge bookings start at $40/hour with no contract. Many families book 6–10 hours per day for the first week and reduce as independence returns.",
-      "For clients discharged with VAC, Blue Cross, or private long-term care coverage, itemized invoices for reimbursement are available.",
-    ],
-    trustSignals: SHARED_TRUST,
-    faqs: [
-      { q: "How quickly can care start after discharge?", a: "Most families schedule the first shift to begin at the hospital or on the ride home. Same-day starts are not guaranteed; coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts." },
-      { q: "Do you work with the hospital discharge team?", a: "Yes. Families frequently share discharge summaries with the PSW so care instructions are followed from hour one." },
-      { q: "Can PSWs pick up prescriptions?", a: "Do not plan on it. Arrange for family or the pharmacy to deliver prescriptions, and call us before booking if that is a problem." },
-      { q: "Do you support publicly funded home care?", a: "Yes. Ontario Health atHome nursing and therapy hours frequently coexist with private PSW hours; we coordinate around scheduled visits." },
-      { q: "What if the client needs to be readmitted?", a: "The PSW notifies the family, and upcoming bookings can be paused or cancelled under the cancellation terms shown at booking." },
-      { q: "Can discharge care continue as long-term home care?", a: "Yes. Many families begin with discharge care and transition seamlessly to ongoing daily or weekly support once recovery stabilizes." },
-    ],
+    slug: "hospital-discharge-ontario", serviceLabel: "Hospital Discharge Care", serviceLower: "hospital discharge care", cityLinkPrefix: "hospital-discharge",
+    title: "", description: "", h1: "", intro: "", overview: [], whoItsFor: [], whatsIncluded: [],
+    process: [], ontarioContext: [], pricing: [], trustSignals: [], faqs: [],
   },
-
-  // DOCTOR ESCORT
   {
-    slug: "doctor-escort-ontario",
-    serviceLabel: "Doctor Escort",
-    serviceLower: "doctor escort service",
-    cityLinkPrefix: "doctor-escort",
-    title: "Doctor Escort Services in Ontario | Medical Appointment Transport | PSW Direct",
-    description: "PSW doctor escort services across Ontario. A vetted caregiver rides to appointments, takes notes, and helps loved ones get home safely — from $40/hr.",
-    h1: "Doctor Escort Services in Ontario",
-    intro:
-      "PSW Direct provides doctor and medical-appointment escort services across Ontario. When a family member can't take the day off, our vetted Personal Support Workers accompany the client to the appointment, take notes, help ask questions, and get them home safely.",
-    overview: [
-      "Missing a medical appointment because no one could take the day off is one of the most common — and most consequential — problems in Ontario home care. Follow-up appointments after cardiac events, oncology infusions, dialysis, cataract surgery, and orthopedic follow-ups can't easily be rebooked, and clients who go alone often forget half of what the physician said.",
-      "A PSW escort solves both problems. The caregiver picks the client up at home, helps them into transport, accompanies them into the appointment where the client agrees, takes clear notes on the physician's instructions, and gets them home again — meal, medication, and next steps in place before the family arrives home from work.",
-      "Escort visits are commonly booked for cardiology, oncology, dialysis, ophthalmology, orthopedic, geriatric-medicine, and memory-clinic appointments. Same-gender caregivers and multilingual PSWs are available where families request them, which matters for clients who need translation with a physician or feel more comfortable with a caregiver of a particular language or gender.",
-    ],
-    whoItsFor: [
-      "Seniors with regular specialist appointments",
-      "Clients with cognitive change who cannot recall medical instructions",
-      "Dialysis and oncology infusion appointments",
-      "Cataract, colonoscopy, and other day-procedure follow-ups",
-      "Adults whose family lives out of town or works during clinic hours",
-    ],
-    whatsIncluded: [
-      "Pickup at home and safe entry into transport",
-      "Accompaniment into the clinic waiting room",
-      "Note-taking during the appointment where the client consents",
-      "Help clarifying medication and follow-up instructions",
-      "Safe return home and settled into their routine",
-      "Written update to the family via the app",
-    ],
-    process: SHARED_PROCESS,
-    ontarioContext: SHARED_ONTARIO_CONTEXT,
-    pricing: [
-      "Escort visits are booked hourly and typically run 3–5 hours door to door depending on appointment length and location.",
-      "Transportation itself (taxi, wheel-trans, family car) is arranged separately unless a specific escort transport package is offered on the platform for that route.",
-    ],
-    trustSignals: SHARED_TRUST,
-    faqs: [
-      { q: "Does the PSW drive the client?", a: "PSW Direct's core service is escort — the PSW accompanies the client. Some cities have paired transport options with specific driver-caregivers; check the booking screen for local availability." },
-      { q: "Can the PSW go into the exam room?", a: "Only if the client agrees. Most clients want the PSW present for note-taking; some prefer the PSW to wait in the waiting room." },
-      { q: "Do you support hospital-based appointments?", a: "Yes. Escort to clinics at UHN, Sunnybrook, Toronto General, Hamilton Health Sciences, London Health Sciences, and other major Ontario hospitals is a common booking." },
-      { q: "How far in advance should I book?", a: "24–48 hours' notice is recommended. Short-notice requests can be submitted but are not guaranteed." },
-    ],
+    slug: "doctor-escort-ontario", serviceLabel: "Doctor Escort", serviceLower: "doctor escort", cityLinkPrefix: "doctor-escort",
+    title: "", description: "", h1: "", intro: "", overview: [], whoItsFor: [], whatsIncluded: [],
+    process: [], ontarioContext: [], pricing: [], trustSignals: [], faqs: [],
   },
 ];
 

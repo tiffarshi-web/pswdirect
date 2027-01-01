@@ -62,7 +62,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
     description: `Private home care and personal support worker services in ${city}, Ontario.`,
     url: canonicalUrl,
     telephone: "+1-249-288-4787",
-    priceRange: "$40-$50",
+    priceRange: "$40/hour",
     address: { "@type": "PostalAddress", addressLocality: city, addressRegion: "ON", addressCountry: "CA" },
     areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
   };
@@ -74,7 +74,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
     description: `Affordable home care, in-home caregiver, and personal support worker services in ${city}.`,
     url: canonicalUrl,
     telephone: "+1-249-288-4787",
-    priceRange: "$40-$50",
+    priceRange: "$40/hour",
     serviceType: ["Private Home Care", "In-Home Caregiver", "Personal Support Worker", "Private Home Care", "Home Care Services"],
     areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
   };
@@ -159,8 +159,7 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Our home care services in {city} include companionship, personal hygiene
-                assistance, meal preparation, mobility support, medication reminders, post-hospital
-                recovery care, overnight supervision, and doctor escort services. If you need to
+                assistance, meal preparation, mobility support, medication reminders, and everyday help after a hospital stay. Overnight hours can be requested but are not guaranteed. If you need to
                 hire a PSW in {city}, PSW Direct makes it simple — submit a request; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.
               </p>
             </div>
@@ -241,8 +240,8 @@ const PrivateHomeCareCityPage = ({ city, slug }: Props) => {
                 <p className="text-muted-foreground text-sm">Private Home Care, booked in two-hour increments</p>
               </div>
               <div className="text-center p-6">
-                <p className="text-primary text-3xl font-bold mb-2">$40/hr</p>
-                <p className="text-muted-foreground text-sm">Doctor Escort &amp; Transport Services</p>
+                <p className="text-primary text-3xl font-bold mb-2">Call us</p>
+                <p className="text-muted-foreground text-sm">to confirm whether doctor escort is currently available</p>
               </div>
               <div className="text-center p-6">
                 <p className="text-primary text-3xl font-bold mb-2">No Contract</p>

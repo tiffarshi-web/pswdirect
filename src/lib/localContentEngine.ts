@@ -122,9 +122,9 @@ const TOPIC_SENTENCES: Record<CityTopic, string[]> = {
     "In {city}, families sometimes specifically request a French-speaking PSW so an older parent can receive personal care in their preferred language.",
   ],
   "veterans": [
-    "{city} is home to many veterans, and Veterans Affairs Canada (VAC) reimbursement for personal support and homemaking is one of the more common billing arrangements we see here.",
-    "For {city} veterans with VAC-approved home care hours, we invoice at rates and in formats aligned with the VAC reimbursement process.",
-    "Families supporting veteran parents in {city} often ask about VAC — the paperwork is straightforward, and we provide invoices in the format the reimbursement process expects.",
+    "Veterans in {city} should ask Veterans Affairs Canada (VAC) about their own file before booking. We cannot confirm coverage or repayment.",
+    "If a parent in {city} receives Veterans Affairs Canada (VAC) benefits, get any home-care approval in writing first. VAC decides what is covered.",
+    "Families supporting a veteran in {city} can call our office before booking to ask how payment works. Coverage is decided by Veterans Affairs Canada (VAC).",
   ],
   "government-retirees": [
     "Many {city} clients are retired federal or provincial public servants whose extended-health benefits from the Public Service Health Care Plan or similar programs can reimburse eligible PSW hours.",
@@ -219,7 +219,7 @@ const WC_OPENER: readonly string[] = [
   "{city} home-care bookings on PSW Direct tend to start small — one or two visits — and grow as families see the arrangement working.",
   "A lot of {city} clients come to us after trying an agency and finding the paperwork, minimums, or scheduling constraints frustrating.",
   "For {city} residents, the value of the platform shows up on the second and third booking — the same PSW where possible, no rebilling surprises, and a clear invoice for every visit.",
-  "In {city}, PSW Direct is chosen most often for hospital-discharge support, ongoing help for aging parents, and respite for family caregivers who are running out of energy.",
+  "In {city}, families can request everyday help after a hospital stay, regular help for an aging parent, and respite for family caregivers.",
 ];
 
 const WC_CREDENTIAL: readonly string[] = [
@@ -290,7 +290,7 @@ const AV_TIMING: readonly string[] = [
   "Urgent requests are accepted only when a suitable caregiver is free; same-day care is not guaranteed.",
   "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request.",
   "The booking flow shows real-time availability so families see what's possible before confirming.",
-  "For hospital-discharge bookings, the platform prioritizes matching a PSW in time to be present on the discharge day.",
+  "If help is needed after a hospital stay, request the first home visit for a time when the person is sure to be home.",
   "Recurring schedules can usually begin within a day or two of setting them up.",
 ];
 
@@ -326,7 +326,7 @@ const AU_MODEL: readonly string[] = [
 const AU_FOCUS: readonly string[] = [
   "The focus is safe hospital-to-home transitions, comfortable in-home recovery, and steady day-to-day help for seniors aging at home.",
   "Most bookings fall into three patterns: discharge support, recovery care, and ongoing help for a senior staying in the family home.",
-  "The three most common reasons families in {city} book are hospital discharge, post-surgery recovery, and long-term help for a parent aging in place.",
+  "Families in {city} can ask for help after surgery, after a hospital stay, or for a parent who wants to stay at home.",
   "The operational focus is quiet, consistent visits — not clinical services, not medical management, just reliable personal support.",
   "The goal is a home-care arrangement that feels sustainable — light enough that families can maintain it for months or years if needed.",
 ];
@@ -338,13 +338,13 @@ const AU_FOCUS: readonly string[] = [
 const INLINE_LINKS_BANK: readonly string[] = [
   "Families in {city} who book [Post-Surgery Care](/post-surgery-care-{slug}) often also arrange [Companion Care](/companion-care-{slug}) and [Personal Care](/personal-care-assistance-{slug}) during the first weeks of recovery.",
   "In many {city} households, [Dementia Care](/memory-care-{slug}) works best alongside [Overnight Care](/overnight-home-care) and regular [Personal Care](/personal-care-assistance-{slug}) visits for hygiene and meals.",
-  "For {city} residents leaving hospital, [Hospital Discharge Care](/hospital-discharge-care) is commonly paired with [Post-Surgery Care](/post-surgery-care-{slug}) and short daily [Home Care](/home-care-{slug}) check-ins.",
+  "For {city} residents coming home from hospital, start with [planning home care after a hospital stay](/home-care-after-hospital-discharge) and [Post-Surgery Home Care](/post-surgery-care-{slug}).",
   "A [Stroke Recovery](/stroke-recovery-care-{slug}) plan in {city} typically combines [Mobility Assistance](/mobility-assistance-{slug}), [Personal Care](/personal-care-assistance-{slug}), and periodic [Respite Care](/family-caregiver-relief-{slug}) so the primary family caregiver can rest.",
   "Many {city} clients who start with [Companion Care](/companion-care-{slug}) later add [Overnight Care](/overnight-home-care) or [24-Hour Home Care](/24-hour-home-care) as needs change.",
   "In {city}, families managing a Parkinson's diagnosis often combine [Personal Care](/personal-care-assistance-{slug}) with [Mobility Assistance](/mobility-assistance-{slug}) and periodic [Respite Care](/family-caregiver-relief-{slug}).",
   "Recurring [Companion Care](/companion-care-{slug}) visits in {city} are often paired with daily [Home Care](/home-care-{slug}) support and light [Personal Care](/personal-care-assistance-{slug}) as the week's rhythm requires.",
   "For {city} families splitting time between the cottage and the city, [Respite Care](/family-caregiver-relief-{slug}) and short [Home Care](/home-care-{slug}) blocks are the most common pattern.",
-  "In {city}, [Overnight Care](/overnight-home-care) is often booked alongside [Personal Care](/personal-care-assistance-{slug}) so the daytime family caregiver can sleep uninterrupted.",
+  "In {city}, families can ask about [overnight hours](/overnight-home-care) as well as daytime [Personal Care](/personal-care-assistance-{slug}) visits. Each is confirmed separately.",
 ];
 
 /* ================================================================ *
@@ -360,8 +360,8 @@ interface NeedEntry {
 
 const COMMON_NEEDS_BANK: readonly NeedEntry[] = [
   { key: "hospital-discharge", boostTopics: ["hospital-hub", "regional-referral-hospital"], variants: [
-    "Hospital discharge support to help someone leave the ward safely, get settled at home, and stay on track with post-discharge instructions.",
-    "Hospital discharge care that bridges the gap between the ward and the front door — medication reminders, mobility support, and a calm first few days at home.",
+    "Everyday help once someone is home from hospital: washing, dressing, meals and moving around the house.",
+    "Non-medical help during the first days home from hospital. PSWs do not provide wound treatment or clinical care.",
     "Post-discharge PSW visits in {city} focused on the first 48–72 hours home: hygiene, meals, mobility, and confirming the discharge plan is being followed.",
   ]},
   { key: "post-surgery", boostTopics: ["orthopedic-recovery", "cardiac-recovery"], variants: [
@@ -390,9 +390,9 @@ const COMMON_NEEDS_BANK: readonly NeedEntry[] = [
     "Companion visits scheduled around what the person actually enjoys — a walk, a card game, or just company during meals.",
   ]},
   { key: "overnight", variants: [
-    "Overnight care so a family caregiver can sleep — a PSW stays awake or nearby through the night for safety and toileting.",
-    "Overnight visits and awake-overnight shifts for {city} families where nighttime is when help is most needed.",
-    "Awake-overnight or sleep-nearby overnight shifts, booked as one-off nights or on a recurring pattern.",
+    "Overnight hours can be requested so a family caregiver can rest. Neither availability nor a caregiver who stays awake is guaranteed.",
+    "Overnight requests for {city} families where nighttime is when help is most needed. Each night is confirmed separately.",
+    "Overnight requests, one night at a time. Call first if someone must be awake for the person to be safe.",
   ]},
   { key: "stroke", boostTopics: ["stroke-rehab"], variants: [
     "Stroke recovery care that supports the exercises and daily routines a rehab team has prescribed, without medicalizing the home.",
@@ -427,7 +427,7 @@ const COMMON_NEEDS_BANK: readonly NeedEntry[] = [
     "Everyday mobility help: from bed to chair, chair to walker, into and out of the bathroom, with fall risk always in mind.",
   ]},
   { key: "veterans-care", boostTopics: ["veterans"], variants: [
-    "Home support for veterans in {city} arranged around Veterans Affairs Canada (VAC) benefit approvals, with invoices formatted for reimbursement.",
+    "Non-clinical help at home for veterans in {city}. Ask Veterans Affairs Canada (VAC) about coverage before booking.",
   ]},
   { key: "bilingual", boostTopics: ["bilingual-care"], variants: [
     "French/English language preference can be requested for francophone clients in {city} who prefer personal care in their first language.",
@@ -470,8 +470,8 @@ const FAQ_BANK: readonly FaqEntry[] = [
   {
     q: ["Can I request overnight care in {city}?", "Are overnight PSWs available in {city}?"],
     a: [
-      "Yes — both awake-overnight and sleep-nearby overnight options are available in {city}. Overnight shifts are typically eight to ten hours and can be booked as a one-off or on a recurring schedule.",
-      "Overnight care in {city} is offered as either awake-overnight (PSW stays awake for safety and toileting) or sleep-nearby (PSW rests but is available if needed). Book as needed or on a recurring pattern.",
+      "You can request overnight hours in {city}. Neither availability nor a caregiver who stays awake is guaranteed, and each night is confirmed separately.",
+      "Overnight hours can be requested in {city}, but they are not guaranteed. If someone must be awake for the person to be safe, call the office first and keep a backup plan.",
     ],
   },
   {
@@ -484,8 +484,8 @@ const FAQ_BANK: readonly FaqEntry[] = [
   {
     q: ["Can private insurance reimburse home care in {city}?", "Will my insurance cover PSW visits in {city}?"],
     a: [
-      "Many extended-health, VAC, and third-party plans reimburse personal support and home care in {city}. PSW Direct provides detailed invoices with the information most insurers require. Coverage varies by plan — check your plan's specifics.",
-      "Reimbursement depends on the plan. Extended-health, veterans (VAC), and some private insurers do cover home care in {city}. Every booking generates a detailed invoice suitable for submission.",
+      "Visits in {city} are paid for privately. We cannot confirm coverage or repayment under any insurance or benefit plan, so ask your plan before you book.",
+      "That is for your plan to decide. Ask whether it covers personal support at home in {city}, and what a receipt must show, before you book.",
     ],
   },
   {
@@ -496,10 +496,10 @@ const FAQ_BANK: readonly FaqEntry[] = [
     ],
   },
   {
-    q: ["Do PSWs help with hospital discharge in {city}?", "Can a PSW meet us at discharge in {city}?"],
+    q: ["Can a PSW help after a hospital stay in {city}?", "Can a PSW meet us at the hospital in {city}?"],
     a: [
-      "Yes. PSW Direct regularly supports hospital-to-home transitions in {city} — a PSW can be there for the arrival, help settle the person in, review discharge instructions with the family, and cover the first few days.",
-      "Hospital discharge support in {city} is one of the most common bookings. A PSW can be present when the person arrives home, or start visits the same or following day.",
+      "PSWs can help with daily tasks once the person is home in {city}. For help on the discharge day itself, call the office to confirm whether it is currently available.",
+      "You can request home-care visits in {city} for the days after discharge. Meeting someone at the hospital is not part of a home-care visit; call the office to ask whether it is currently available.",
     ],
   },
   {
@@ -590,8 +590,8 @@ const FAQ_BANK: readonly FaqEntry[] = [
   {
     q: ["Can VAC benefits pay for PSW visits in {city}?", "Do you invoice for Veterans Affairs Canada in {city}?"],
     a: [
-      "Yes. For veterans in {city} with VAC-approved hours, invoices are provided in the format needed for reimbursement under the Veterans Affairs Canada program.",
-      "In {city}, we regularly support veterans with VAC-approved home-care hours. Every visit generates a detailed invoice suitable for VAC submission.",
+      "Veterans Affairs Canada decides that. Ask about your own file and get any approval in writing, then call our office before you book in {city}.",
+      "Call the office before booking in {city} to ask how payment works. We cannot confirm coverage; Veterans Affairs Canada makes that decision.",
     ],
     requireTopic: "veterans",
   },

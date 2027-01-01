@@ -4,7 +4,7 @@ const configs: Record<string, HighConvertPageConfig> = {
   "urgent-caregiver-services": {
     slug: "urgent-caregiver-services",
     title: "Urgent Caregiver Services Ontario | Short-Notice Requests | PSW Direct",
-    description: "Need a caregiver urgently in Ontario? PSW Direct accepts requests for vetted personal support workers for emergency and urgent home care needs. From $40/hr.",
+    description: "Need a caregiver urgently in Ontario? PSW Direct accepts short-notice requests for non-medical help at home. $40/hour in 2-hour increments; timing is not guaranteed.",
     headline: "Urgent Caregiver Services — Request-Based Scheduling",
     subheadline: "Submit an urgent home care request with your preferred time. Timing is not guaranteed; coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts. No contracts.",
     breadcrumbTrail: [
@@ -19,18 +19,20 @@ const configs: Record<string, HighConvertPageConfig> = {
   },
   "hospital-discharge-care-ontario": {
     slug: "hospital-discharge-care-ontario",
-    title: "Hospital Discharge Care Ontario | Post-Hospital PSW | PSW Direct",
-    description: "Hospital discharge care across Ontario. Vetted PSWs help with pickup from hospital and daily non-clinical support at home. $50/hour plus applicable HST; timing confirmed when a caregiver accepts.",
-    headline: "Hospital Discharge Care Across Ontario",
-    subheadline: "Transitioning from hospital to home safely requires professional support. PSW Direct provides vetted personal support workers across Ontario for hospital pickup and non-clinical daily support at home. Same-day timing is not guaranteed.",
+    officeConfirmed: true,
+    title: "Leaving Hospital in Ontario: Who Arranges What | PSW Direct",
+    description: "Leaving hospital in Ontario: what the hospital arranges, what Ontario Health atHome does, and what families plan themselves. Ask us what is available.",
+    headline: "Leaving Hospital in Ontario: Who Arranges What",
+    subheadline: "The hospital, publicly funded home care and your family each cover a different part of going home. Sort out who does what before you agree to a discharge time.",
     breadcrumbTrail: [
-      { name: "Home Care", url: "/home-care" },
-      { name: "Hospital Discharge Care", url: "/hospital-discharge-care-ontario" },
+      { name: "Home Care Services", url: "/home-care-services" },
+      { name: "Hospital Discharge in Ontario", url: "/hospital-discharge-care-ontario" },
     ],
     faqs: [
-      { question: "What is hospital discharge care?", answer: "Hospital discharge care includes help following discharge instructions, medication reminders, personal care, meal preparation, and ongoing recovery support at home." },
-      { question: "Is hospital discharge care available across Ontario?", answer: "PSW Direct serves Ontario only. Coverage for your exact address and caregiver acceptance are confirmed during booking." },
-      { question: "Can I book discharge care for the same day?", answer: "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
+      { question: "What does the hospital team do?", answer: "They decide when the person can leave, give written instructions and explain follow-up. Ask for the discharge planner and say plainly what help is missing at home." },
+      { question: "What is Ontario Health atHome?", answer: "It coordinates publicly funded home care for people who qualify. Ask the hospital whether a referral has been made, or call 1-833-515-1234." },
+      { question: "What is left for the family?", answer: "Usually the ride home, groceries, someone there for the first night and help between visits. Write down who is doing each one." },
+      { question: "Can PSW Direct help on the discharge day?", answer: "Call the office to confirm current availability and price. It is not currently offered for online booking, and PSWs do not provide nursing or wound treatment." },
     ],
   },
 };

@@ -1,4 +1,5 @@
 import type { PlanningFAQ } from "./homeCarePlanning";
+import { POST_SURGERY_SCOPE_NOTE } from "./officeConfirmedServices";
 
 /**
  * Ontario pages for how families search for in-home care. Each page answers a
@@ -47,7 +48,7 @@ const L = {
   pswCost: { to: "/psw-hourly-rate", label: "PSW cost per hour in Ontario" },
   insurance: { to: "/is-home-care-covered-by-insurance", label: "Questions to ask about coverage" },
   tasks: { to: "/in-home-care-services", label: "What a visit can include" },
-  pickup: { to: "/hospital-discharge-care", label: "Hospital pickup and discharge support" },
+  pickup: { to: "/hospital-discharge-care", label: "Help on hospital discharge day: what to ask" },
   directory: { to: "/psw-directory", label: "Browse approved PSWs" },
   signs: { to: "/guides/signs-your-parent-needs-home-care", label: "Signs a parent may need help" },
   hire: { to: "/guides/how-to-hire-a-personal-support-worker", label: "How to hire a PSW" },
@@ -85,7 +86,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     intro: "Private home care means you choose the tasks, the days and the hours, and pay for the visits yourself. You do not need a referral. PSW Direct takes your request and confirms it once a suitable personal support worker accepts.",
     sections: [
       { heading: "When families choose private care", bullets: ["They need help now while an assessment for public home care is under way", "Public visits cover some tasks, but not evenings, meals or company", "They want to pick the time of day instead of being given a window", "A family caregiver needs planned time off"] },
-      { heading: "What you are paying for", paragraphs: ["The rate covers a personal support worker's time in the home, doing the non-clinical tasks agreed in the booking. Two hours is the shortest home-care visit, so the smallest booking is $80 before any applicable tax. A four-hour visit is $160.", "It does not cover nursing, wound care, medication management or rehabilitation. Doctor escort and hospital pickup are separate services with their own price."] },
+      { heading: "What you are paying for", paragraphs: ["The rate covers a personal support worker's time in the home, doing the non-clinical tasks agreed in the booking. Two hours is the shortest home-care visit, so the smallest booking is $80 before any applicable tax. A four-hour visit is $160.", "It does not cover nursing, wound care, medication management or rehabilitation. Doctor escort and hospital pickup are not part of a home-care visit. Call the office to confirm whether they are currently available."] },
       { heading: "Private and public home care can work together", paragraphs: ["If you qualify, the Ontario government pays for home care arranged through Ontario Health atHome. You can also pay for your own care through a private company. If you use both, share the public visit times so the two do not overlap."],
         table: { caption: "Publicly funded care is arranged by Ontario Health atHome, not by PSW Direct.", head: ["Compare", "Private visit with PSW Direct", "Publicly funded home care"], rows: [
           ["How it starts", "You send a request. No referral is needed", "A referral, which family can make with the person's consent"],
@@ -193,7 +194,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     ],
     faqs: [
       { q: "Can I book a caregiver for a few hours a week?", a: "Yes. Visits start at 2 hours and there is no long-term contract. Each visit is confirmed separately." },
-      { q: "Can a caregiver drive my parent to appointments?", a: "Doctor escort is a separate service at $50/hour plus HST. Transportation is included only if it is selected and confirmed." },
+      { q: "Can a caregiver drive my parent to appointments?", a: "Do not plan on it. Driving is not part of a home-care visit. Call the office to ask whether doctor escort is currently available, and arrange the ride another way until it is confirmed." },
       { q: "Are caregivers trained in dementia care?", a: "We do not claim specialist dementia training for every caregiver. Describe the person's needs so the fit can be considered before anyone accepts." },
     ],
     cityLinks: PSW,
@@ -215,7 +216,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { q: "What is the minimum booking for a PSW?", a: "Two hours. Home care is $40/hour, booked in 2-hour increments, so the shortest visit is $80 before any applicable tax." },
       { q: "Do I need a PSW, a companion or a cleaner?", a: "Choose a PSW when someone needs hands-on help with washing, dressing or moving around. Company and light, care-related tidying can be part of the same visit. For a deep clean, hire a cleaning service." },
       { q: "Can one PSW help with lifting?", a: "It depends on the person, the equipment and the written transfer instructions. Some transfers need two people or a lift. Describe this before you book." },
-      { q: "Can a PSW come with us to the doctor?", a: "Yes, through Doctor Escort, which is a separate booking at $50/hour plus HST." },
+      { q: "Can a PSW come with us to the doctor?", a: "That is called doctor escort, and it is not part of a home-care visit. Call the office to confirm whether it is currently available before you count on it." },
     ],
     cityLinks: PSW,
     related: [{ to: "/guides/psw-vs-nurse-difference", label: "PSW or nurse: which do you need?" }, L.directory, L.bathing, L.pswCost],
@@ -281,7 +282,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     intro: "Use this list to build your request. Pick the tasks that matter most and check the limits, so the visit matches what your loved one needs.",
     sections: [
       { heading: "Included in a home-care visit", bullets: ["Personal care: bathing, grooming, dressing and toileting", "Mobility: getting up, moving between rooms and using familiar aids", "Meals: preparing food and following written dietary instructions", "Light housekeeping: dishes, the client's laundry and tidying their living space", "Companionship: conversation, hobbies and company at meals", "Reminders for medication the client takes themselves"] },
-      { heading: "Booked and priced separately", bullets: ["Doctor escort: $50/hour plus HST", "Hospital discharge support, including pickup if selected: $50/hour plus HST"] },
+      { heading: "Ask the office first", bullets: ["Doctor escort: someone to go with a person to a medical appointment", "Hospital discharge help: support on the day someone leaves hospital"], paragraphs: ["These are not part of a home-care visit. Call the office to confirm whether they are currently available before you make plans."] },
       { heading: "Not included", bullets: ["Nursing, injections, wound care and medication management", "Rehabilitation exercises and clinical assessment", "Deep cleaning, repairs, yard work and heavy lifting", "Emergency response"] },
     ],
     faqs: [
@@ -341,7 +342,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { heading: "When to look at something else", paragraphs: ["If your parent needs someone with them at all times or has complex medical needs, visits alone may not be enough. Ask a care coordinator to assess what is safe."] },
     ],
     faqs: [
-      { q: "Does PSW Direct run a retirement home or day program?", a: "No. We arrange home-care visits, doctor escorts and hospital discharge support." },
+      { q: "Does PSW Direct run a retirement home or day program?", a: "No. We arrange home-care visits in the person's own home." },
       { q: "Can a PSW visit someone in a retirement home?", a: "Ask the residence about its rules for outside caregivers, then include its name, address and sign-in instructions in your request." },
       { q: "Is home care cheaper than a retirement home?", a: "It depends on the hours. A few visits a week and round-the-clock help are very different budgets. Multiply the hours by $40 and compare the total with a written quote." },
     ],
@@ -472,18 +473,18 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
   // ---------- After hospital and surgery ----------
   "home-care-after-hospital-discharge": {
     title: "Home Care After Hospital Discharge in Ontario | PSW Direct",
-    description: "Care after hospital discharge: what to arrange before going home, help for the first days and which service to book. Home care is $40/hour.",
+    description: "Care after hospital discharge: what to arrange before going home, help for the first days and who to ask. Home care is $40/hour in 2-hour increments.",
     h1: "Home Care After Hospital Discharge",
-    intro: "Discharge often comes with a day's notice or less. This page helps you decide what to arrange, in what order, and which PSW Direct service fits.",
+    intro: "Discharge often comes with a day's notice or less. This page helps you decide what to arrange, in what order, and what a home-care visit can and cannot cover.",
     sections: [
       { heading: "Before leaving the hospital, ask", bullets: ["What can they do alone, and what do they need help with?", "What are the limits on lifting, stairs, bathing and food?", "What equipment is needed, and when will it arrive?", "Has publicly funded home care been ordered, and when does it start?", "Who do we call with questions after hours?"] },
-      { heading: "Choose the right service", bullets: ["Home Care, $40/hour in 2-hour increments: help with washing, dressing, meals and moving around once they are home", "Hospital Discharge, $50/hour plus HST: support on the day itself, with pickup or a ride home only if selected and confirmed"] },
+      { heading: "What you can request, and what to ask about", bullets: ["Once they are home: Home Care at $40/hour in 2-hour increments, for washing, dressing, meals and moving around", "On the day itself: call the office to confirm whether discharge help is currently available. Arrange the ride home separately"] },
       { heading: "The first three days at home", paragraphs: ["Plan for more help than you think you need, then cut back. Mornings and shower days are usually hardest. Wait until a caregiver has accepted before you tell the hospital that help is in place."] },
       { heading: "Discharge times move, so plan for it", bullets: ["Ask the unit for a likely time and what could delay it", "If the time is uncertain, request the first home visit for the next morning", "Do not agree to a discharge that depends on a visit nobody has accepted", "Tell us about new equipment, such as a walker or commode, before the visit"] },
     ],
     faqs: [
       { q: "Can I book before the discharge date is certain?", a: "You can, but cancellations are non-refundable. Ask the unit how firm the date is, and call us if you are unsure how to time the request." },
-      { q: "Can a PSW change dressings or manage new medication?", a: "No. Wound care and medication management are for the regulated care team. Ask the hospital who will do these at home." },
+      { q: "Can a PSW change dressings or manage new medication?", a: "No. PSWs do not provide wound treatment or clinical care. Dressings and medication management are for the regulated care team, so ask the hospital who will do these at home." },
       { q: "Is care after hospital free in Ontario?", a: "If the person qualifies, publicly funded home care can be arranged through Ontario Health atHome. Ask the hospital team before discharge. PSW Direct visits are paid privately." },
       { q: "When should we call 911 instead of waiting for a visit?", a: "For new chest pain, trouble breathing, sudden confusion or heavy bleeding, call 911. A PSW visit is help with daily tasks, not medical monitoring." },
     ],
@@ -497,13 +498,13 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     intro: "Recovery does not move in a straight line, and neither does the help you need. This outline shows how families often adjust everyday support after a hospital stay.",
     sections: [
       { heading: "Week one: cover the basics", bullets: ["Help with washing, dressing and getting to the bathroom", "Simple meals and drinks within reach", "Clear floors, good lighting and a chair that is easy to get out of"] },
-      { heading: "Week two: find the pattern", bullets: ["Note which times of day are still hard", "Keep the visits that help and drop the ones that do not", "Arrange an escort for follow-up appointments if needed"] },
+      { heading: "Week two: find the pattern", bullets: ["Note which times of day are still hard", "Keep the visits that help and drop the ones that do not", "Decide who will go along to follow-up appointments"] },
       { heading: "After that: decide what stays", paragraphs: ["Some people need no more help. Others find that a weekly visit is worth keeping. If things are getting worse instead of better, call the care team. A PSW can describe what they saw, but cannot assess recovery."] },
     ],
     faqs: [
       { q: "How long will we need help after hospital?", a: "Only the care team can speak to recovery. Book a short period first, then add visits if they are still useful." },
       { q: "What should the caregiver know?", a: "Share the written discharge instructions, equipment details, food restrictions and who to call with concerns." },
-      { q: "Can a PSW come to the follow-up appointment?", a: "Yes, as a Doctor Escort booking at $50/hour plus HST. Transportation is included only if selected and confirmed." },
+      { q: "Can a PSW come to the follow-up appointment?", a: "Call the office to ask whether doctor escort is currently available. Until it is confirmed, plan for family or a friend to go." },
     ],
     cityLinks: AFTER_HOSPITAL,
     related: [L.hospital, L.surgery, L.checklist, { to: "/doctor-escort-service", label: "Doctor escort service" }],
@@ -519,7 +520,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
       { heading: "Set up the house", bullets: ["Put the bed, bathroom and a chair on one floor if you can", "Clear rugs, cords and clutter from the walking path", "Keep water, phone, glasses and a light within reach", "Post the discharge sheet and phone numbers on the fridge"] },
     ],
     faqs: [
-      { q: "Can someone stay with my parent the first night?", a: "You can request overnight hours. They are not guaranteed, so arrange for family or a friend to be there until a caregiver has accepted." },
+      { q: "Can someone stay with my parent the first night?", a: "You can request overnight hours. Neither availability nor a caregiver who stays awake is guaranteed, so arrange for family or a friend to be there until a caregiver has accepted." },
       { q: "My parent refuses help. What now?", a: "Offer one task for one week, such as breakfast and dressing. If you do not think they are safe, talk to the hospital's discharge planner before they leave." },
       { q: "Can the visits stop when my parent is stronger?", a: "Yes. There is no long-term contract. Only book the visits you expect to use, because cancellations are non-refundable." },
     ],
@@ -534,10 +535,11 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     sections: [
       { heading: "Ask the surgical team", bullets: ["How long will I need someone with me?", "When can I shower, lift, bend, drive and climb stairs?", "What equipment should be in the house before I get home?", "Who looks after the dressing, and who do I call about pain?"] },
       { heading: "Prepare the week before", bullets: ["Freeze meals in single portions", "Move daily items to waist height", "Set out loose clothing and slip-on shoes", "Practise with any crutches, walker or raised seat"] },
-      { heading: "What to book", paragraphs: ["Request home-care visits for washing, dressing, meals and light tidying in the first days. If you need someone with you for a full day or night, say so clearly, and arrange a friend or relative as backup until it is confirmed."] },
+      { heading: "What to book", paragraphs: [POST_SURGERY_SCOPE_NOTE, "Request home-care visits for washing, dressing, meals and light tidying in the first days. If you need someone with you for a full day or night, say so clearly, and arrange a friend or relative as backup until it is confirmed."] },
     ],
     faqs: [
-      { q: "Can a PSW take me home after surgery?", a: "That is part of the Hospital Discharge service at $50/hour plus HST, if transportation is selected and confirmed. Ask your clinic who is allowed to accompany you." },
+      { q: "Can a PSW take me home after surgery?", a: "Do not plan on it. Call the office to confirm whether discharge-day help is currently available, and ask your clinic who is allowed to accompany you." },
+      { q: "Will the PSW look after my wound or dressing?", a: "No. PSWs do not provide wound treatment or clinical care. Ask the surgical team who changes the dressing, how often, and who to call if it looks different." },
       { q: "Can a PSW help with exercises after surgery?", a: "No. Exercises and rehabilitation are directed by your physiotherapist or surgeon." },
       { q: "What if the surgery date moves?", a: "Call us as soon as you know. Cancellations are non-refundable, so avoid booking too far ahead if the date may change." },
     ],
@@ -561,8 +563,8 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     ],
     faqs: [
       { q: "How soon after a fall can someone come?", a: "You can request any date, but short-notice visits are not guaranteed. Wait until a caregiver has accepted, and have family or a neighbour stay until then if the person should not be alone." },
-      { q: "Can someone stay the first few nights?", a: "You can request overnight hours at the home-care rate. Each night is confirmed separately. If you need the caregiver to stay awake, say so in the request and check it with the person who accepts." },
-      { q: "My parent is still in hospital after a fall. Where do I start?", a: "Ask the hospital team what help is needed at home and whether publicly funded home care has been ordered. Then use our page on home care after hospital discharge to choose the right booking." },
+      { q: "Can someone stay the first few nights?", a: "You can request overnight hours at the home-care rate. Neither availability nor a caregiver who stays awake is guaranteed. Each night is confirmed separately, so have family or a friend ready as backup." },
+      { q: "My parent is still in hospital after a fall. Where do I start?", a: "Ask the hospital team what help is needed at home and whether publicly funded home care has been ordered. Then use our page on home care after hospital discharge to plan the first days at home." },
       { q: "How many hours should we book?", a: "Start with the riskiest task. A morning visit of two hours can cover a shower, dressing and breakfast, for $80 before any applicable tax. Cut back when the person is steady again and the doctor agrees." },
       { q: "Can a PSW teach strength or balance exercises?", a: "No. Ask the doctor about physiotherapy or a local falls-prevention program." },
       { q: "What happens if someone falls during a visit?", a: "If the person may be hurt or cannot get up, the caregiver should call 911 and then the contact you named, and should not lift them. Give a number that will be answered for the whole visit." },
@@ -572,9 +574,9 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
   },
   "overnight-home-care": {
     title: "Overnight Caregiver Requests in Ontario, $40/hour | PSW Direct",
-    description: "Request an overnight caregiver at home in Ontario. How nights are booked, what to clarify and what it costs. Each night is confirmed separately.",
+    description: "How to ask for an overnight caregiver at home in Ontario, what to clarify and what it costs. Availability and awake coverage are not guaranteed.",
     h1: "Overnight Home Care Requests in Ontario",
-    intro: "You can request a personal support worker for overnight hours. A caregiver has to be able to accept those hours, so plan early and keep a backup until someone has.",
+    intro: "You can request a personal support worker for overnight hours. Neither overnight availability nor a caregiver who stays awake is guaranteed. Use this page to decide what to ask for, and keep a backup until a night is confirmed.",
     sections: [
       { heading: "Why families ask for overnight help", bullets: ["Someone needs a hand to the bathroom during the night", "A parent with memory loss is up and unsettled after dark", "The first nights after hospital or surgery feel risky", "The family caregiver has not slept properly in weeks"] },
       { heading: "Keep a log for three nights first", paragraphs: ["Write down the time, what woke the person and what helped. The pattern may show that you need something smaller than a full night."], table: { caption: "A first step to try or ask about, not medical advice.", head: ["What the log shows", "A first step"], rows: [
@@ -584,12 +586,12 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
           ["You are awake all night and cannot recover", "Book a daytime rest block while you ask about nights"],
           ["Pain, breathing trouble or equipment alarms", "Call the clinical team. This is not PSW work"],
         ] } },
-      { heading: "Say exactly what the night involves", bullets: ["Start and end times, and who is there at each end", "Whether you need the caregiver awake all night", "How often the person usually gets up, and what help they need", "Where the caregiver will sit, and which lights and doors matter", "Who to call at 3 a.m."] },
+      { heading: "Say exactly what the night involves", bullets: ["Start and end times, and who is there at each end", "Whether the person would be unsafe if the caregiver rested", "How often the person usually gets up, and what help they need", "Where the caregiver will sit, and which lights and doors matter", "Who to call at 3 a.m."] },
       { heading: "What overnight care costs", paragraphs: ["Overnight hours use the home-care rate of $40/hour in 2-hour increments. An 8-hour night is $320 and a 10-hour night is $400, before any applicable tax. A rush fee may apply to requests marked ASAP. Your total is shown before you submit."] },
       { heading: "The limits", paragraphs: ["This is non-clinical help, not nursing or medical monitoring. It does not guarantee that a fall or wandering will be prevented. If the person needs constant supervision, ask the care team what is safe."] },
     ],
     faqs: [
-      { q: "Will the caregiver stay awake all night?", a: "Do not assume it. State in the request that you need someone awake, and confirm it with the caregiver who accepts before you rely on the night." },
+      { q: "Will the caregiver stay awake all night?", a: "We do not guarantee it. If someone must be awake for the person to be safe, call the office before you request, and ask the care team what other help is available." },
       { q: "Can I book several nights in a row?", a: "You can request them. Each night is confirmed separately, and it may not be the same caregiver." },
       { q: "Can I get someone tonight?", a: "You can ask, but same-day overnight visits are not guaranteed. Call us and keep another plan in place." },
       { q: "Is overnight care the same as 24-hour care?", a: "No. Overnight care covers one night. Longer coverage is requested as several shifts, and each needs a caregiver to accept it." },
@@ -651,8 +653,8 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     intro: "PSW Direct home care is $40/hour, booked in 2-hour increments. Here is what that means for a week or a month, and what can change the total.",
     sections: [
       { heading: "What common bookings cost", bullets: ["One 2-hour visit: $80", "One 4-hour visit: $160", "Two 2-hour visits a week: $160 a week, about $690 a month", "Five 2-hour visits a week: $400 a week, about $1,730 a month", "An 8-hour overnight request: $320"] },
-      { heading: "What can change the total", bullets: ["Applicable tax, shown before you submit", "A rush fee if you mark the request ASAP", "Doctor escort or hospital discharge, which are $50/hour plus HST"] },
-      { heading: "If you need two services in one week", paragraphs: ["Say your father has two 2-hour home visits and a 3-hour specialist appointment with an escort. Home care is 4 hours at $40, or $160 before any applicable tax. The escort is 3 hours at $50, or $150 plus HST. They are booked separately because they are different services."] },
+      { heading: "What can change the total", bullets: ["Applicable tax, shown before you submit", "A rush fee if you mark the request ASAP", "Extra hours, because home care is booked in 2-hour increments"] },
+      { heading: "Help outside the home", paragraphs: ["Home-care prices cover visits in the home. Going with someone to a medical appointment, or help on the day they leave hospital, is not part of that price. Call the office to confirm whether it is currently available and what it would cost before you add it to a budget."] },
       { heading: "Ways to use fewer hours well", bullets: ["Group small tasks into one visit", "Put the visit at the hardest time of day", "Ask Ontario Health atHome what publicly funded help you qualify for", "Check community programs for meals and company"], source: ONTARIO_HOME_CARE },
     ],
     faqs: [
@@ -674,11 +676,11 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     sections: [
       { heading: "PSW rates by service", table: { caption: "Rates for new bookings. The booking screen shows your final total.", head: ["Service", "Rate", "What the PSW is there to do"], rows: [
           ["Home care", "$40/hour in 2-hour increments", "Personal care, meals, company and light care-related tidying"],
-          ["Doctor escort", "$50/hour plus HST", "Go with someone to a medical appointment and back"],
-          ["Hospital discharge", "$50/hour plus HST", "Help someone leave the hospital and settle in at home"],
+          ["Doctor escort", "Call the office", "Go with someone to a medical appointment. Availability must be confirmed"],
+          ["Hospital discharge", "Call the office", "Help on the day someone leaves hospital. Availability must be confirmed"],
         ] } },
       { heading: "The hourly rate includes", bullets: ["The caregiver's time for the agreed non-clinical tasks", "Personal care, companionship, meals and light housekeeping at one rate", "A care sheet that records the visit", "Customer support, 24 hours a day, 7 days a week"] },
-      { heading: "The hourly rate does not include", bullets: ["Applicable tax, shown separately", "A rush fee on requests marked ASAP", "Supplies such as gloves, continence products or groceries", "Doctor escort and hospital discharge, at $50/hour plus HST"] },
+      { heading: "The hourly rate does not include", bullets: ["Applicable tax, shown separately", "A rush fee on requests marked ASAP", "Supplies such as gloves, continence products or groceries", "Doctor escort and hospital discharge help. Call the office to confirm availability"] },
       { heading: "Work out your week", paragraphs: ["Hours per visit × visits per week × $40 = your weekly cost before any applicable tax. For a month, multiply by 4.33. For example, three 2-hour visits a week is 2 × 3 × $40 = $240 a week, or about $1,040 a month."] },
       { heading: "How much time to plan", bullets: ["Shower, dressing and breakfast: 2 hours", "Personal care plus lunch and laundry: 4 hours", "Time off for a family caregiver: the whole time you will be away, plus travel", "A night: 8 to 12 hours"] },
       { heading: "Comparing hourly rates", paragraphs: ["A lower rate can cost more if the minimum visit is longer. Ask each provider for the total for the same tasks and hours, with tax and fees included. If a visit is likely to run over, book the longer time from the start, because staying past the booked time may add to the cost."] },
@@ -702,7 +704,7 @@ export const CARE_INTENT_PAGES: Record<string, CareIntentPageConfig> = {
     sections: [
       { heading: "What affects the hourly price", bullets: ["The kind of help: companionship, personal care or nursing", "The minimum visit length", "Nights, holidays and short notice", "Travel to rural or remote homes", "Whether you hire directly or book through a provider"] },
       { heading: "Costs people forget", bullets: ["Tax, where it applies", "Employer duties if you hire someone directly", "Supplies and equipment", "Backup when the caregiver is away"] },
-      { heading: "The PSW Direct price in Ontario", paragraphs: ["We take bookings in Ontario only. Home care is $40/hour in 2-hour increments. Doctor escort and hospital discharge are $50/hour plus HST. We do not publish average prices for other provinces, because we do not have reliable figures for them."] },
+      { heading: "The PSW Direct price in Ontario", paragraphs: ["We take bookings in Ontario only. Home care is $40/hour in 2-hour increments. We do not publish average prices for other provinces, because we do not have reliable figures for them."] },
     ],
     faqs: [
       { q: "Is home care free in Canada?", a: "Some publicly funded home care exists, and each province sets its own rules. In Ontario, it is arranged through Ontario Health atHome for people who qualify." },

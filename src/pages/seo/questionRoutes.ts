@@ -48,7 +48,6 @@ Think about what kind of help you or your loved one needs:
 - Meal preparation and light housekeeping
 - Mobility assistance and fall prevention
 - Medication reminders
-- Doctor or hospital escort
 
 **Step 2: Choose your booking method**
 With PSW Direct, you can request care in Barrie online; a visit is confirmed only after a suitable caregiver accepts:
@@ -62,7 +61,6 @@ With PSW Direct, you can request care in Barrie online; a visit is confirmed onl
 - Relevant certifications and training
 - Experience with specific conditions (dementia, Alzheimer's, etc.)
 - Language compatibility if needed
-- Transportation capability for escort services
 
 **PSW coverage in Barrie:**
 PSW Direct has vetted Personal Support Workers based in Barrie, Innisfil, Orillia, Alliston, and surrounding areas. Coverage extends to all of Simcoe County.`,
@@ -133,14 +131,12 @@ OHIP (Ontario Health Insurance Plan) does not directly cover private PSW service
 - Less flexibility in scheduling and caregiver choice
 
 **Veterans Affairs Canada:**
-Veterans may be eligible for home care services through the Veterans Independence Program (VIP), which can cover PSW costs.
+Veterans may be eligible for home care services through the Veterans Independence Program (VIP). Veterans Affairs Canada decides what is covered, so ask about your own file before you book.
 
 **Private Health Insurance:**
-Some extended health insurance plans cover home care or PSW services:
+Ask your plan before you book. We cannot confirm coverage or repayment:
 - Check your policy's "home care" or "paramedical" section
-- Coverage varies: some plans cover $5,000-$25,000/year
 - May require a doctor's referral or care plan
-- Sun Life, Manulife, and Great-West Life often include home care benefits
 
 **Workplace Benefits:**
 Some employer benefit packages include home care coverage. Check with your HR department or benefits administrator.
@@ -255,9 +251,7 @@ You don't need to jump into full-day care. Many families start with a few hours 
 **Daily Living Support**
 - Meal planning, preparation and feeding assistance
 - Light housekeeping and laundry
-- Grocery shopping and errands
 - Medication reminders (not administration)
-- Appointment escorts
 
 **Companionship and Cognitive Support**
 - Conversation, reminiscence, hobbies

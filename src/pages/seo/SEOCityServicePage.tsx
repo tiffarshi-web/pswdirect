@@ -15,6 +15,8 @@ import SEOInternalLinks from "@/components/seo/SEOInternalLinks";
 import CityInternalLinks from "@/components/seo/CityInternalLinks";
 import TrustSignals from "@/components/seo/TrustSignals";
 import ServingYourArea from "@/components/seo/ServingYourArea";
+import OfficeConfirmedCarePage from "@/components/seo/OfficeConfirmedCarePage";
+import { officeConfirmedTopic } from "@/lib/officeConfirmedServices";
 import InlineLinkParagraph from "@/components/seo/InlineLinkParagraph";
 
 interface SEOCityServicePageProps {
@@ -41,7 +43,6 @@ const serviceIcon = (service: string) => {
     case "personal-care": return <Heart className="w-6 h-6 text-primary" />;
     case "companionship": return <Users className="w-6 h-6 text-primary" />;
     case "mobility-support": return <Shield className="w-6 h-6 text-primary" />;
-    case "doctor-escort": return <Clock className="w-6 h-6 text-primary" />;
     case "dementia-care": return <Heart className="w-6 h-6 text-primary" />;
     case "alzheimers-care": return <Heart className="w-6 h-6 text-primary" />;
     case "overnight-care": return <Clock className="w-6 h-6 text-primary" />;
@@ -57,17 +58,21 @@ const serviceDescriptions: Record<string, string> = {
   "personal-care": "Our personal care PSWs assist with bathing, grooming, dressing, toileting, and other daily living activities. Every caregiver is credential-verified and trained to provide dignified, respectful support.",
   "companionship": "Companionship PSWs provide social engagement, emotional support, and daily supervision. Whether your loved one needs someone to talk to, play cards with, or simply be present for safety — our caregivers are here.",
   "mobility-support": "Mobility support PSWs help with walking assistance, wheelchair transfers, fall prevention, and safe movement around the home. Ideal for seniors recovering from surgery or living with mobility challenges.",
-  "doctor-escort": "Doctor escort PSWs accompany your loved one to medical appointments, specialist visits, and hospital procedures. They provide transportation support and ensure your family member arrives safely.",
   "dementia-care": "Our dementia care PSWs are trained to support individuals living with dementia through patient, compassionate, and structured daily routines. They provide cognitive stimulation, safety monitoring, and help with personal care while maintaining the dignity and comfort of your loved one.",
   "alzheimers-care": "Alzheimer's care PSWs specialize in supporting individuals at various stages of Alzheimer's disease. They provide consistent routines, gentle redirection, wandering prevention, and personal care assistance — giving families peace of mind knowing their loved one is safe and supported.",
-  "overnight-care": "Overnight care PSWs provide supervision and support during nighttime hours. They assist with bathroom trips, repositioning, and medication reminders on requested overnight shifts (each confirmed separately; call 911 in an emergency) — ensuring your loved one is safe throughout the night.",
+  "overnight-care": "Overnight hours can be requested for non-clinical help, such as trips to the bathroom. Neither availability nor a caregiver who stays awake is guaranteed, and each night is confirmed separately. Call 911 in an emergency.",
   "24-hour-home-care": "24-hour home care requests ask for extended support across several PSW shifts. Each shift is confirmed only after a suitable caregiver accepts, so continuous coverage is not guaranteed.",
-  "post-surgery-care": "Post-surgery care PSWs help with recovery at home after a hospital procedure. They assist with mobility support, medication reminders, meal preparation, and personal hygiene — helping your loved one recover safely and comfortably.",
+  "post-surgery-care": "Non-medical help at home after surgery: washing, dressing, meals and moving around within the surgical team's instructions. PSWs do not provide wound treatment or clinical care.",
   "respite-care": "Respite care PSWs provide temporary relief for family caregivers. Whether you need a few hours, a full day, or regular weekly breaks, our caregivers step in seamlessly so you can rest, recharge, and take care of yourself.",
   "senior-home-care": "Senior home care PSWs provide comprehensive in-home support for aging adults. From personal care and meal preparation to companionship and mobility assistance, our caregivers help seniors live independently and safely in the comfort of their own home.",
 };
 
-const SEOCityServicePage = ({ city, service, serviceLabel, slug }: SEOCityServicePageProps) => {
+const SEOCityServicePage = (props: SEOCityServicePageProps) => {
+  const topic = officeConfirmedTopic(props.service);
+  return topic ? <OfficeConfirmedCarePage topic={topic} slug={props.slug} city={props.city} /> : <CityServiceTemplate {...props} />;
+};
+
+const CityServiceTemplate = ({ city, service, serviceLabel, slug }: SEOCityServicePageProps) => {
   const [psws, setPsws] = useState<PSWListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");

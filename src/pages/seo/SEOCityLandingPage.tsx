@@ -220,20 +220,20 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Shield className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-2">Hospital Discharge Support</h3>
+                <h3 className="font-semibold text-foreground mb-2">Help After a Hospital Stay</h3>
                 <p className="text-sm text-muted-foreground">
-                  Safe transition from hospital to home with a qualified personal support worker who provides
-                  post-discharge care and recovery assistance.
+                  Non-medical help at home with washing, dressing and meals. PSWs do not provide wound
+                  treatment or clinical care.
                 </p>
               </div>
               <div className="bg-card rounded-xl p-6 shadow-card border border-border">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Clock className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-2">Doctor Escort Services</h3>
+                <h3 className="font-semibold text-foreground mb-2">Doctor Escort</h3>
                 <p className="text-sm text-muted-foreground">
-                  Accompaniment to doctor visits, specialist appointments, and medical procedures with reliable
-                  transportation support in {city}.
+                  Not currently offered for online booking. Call the office to confirm whether it is available
+                  for an address in {city}.
                 </p>
               </div>
             </div>
@@ -290,8 +290,8 @@ const SEOCityLandingPage = ({ city, slug }: SEOCityLandingPageProps) => {
               </div>
               <div className="bg-card rounded-xl p-6 shadow-card border border-border flex-1 min-w-[220px]">
                 <h3 className="font-semibold text-foreground text-lg">Doctor Escort Visits</h3>
-                <p className="text-primary text-3xl font-bold mt-2">$50</p>
-                <p className="text-muted-foreground text-sm mt-1">per hour</p>
+                <p className="text-primary text-xl font-bold mt-2">Call the office</p>
+                <p className="text-muted-foreground text-sm mt-1">to confirm current availability</p>
               </div>
             </div>
             <div className="mt-8">

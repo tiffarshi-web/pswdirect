@@ -26,8 +26,8 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
 
   const faqs = [
     { question: `How do I find a caregiver in ${city}?`, answer: `PSW Direct matches you with vetted caregivers in ${city}. Enter your address when booking and we confirm coverage and caregiver acceptance during booking. Timing is not guaranteed; a visit is confirmed only when a suitable caregiver accepts.` },
-    { question: `What caregiver services are available in ${city}?`, answer: `Caregivers in ${city} provide personal care (bathing, dressing), companionship, meal preparation, medication reminders, mobility assistance, doctor escorts, and hospital discharge support.` },
-    { question: `How much does a caregiver cost in ${city}?`, answer: `Through PSW Direct, caregivers in ${city} start at $40/hr for personal care and $50/hour plus HST for doctor escort or hospital discharges. No agency fees, no contracts, no hidden charges.` },
+    { question: `What caregiver services are available in ${city}?`, answer: `Caregivers in ${city} provide personal care (bathing, dressing), companionship, meal preparation, medication reminders and mobility assistance. Call the office to ask whether doctor escort or hospital discharge help is currently available.` },
+    { question: `How much does a caregiver cost in ${city}?`, answer: `Through PSW Direct, caregivers in ${city} are $40/hour for home care, booked in 2-hour increments. No agency fees, no contracts, no hidden charges.` },
     { question: `Can I get a same-day caregiver in ${city}?`, answer: `Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request.` },
   ];
 
@@ -54,7 +54,7 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
           description,
           url: canonicalUrl,
           telephone: BUSINESS_CONTACT.phoneInternational,
-          priceRange: "$40-$50",
+          priceRange: "$40/hour",
           areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
         })}</script>
       </Helmet>
@@ -132,11 +132,11 @@ const CaregiverCityPage = ({ city, slug }: Props) => {
         <section className="bg-muted/50 px-4 py-12 md:py-16 border-y border-border">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3 text-center">Caregiver Services in {city}</h2>
-            <p className="text-muted-foreground text-center mb-10 max-w-2xl mx-auto">Professional, by-request care tailored to your needs — from daily personal support to specialized medical accompaniment in {city}.</p>
+            <p className="text-muted-foreground text-center mb-10 max-w-2xl mx-auto">Professional, by-request care tailored to your needs — from washing and dressing to meals and company in {city}.</p>
             <div className="grid md:grid-cols-3 gap-6">
               {[
                 { icon: Heart, title: "Personal Care", desc: `Bathing, dressing, grooming, meal preparation, medication reminders, and mobility support in ${city}.` },
-                { icon: Stethoscope, title: "Doctor Escort", desc: `A caregiver drives and accompanies your loved one to medical appointments in ${city} and surrounding areas.` },
+                { icon: Stethoscope, title: "Doctor Escort", desc: `Not currently offered for online booking. Call the office to confirm whether it is available for an address in ${city}.` },
                 { icon: Users, title: "Companionship", desc: `Conversation, activities, walks, and genuine human connection to combat isolation for seniors in ${city}.` },
               ].map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="bg-card rounded-xl p-6 border border-border hover:shadow-md transition-shadow">

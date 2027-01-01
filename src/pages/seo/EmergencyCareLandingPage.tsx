@@ -32,7 +32,7 @@ const EmergencyCareLandingPage = ({ city, slug, variant }: EmergencyCarePageProp
     },
     {
       q: "What services are available on short notice?",
-      a: "Personal care, companionship, mobility support, hospital discharge assistance, and doctor escort services are all available for urgent bookings.",
+      a: "You can request personal care, companionship, meals and mobility help on short notice. A visit is confirmed only when a suitable caregiver accepts. For help on a hospital discharge day or at an appointment, call the office to confirm current availability.",
     },
   ];
 
@@ -50,9 +50,9 @@ const EmergencyCareLandingPage = ({ city, slug, variant }: EmergencyCarePageProp
     { icon: AlertCircle, label: "Emergency Personal Care", desc: "Short-notice help with bathing, grooming, and hygiene needs" },
     { icon: Heart, label: "Urgent Companionship", desc: "Short-notice requests for seniors needing supervision and social support" },
     { icon: Shield, label: "Fall Recovery Support", desc: "Post-fall care including mobility assistance and safety monitoring" },
-    { icon: Stethoscope, label: "Hospital Discharge", desc: "Requests for support with the move from hospital to home" },
+    { icon: Stethoscope, label: "After a Hospital Stay", desc: "Non-medical help once the person is home" },
     { icon: Users, label: "Respite Relief", desc: "Short-notice backup when a family caregiver is unavailable" },
-    { icon: Clock, label: "Overnight Care", desc: "Short-notice overnight supervision and personal support" },
+    { icon: Clock, label: "Overnight Requests", desc: "Hours that can be requested; availability and awake coverage are not guaranteed" },
   ];
 
   return (

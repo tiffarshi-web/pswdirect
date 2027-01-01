@@ -34,7 +34,7 @@ const SERVICES = [
   "Dementia Care",
   "Alzheimer's Care",
   "24 Hour Home Care",
-  "Overnight Care",
+  "Overnight Care Requests",
   "Post Surgery Care",
   "Respite Care",
   "Senior Home Care",
@@ -49,7 +49,7 @@ const FEATURED_CITIES = [
 const FAQ_ITEMS = [
   {
     q: "What does a Personal Support Worker do?",
-    a: "A PSW provides hands-on assistance with daily living activities including personal hygiene, mobility support, meal preparation, companionship, medication reminders, and escort to medical appointments.",
+    a: "A PSW provides hands-on assistance with daily living activities including personal hygiene, mobility support, meal preparation, companionship and medication reminders.",
   },
   {
     q: "Where does PSW Direct provide home care in Ontario?",
@@ -61,11 +61,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "Is overnight or 24-hour PSW care available?",
-    a: "You can request overnight or extended shifts. Extended and overnight shifts can be requested; each shift is confirmed separately and continuous coverage is not guaranteed. Customer support is available 24/7.",
+    a: "You can request overnight or extended shifts, and each one is confirmed separately. Neither availability, a caregiver who stays awake nor continuous coverage is guaranteed. Customer support is available 24/7.",
   },
   {
     q: "How much does home care cost through PSW Direct?",
-    a: "Home care through PSW Direct is $40 per hour, booked in 2-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST. Your total is shown before you submit.",
+    a: "Home care through PSW Direct is $40 per hour, booked in 2-hour increments. Doctor escort and hospital discharge help are separate. Call the office to confirm current availability. Your total is shown before you submit.",
   },
 ];
 
@@ -104,7 +104,7 @@ const structuredData = {
         containedInPlace: { "@type": "State", name: "Ontario" },
       })),
       description:
-        "by-request personal support workers for home care, dementia care, overnight care, and more across Ontario.",
+        "by-request personal support workers for non-clinical home care across Ontario.",
     },
     faqSchema,
   ],
@@ -178,7 +178,7 @@ const CoverageMapPage = () => {
             </h1>
             <div className="mb-6"><SeoCallCta /></div>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              See where PSW Direct has vetted Personal Support Workers available for home care, dementia care, overnight care and more across Ontario.
+              Plan non-clinical home care in Ontario. The map is a guide only: coverage and a caregiver are confirmed for your exact address.
             </p>
           </div>
         </section>
@@ -278,7 +278,7 @@ const CoverageMapPage = () => {
         <section className="max-w-4xl mx-auto px-4 py-12">
           <h2 className="text-2xl font-bold text-foreground mb-4">What Is a Personal Support Worker?</h2>
           <p className="text-muted-foreground mb-4">
-            A Personal Support Worker (PSW) provides hands-on assistance with daily living activities. This includes personal hygiene, mobility support, meal preparation, companionship, light housekeeping, medication reminders, and escort to medical appointments. PSWs are trained professionals who help seniors, people recovering from surgery, and individuals living with conditions like dementia or Alzheimer's maintain their independence at home.
+            A Personal Support Worker (PSW) provides hands-on assistance with daily living activities. This includes personal hygiene, mobility support, meal preparation, companionship, light housekeeping and medication reminders. PSWs are trained professionals who help seniors, people recovering from surgery, and individuals living with conditions like dementia or Alzheimer's maintain their independence at home.
           </p>
           <h3 className="text-xl font-semibold text-foreground mb-3">How PSW Direct Works</h3>
           <div className="grid md:grid-cols-3 gap-4 mb-6">

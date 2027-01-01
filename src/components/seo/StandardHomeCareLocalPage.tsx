@@ -16,6 +16,9 @@ import { homeCareFAQs, homeCareParent, servicePlanningFAQs, languageTaskPlanning
 import { LOCAL_SERVICE_COPY, localServiceLinkLabel } from "@/lib/careIntents";
 import { getLocalHospitals } from "@/lib/localHospitalData";
 import PublicPswCityCards from "./PublicPswCityCards";
+import { POST_SURGERY_SCOPE_NOTE } from "@/lib/officeConfirmedServices";
+
+const AFTER_SURGERY = new Set(["post-surgery-care", "recovery-care", "hip-replacement-recovery", "knee-replacement-recovery"]);
 
 export interface LocalHomeCareProps { city: string; service: string; slug: string; languageLabel?: string; languageCityPath?: string }
 
@@ -64,6 +67,7 @@ export default function StandardHomeCareLocalPage({ city, service, slug, languag
           <h1 className="text-3xl md:text-4xl font-bold mb-5">{heading}</h1>
           <p className="text-lg text-muted-foreground mb-5">{copy ? copy.lead : `${topic.summary} Share the person's routine and the tasks needed so the caregiver's suitability can be considered for your request.`}</p>
           <p className="font-semibold mb-5">${rate}/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking.</p>
+          {AFTER_SURGERY.has(service) && <p className="border-l-4 border-primary bg-muted/30 px-4 py-3 mb-5">{POST_SURGERY_SCOPE_NOTE}</p>}
           <div className="flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/">Request home care</Link></Button><SeoCallCta /></div>
           <p className="text-sm text-muted-foreground mt-3">Customer support is available 24 hours a day, 7 days a week. This is support-contact availability, not continuous care.</p>
           <p className="text-sm text-muted-foreground mt-3">Availability for your exact {city} address, requested tasks, date and hours, caregiver suitability and acceptance are confirmed during booking. This planning page is not evidence that a caregiver is based here or that a visit is available. Please wait for confirmation before relying on care.</p>
@@ -97,7 +101,7 @@ export default function StandardHomeCareLocalPage({ city, service, slug, languag
         </section>
         <section className="max-w-4xl mx-auto px-4 pb-10"><h2 className="text-2xl font-semibold mb-4">Non-clinical support within the care plan</h2>
           <p className="text-muted-foreground mb-4">Regular home care, family respite, dementia-related daily routines and help after surgery describe everyday support, not specialist clinical treatment. PSWs do not provide nursing, wound care, medication management or rehabilitation. Medication reminders are prompts for medication the client takes themselves within the existing care plan.</p>
-          <p className="text-muted-foreground mb-4">Share complex transfers, supervision concerns or changing needs so suitability can be assessed. No safety or recovery outcome is guaranteed. Doctor escort and hospital pickup are separate booking services, not included in the home-care price.</p>
+          <p className="text-muted-foreground mb-4">Share complex transfers, supervision concerns or changing needs so suitability can be assessed. No safety or recovery outcome is guaranteed. Doctor escort and hospital pickup are not part of a home-care visit; call the office to confirm whether they are currently available.</p>
           <Link to={parent.path} className="text-primary hover:underline">{parent.label}</Link>
           {cityPage && <p className="mt-3"><Link to={`/${cityPage.slug}`} className="text-primary hover:underline">Home care in {cityPage.name}: local family planning</Link></p>}
         </section>

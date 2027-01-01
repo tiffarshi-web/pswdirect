@@ -18,7 +18,7 @@ const faqJsonLd = {
       "name": "How much does home care cost in Toronto and the GTA?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Home care rates in Toronto vary by provider and care needs. PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST."
+        "text": "Home care rates in Toronto vary by provider and care needs. PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge help are separate. Call the office to confirm current availability."
       }
     },
     {
@@ -50,7 +50,7 @@ const faqJsonLd = {
       "name": "What does a Personal Support Worker do during a home visit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Personal Support Worker assists with personal hygiene, companionship, medication reminders, dementia support, mobility assistance, and doctor escort services during home visits."
+        "text": "A Personal Support Worker assists with personal hygiene, companionship, medication reminders, dementia support, and mobility assistance during home visits."
       }
     },
     {
@@ -82,10 +82,10 @@ const FAQ = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Home Care & Personal Support Worker FAQ | Toronto, GTA & Ontario | PSW Direct</title>
-        <meta name="description" content="Learn about Toronto home care costs, PSW hourly rates, insurance reimbursement questions, doctor escort services, and affordable caregiver options across the GTA and Ontario. Home care $40/hour in two-hour increments." />
+        <meta name="description" content="Learn about Toronto home care costs, PSW hourly rates, insurance questions and private caregiver options across the GTA and Ontario. Home care $40/hour in two-hour increments." />
         <link rel="canonical" href="https://pswdirect.ca/faq" />
         <meta property="og:title" content="Home Care & Personal Support Worker FAQ | Toronto, GTA & Ontario | PSW Direct" />
-        <meta property="og:description" content="Learn about Toronto home care costs, PSW hourly rates, insurance reimbursement questions, doctor escort services, and affordable caregiver options across the GTA and Ontario. Home care $40/hour in two-hour increments." />
+        <meta property="og:description" content="Learn about Toronto home care costs, PSW hourly rates, insurance questions and private caregiver options across the GTA and Ontario. Home care $40/hour in two-hour increments." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://pswdirect.ca/faq" />
         
@@ -165,7 +165,7 @@ const FAQ = () => {
             Finding reliable and affordable home care in Toronto can be overwhelming. Whether you're searching for a 
             personal support worker near me, exploring affordable home care in the GTA, or looking to book a PSW online 
             in Ontario, PSW Direct makes it simple. Our platform connects families with vetted, compassionate caregivers 
-            who provide in-home personal support, companionship, mobility assistance, and doctor escort services in Toronto 
+            who provide in-home personal support, companionship and mobility assistance in Toronto 
             and beyond.
           </p>
           <p className="text-muted-foreground leading-relaxed">
@@ -174,7 +174,7 @@ const FAQ = () => {
             coverage continues to expand as more verified caregivers join our network across the province.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            Home care rates vary by provider and care needs. PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST.
+            Home care rates vary by provider and care needs. PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge help are separate. Call the office to confirm current availability.
           </p>
           <p className="text-foreground font-semibold text-lg">
             Book an affordable Personal Support Worker near you today.
@@ -193,7 +193,7 @@ const FAQ = () => {
               service type.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST. You see the total before you submit a request.
+              PSW Direct home care is $40 per hour, booked in two-hour increments. Doctor escort and hospital discharge help are separate. Call the office to confirm current availability. You see the total before you submit a request.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               The personal support worker cost in Ontario depends on factors including care complexity, scheduling 
@@ -221,8 +221,8 @@ const FAQ = () => {
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               Private personal support worker services are generally not covered by OHIP. Families requiring reliable, 
-              ongoing Ontario home care coverage often turn to private-pay options to supplement government-funded care 
-              or to access care immediately without waiting.
+              ongoing Ontario home care coverage often turn to private-pay options to supplement government-funded care, 
+              and each private visit still needs a suitable caregiver to accept it.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               For long-term planning, families should explore extended health insurance, long-term care insurance policies, 
@@ -312,8 +312,8 @@ const FAQ = () => {
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Mobility assistance is another core service, helping clients move safely around their home or during 
-              outings. PSWs also provide doctor escort support, accompanying clients to medical appointments and 
-              ensuring they arrive safely and on time.
+              outings. Going with someone to a medical appointment is not part of a home visit; call the office to 
+              confirm whether doctor escort is currently available.
             </p>
           </section>
 
@@ -323,8 +323,8 @@ const FAQ = () => {
               What areas in Ontario do you serve?
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              PSW Direct provides home care services across Ontario. Our verified personal support workers are available 
-              throughout Toronto, North York, Scarborough, Etobicoke, Mississauga, Brampton, Vaughan, Richmond Hill, 
+              PSW Direct accepts home care requests in Ontario. Coverage is checked for your exact address, and a visit is 
+              confirmed only when a suitable caregiver accepts. Families ask about addresses in Toronto, North York, Scarborough, Etobicoke, Mississauga, Brampton, Vaughan, Richmond Hill, 
               Markham, Ajax, Pickering, Oshawa, Oakville, Hamilton, Aurora, Newmarket, and surrounding Ontario regions. 
               Our network continues to grow as more qualified caregivers join the platform, expanding coverage to 
               communities across the province.

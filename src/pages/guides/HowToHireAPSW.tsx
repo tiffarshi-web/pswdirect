@@ -26,14 +26,13 @@ const HowToHireAPSW = () => (
         <li>Companionship and emotional wellbeing</li>
         <li>Light housekeeping and laundry</li>
         <li>Medication reminders (non-clinical)</li>
-        <li>Escort to medical appointments</li>
       </ul>
     </section>
 
     <section>
       <h2 className="text-2xl font-bold text-foreground mb-3">Steps to Hiring a PSW</h2>
       <ol className="list-decimal list-inside space-y-3 mt-3">
-        <li><strong>Assess care needs:</strong> Determine the level of support required — personal care, companionship, or specialized services like hospital discharge assistance.</li>
+        <li><strong>Assess care needs:</strong> Determine the level of support required — personal care, companionship, or everyday help after a hospital stay.</li>
         <li><strong>Decide on hours:</strong> Will you need daily, weekly, or occasional visits? PSW Direct offers flexible hourly bookings with no contracts.</li>
         <li><strong>Verify credentials:</strong> Ensure the PSW has completed an accredited PSW program and holds a valid police check. PSW Direct verifies all credentials before approving caregivers.</li>
         <li><strong>Ask the right questions:</strong> Inquire about experience with specific conditions, availability, language abilities, and comfort with pets or mobility equipment.</li>

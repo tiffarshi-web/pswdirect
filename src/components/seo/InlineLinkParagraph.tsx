@@ -9,9 +9,8 @@ interface InlineLinkParagraphProps {
 
 const SERVICE_ANCHORS = [
   { to: "/home-care-services", variants: ["home care services", "in-home care", "personal home care"] },
-  { to: "/doctor-escort-service", variants: ["doctor escort service", "medical appointment escort"] },
-  { to: "/hospital-discharge-care", variants: ["hospital discharge care", "post-discharge support"] },
-  { to: "/overnight-home-care", variants: ["overnight home care", "nighttime caregiver support"] },
+  { to: "/home-care-after-hospital-discharge", variants: ["home care after a hospital stay", "help after hospital discharge"] },
+  { to: "/overnight-home-care", variants: ["overnight home care requests", "overnight caregiver requests"] },
   { to: "/private-home-care-ontario", variants: ["private home care", "private-pay caregiver"] },
   { to: "/senior-home-care", variants: ["senior home care", "elderly home care"] },
 ];

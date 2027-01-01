@@ -47,7 +47,7 @@ const TASK_PLANNING: Record<string, PlanningFAQ[]> = {
   ],
   "recovery-care": [
     { q: "How do we plan daily help during recovery?", a: "Start with washing, dressing, meals and everyday movement that the person needs help with. Provide discharge restrictions and equipment instructions from the care team, and plan support for the time between accepted visits." },
-    { q: "Does recovery support include treatment or hospital pickup?", a: "No. Nursing, wound care, medication management and rehabilitation are outside home support. Hospital pickup is a separate Hospital Discharge booking; recovery outcomes are not guaranteed." },
+    { q: "Does recovery support include treatment or hospital pickup?", a: "No. PSWs do not provide wound treatment or clinical care. Nursing, medication management and rehabilitation stay with the care team, and recovery outcomes are not guaranteed. Hospital pickup is not part of a home-care visit; call the office to confirm whether it is currently available." },
   ],
   "memory-care": [
     { q: "What should families share about dementia-related routines?", a: "Describe familiar activities, how the person communicates comfort or distress, preferred names, mealtime routines and supervision concerns. Agree on consent, contact instructions and a family handover before relying on replacement support." },
@@ -79,15 +79,15 @@ const TASK_PLANNING: Record<string, PlanningFAQ[]> = {
   ],
   "post-surgery-care": [
     { q: "What instructions are needed after surgery?", a: "Provide the surgical team's permitted activities, movement and lifting restrictions, dietary instructions and equipment needs. Request ordinary daily help within those limits; the PSW must not interpret or change clinical advice." },
-    { q: "Is post-surgical home support a medical service?", a: "No. It covers confirmed daily living tasks once at home, not nursing, wound care, medication management, rehabilitation or a guaranteed recovery. Hospital pickup is booked separately." },
+    { q: "Is post-surgical home support a medical service?", a: "No. PSWs do not provide wound treatment or clinical care. Visits cover confirmed daily living tasks once at home, not nursing, medication management, rehabilitation or a guaranteed recovery. Hospital pickup is not included; call the office to confirm whether it is currently available." },
   ],
   "hip-replacement-recovery": [
     { q: "How do we prepare for help after hip replacement?", a: "Provide the surgeon's individual movement precautions and the therapist's transfer instructions. Explain seating, clothing and mobility equipment so the caregiver's suitability can be checked rather than assuming a standard technique." },
-    { q: "Will the PSW direct rehabilitation?", a: "No. The regulated care team directs rehabilitation and recovery. The visit is for agreed daily activities within the supplied instructions, with no promised recovery timeline or specialist qualification." },
+    { q: "Will the PSW direct rehabilitation?", a: "No. The regulated care team directs rehabilitation and recovery. The visit is for agreed daily activities within the supplied instructions, with no promised recovery timeline or specialist qualification. PSWs do not provide wound treatment or clinical care." },
   ],
   "knee-replacement-recovery": [
     { q: "What should we share after knee replacement?", a: "Explain weight-bearing restrictions, familiar mobility aids and which washing, dressing or meal tasks need help. Follow the individual discharge plan and confirm whether the caregiver can assist with transfers." },
-    { q: "Does the visit include physiotherapy or pain treatment?", a: "No. Exercise progression, pain treatment and clinical decisions belong with regulated professionals. Medication reminders are only prompts for medication the client takes themselves under the existing care plan." },
+    { q: "Does the visit include physiotherapy or pain treatment?", a: "No. Exercise progression, wound treatment, pain treatment and clinical decisions belong with regulated professionals. Medication reminders are only prompts for medication the client takes themselves under the existing care plan." },
   ],
   "stroke-recovery-care": [
     { q: "What information helps plan daily support after a stroke?", a: "Describe communication methods, transfer needs, familiar equipment and written dietary or swallowing instructions from the care team. Confirm the requested tasks and individual caregiver's suitability before relying on a visit." },
@@ -137,7 +137,7 @@ export function languageLocalPlanning(city: string, language: string): string[] 
 
 export function homeCareFAQs(place: string): PlanningFAQ[] {
   return [
-    { q: `How much does home care cost in ${place}?`, a: `Home care is $${seoStartingRate("home-care")}/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking. Requests marked ASAP may include a rush fee, which is included in that total. Doctor escort and hospital pickup are separate services with separate prices.` },
+    { q: `How much does home care cost in ${place}?`, a: `Home care is $${seoStartingRate("home-care")}/hour, booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking. Requests marked ASAP may include a rush fee, which is included in that total. Doctor escort and hospital pickup are not part of a home-care visit; call the office to confirm whether they are currently available.` },
     { q: "How are coverage and a suitable caregiver confirmed?", a: "Share the exact care address, requested date and hours, tasks, equipment and communication needs. Address coverage, suitability and caregiver acceptance must be confirmed during booking; a page or nearby listing does not guarantee a visit." },
     { q: "Can I request regular care, respite or daily help after surgery?", a: "Select Home Care and the relevant personal-care, meal, companionship or respite tasks. Describe recovery restrictions or dementia-related routines as context. These are non-clinical visits, not nursing, wound care, medication management, rehabilitation or specialist treatment." },
     { q: "Does 24/7 support mean round-the-clock care?", a: "No. Customer support is available 24 hours a day, 7 days a week for questions about requests. Same-day, overnight and continuous care visits are not guaranteed; wait for confirmation before relying on replacement support." },

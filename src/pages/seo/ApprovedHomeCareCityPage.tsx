@@ -26,7 +26,7 @@ const TOPIC_NOTES: Partial<Record<CityTopic, { heading: string; text: (n: string
   },
   "hospital-hub": {
     heading: "Coming home after a hospital stay",
-    text: n => `If your loved one is returning home in ${n} after a hospital visit, share the discharge instructions when booking. A PSW helps with daily living such as washing, dressing and meals; nursing and clinical care stay with the care team. Hospital discharge support is a separate service from $${seoStartingRate("hospital-discharge")}/hour.`,
+    text: n => `If your loved one is returning home in ${n} after a hospital visit, share the discharge instructions when booking. A PSW helps with daily living such as washing, dressing and meals; nursing and clinical care stay with the care team. Help on the discharge day itself is not part of a home-care visit; call the office to confirm whether it is currently available.`,
     title: n => `Private Home Care in ${n}: PSW Help at $40/hour | PSW Direct`,
     desc: (n, a) => `Arrange PSW home care in ${n}, ${a}, for daily routines at home, including after a hospital stay. $40/hour, booked in 2-hour increments.`,
   },

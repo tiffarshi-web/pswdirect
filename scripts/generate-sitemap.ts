@@ -40,7 +40,6 @@ import { SEO_SUPPORTED_SERVICES, SEO_LANGUAGE_CARE_TOPICS, localServiceEligible,
 import { ONTARIO_HUBS } from "../src/lib/serviceOntarioHubs";
 import { loadSeoPublicConfig, type SeoPublicConfig } from "./seoGenerationConfig";
 
-const SUPABASE_FN = "https://pavibobervhqkfzwkotw.supabase.co/functions/v1/generate-sitemap";
 const SITE = "https://pswdirect.ca";
 const CHUNK_SIZE = 25000;
 // Language-and-city indexing uses a stricter evidence radius than general
@@ -58,16 +57,6 @@ export type InventorySnapshot = {
   activeCityKeys: Set<string>;
   eligibleLanguageCitySlugs: Set<string>;
 };
-
-async function fetchText(url: string): Promise<string> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Fetch failed ${url}: ${res.status}`);
-  return res.text();
-}
-
-function splitUrls(xml: string): string[] {
-  return xml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-}
 
 function wrapUrlset(urls: string[]): string {
   return [

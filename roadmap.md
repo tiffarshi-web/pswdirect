@@ -7,7 +7,6 @@
 - [x] "Crawled – currently not indexed" (Dec 27): language-city template rewritten without local-caregiver claims, unsupported languages show an honest noindex notice, 300 weekend pages merged into home-care city pages, links limited to eligible pages; preview inspected, no tests run, not published.
 - [ ] Owner decision: keep or reduce language pages for languages listed by only one or two caregivers.
 - [x] Search-intent wording for Ontario home care: 34 service pages on one shared template, 7 local service families, 607 city pages, PSW city pages and directory links updated; 50 km rule, sitemap and routes unchanged; preview checked; no tests/publication.
-- [ ] Owner answers needed: overnight awake cover, "Wound Care/Post Surgical" booking task, homepage direct-billing line, palliative pages kept out of Google.
 - [x] Search Console source repair: eligible recruitment pages retain self-canonicals; punctuated St. Thomas aliases consolidate to the valid canonical page, its breadcrumb link is repaired, and preview/sitemap/robots outcomes were checked without tests, validation, or publishing.
 - [x] All 16 duplicate examples classified against preview; no source changes needed. Dotted St. Thomas URL stays a true 404 (Lovable hosting serves dotted paths as missing files and ignores _redirects); its only inbound link was fixed in bce1e6d3.
 - [x] Ontario municipality home-care pages: 309 → 607 city planning pages (+298 census municipalities), sitemap 14,042 → 14,340, no removals; preview checked; published.
@@ -52,7 +51,7 @@
 ## SEO query pages (Dec 29 2026, unpublished)
 - [x] One page per search theme; new pages: care after a fall, parent living alone, palliative-at-home information
 - [x] Duplicate city and Ontario addresses redirect to the matching page; sitemap regenerated (20,493 URLs, 50 km language rule unchanged)
-- [blocked] Owner to confirm: palliative wording, awake overnight care, "Wound Care/Post Surgical" booking task, homepage direct-billing claim
+- [x] Owner chose conservative wording (Jan 1 2027): palliative information only, no awake/overnight guarantee, non-medical post-surgery help, no direct-billing claim
 
 ## Booking coverage in every form (Dec 30 2026, unpublished)
 - [x] Guest, returning-client, signed-in and one-click rebook use one shared check; pick-up address for transport; checked in preview with saves and charges blocked
@@ -67,3 +66,9 @@
 - [x] Unconfirmed driving, errand and prescription-pickup claims removed from escort, transport and discharge pages
 - [blocked] Owner: redirect the remaining addresses of the same four duplicate families (psw-{city}, psw-{city}-near-me, caregiver-{city}-near-me, transportation-assistance-{city})?
 - [blocked] Owner: retire or align the separate backend sitemap, which still lists hidden and redirected addresses
+
+## Conservative service wording (Jan 1 2027, unpublished)
+- [x] Doctor escort and hospital discharge pages, homepage form and estimator send families to the office while the services are switched off
+- [x] Post-surgery, overnight and insurance wording corrected on search pages and older hidden pages; sitemap unchanged at 20,532 pages
+- [x] Old backend sitemap address redirects to the site's sitemap (takes effect once accepted and released)
+- [blocked] Owner: the booking task is still named "Wound Care/Post Surgical" in the office task list

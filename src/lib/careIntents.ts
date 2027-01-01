@@ -44,7 +44,7 @@ export const CARE_NEEDS: CareNeed[] = [
   },
   {
     id: "surgery", situation: "Everyday tasks are hard after surgery",
-    help: "Everyday help within the surgical team's written limits. Treatment stays with the care team.",
+    help: "Everyday, non-medical help within the surgical team's written limits. PSWs do not provide wound treatment or clinical care.",
     service: "post-surgery-care", hub: "/post-surgery-care-ontario", hubLabel: "Post-surgery home care in Ontario",
     localLabel: c => `Post-surgery home care in ${c}`,
   },
@@ -74,7 +74,7 @@ export const CARE_NEEDS: CareNeed[] = [
   },
   {
     id: "overnight", situation: "Nights are the hardest part",
-    help: "Overnight hours can be requested. Each night is confirmed separately and is not guaranteed.",
+    help: "Overnight hours can be requested. Neither availability nor a caregiver who stays awake is guaranteed.",
     hub: "/overnight-home-care", hubLabel: "Overnight home care requests",
     localLabel: () => "Overnight home care requests in Ontario",
   },
@@ -142,6 +142,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     lead: "After surgery, the hard part at home is often the ordinary things: socks, showers, lunch and getting up from a chair. A personal support worker can help with those tasks within the limits your surgical team wrote down.",
     situations: ["Lifting, bending or reaching is restricted for now", "You need a hand to wash and dress safely", "Preparing meals means standing longer than you should", "Your usual helper has to go back to work"],
     afterHospital: true,
+    faqs: () => [{ q: "Will the caregiver look after the wound or change dressings?", a: "No. PSWs do not provide wound treatment or clinical care. Before you go home, ask the surgical team who will look after the wound and who to call about it. A PSW visit covers everyday tasks such as washing, dressing and meals." }],
   },
   "companion-care": {
     heading: c => `Companion Care for Seniors in ${c}`,
@@ -169,7 +170,7 @@ export const localServiceLinkLabel = (service: string, label: string, city: stri
 /** Questions families ask on city home-care pages, beyond the shared price and coverage answers. */
 export const cityPrivateCareFAQs = (place: string): PlanningFAQ[] => [
   { q: `Is this private home care in ${place}?`, a: "Yes. Families book and pay PSW Direct for the visit. It is separate from publicly funded home care, which Ontario Health atHome arranges after an assessment. Some families use both, so tell us about any existing care visits." },
-  { q: `Can I request overnight hours in ${place}?`, a: "Yes, overnight hours can be requested at the same home-care rate. Each night is confirmed separately when a caregiver accepts. Say in your request whether you need someone awake, and check this with the caregiver who accepts." },
+  { q: `Can I request overnight hours in ${place}?`, a: "Yes, overnight hours can be requested at the same home-care rate. Neither availability nor a caregiver who stays awake is guaranteed. Each night is confirmed separately when a caregiver accepts, so say what the night involves and keep a backup plan." },
 ];
 
 /** Service families the Ontario directory pages link to. City links are filtered by the manifest. */
@@ -182,7 +183,7 @@ export const DIRECTORY_SERVICES: { key: string; label: string }[] = [
   { key: "companion-care", label: "Companion Care" },
   { key: "personal-care-assistance", label: "Personal Care" },
   { key: "mobility-assistance", label: "Mobility Assistance" },
-  { key: "doctor-escort", label: "Doctor Escort" },
+  { key: "doctor-escort", label: "Doctor Escort (call first)" },
 ];
 
 /** Keeps only cities whose page in the given family is open. */

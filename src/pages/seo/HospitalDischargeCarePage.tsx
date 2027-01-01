@@ -1,21 +1,23 @@
 import HighConvertLandingPage, { type HighConvertPageConfig } from "./HighConvertLandingPage";
+import { OFFICE_CONFIRM_NOTE } from "@/lib/officeConfirmedServices";
 
 const config: HighConvertPageConfig = {
   slug: "hospital-discharge-care",
-  title: "Hospital Discharge Care in Ontario | PSW Discharge Support | PSW Direct",
-  description: "Hospital discharge care across Ontario. A vetted PSW handles pickup, settling in and non-clinical support after discharge. $50/hour plus applicable HST — no contracts.",
-  headline: "Hospital Discharge Care in Ontario",
-  subheadline: "A vetted PSW manages your loved one's hospital-to-home transition — meeting them at discharge, setting up at home and settling in. Transportation is included only when selected and confirmed. Timing and caregiver acceptance are confirmed during booking.",
+  officeConfirmed: true,
+  title: "Hospital Discharge Care: Plan the Day Home | PSW Direct",
+  description: "Someone coming home from hospital in Ontario? What to settle before the discharge day, what a PSW does not do and how to confirm current availability.",
+  headline: "Hospital Discharge Care: Planning the Day Home",
+  subheadline: "The day someone leaves hospital needs a ride, a person at home and clear instructions. Use this page to see what is missing, then call the office to ask what is possible.",
   breadcrumbTrail: [
     { name: "Home Care Services", url: "/home-care-services" },
     { name: "Hospital Discharge Care", url: "/hospital-discharge-care" },
   ],
   faqs: [
-    { question: "What is hospital discharge care?", answer: "Hospital discharge care is hands-on support during the transition from hospital to home. A PSW can meet the patient at discharge, help them settle in at home, prepare a meal and give non-clinical help on the first day." },
-    { question: "How fast can I book hospital discharge care?", answer: "Same-day matching is not guaranteed. Request as early as possible with the discharge time; the visit is confirmed only when a suitable caregiver accepts it." },
-    { question: "How much does hospital discharge care cost in Ontario?", answer: "Hospital discharge care is $50/hour plus applicable HST — covering waiting time, home setup and non-clinical support. Transportation only when selected and confirmed. Cancellations are non-refundable." },
-    { question: "Can the PSW continue care after discharge day?", answer: "Yes. Many families extend hospital discharge care into ongoing post-hospital recovery — in 2-hour increments at $40/hour, subject to caregiver acceptance — without any contract obligation." },
-    { question: "Do you cover Toronto, Mississauga, Brampton, and other GTA hospitals?", answer: "You can request discharge support for hospitals across the GTA and Ontario, including Toronto, Mississauga, Brampton, Vaughan, Markham, Oshawa, Hamilton and Barrie. Coverage for each address is confirmed when a caregiver accepts." },
+    { question: "Can I book hospital discharge care online?", answer: OFFICE_CONFIRM_NOTE },
+    { question: "Who arranges the ride home?", answer: "Plan the ride yourself unless the office has confirmed something else. Ask the hospital unit how the person should travel, because not everyone can sit in a car." },
+    { question: "Does a PSW provide nursing or wound treatment after discharge?", answer: "No. PSWs do not provide wound treatment or clinical care. Ask the hospital who will change dressings, review medication and do the follow-up." },
+    { question: "What can I request once the person is home?", answer: "You can request home care at $40/hour in 2-hour increments for washing, dressing, meals, light tidying and company. Each visit is confirmed only when a suitable caregiver accepts." },
+    { question: "What if the discharge time changes?", answer: "It often does. Ask the unit what could delay it, and avoid requesting a visit for a time nobody has confirmed. Cancellations are non-refundable." },
   ],
 };
 

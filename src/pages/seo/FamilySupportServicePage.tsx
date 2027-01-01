@@ -11,6 +11,7 @@ import { seoStartingRate } from "@/lib/seoDisplayPricing";
 import { buildBreadcrumbList } from "@/lib/seoUtils";
 import { homeCareFAQs } from "@/lib/homeCarePlanning";
 import { CARE_NEEDS, careNeedLink } from "@/lib/careIntents";
+import { POST_SURGERY_SCOPE_NOTE } from "@/lib/officeConfirmedServices";
 import HomeCarePlanningFAQs from "@/components/seo/HomeCarePlanningFAQs";
 
 /** Bounded non-clinical service hubs link to existing roster-backed home-care pages. */
@@ -37,6 +38,7 @@ export default function FamilySupportServicePage({ config }: { config: OntarioHu
           <h1 className="text-3xl md:text-4xl font-bold mb-5">{config.h1}</h1>
           <p className="text-lg text-muted-foreground mb-5">{config.intro}</p>
           <p className="font-semibold mb-5">${seoStartingRate("home-care")}/hour · Visits booked in 2-hour increments. Applicable taxes and your total are shown before you submit a booking.</p>
+          {config.slug === "post-surgery-care-ontario" && <p className="border-l-4 border-primary bg-muted/30 px-4 py-3 mb-5">{POST_SURGERY_SCOPE_NOTE}</p>}
           <div className="flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/">Request home support</Link></Button><SeoCallCta /></div>
           <p className="text-sm text-muted-foreground mt-3">Customer support is available 24 hours a day, 7 days a week. This is contact availability, not round-the-clock care visits.</p>
           <p className="text-sm text-muted-foreground mt-3">Address coverage, caregiver suitability and acceptance are confirmed during booking. Same-day, overnight and continuous care are not guaranteed.</p>

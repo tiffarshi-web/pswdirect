@@ -77,7 +77,7 @@ const ExpandedCityServicePage = ({ city, service, serviceLabel, slug }: Props) =
             description,
             url: canonicalUrl,
             telephone: BUSINESS_CONTACT.phoneInternational,
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             image: `${SITE_URL}${OG_IMAGE}`,
             areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
             address: {

@@ -28,6 +28,7 @@ import {
   getPricing,
 } from "@/lib/businessConfig";
 import { calculateActiveSurgeMultiplier } from "@/lib/surgeScheduleUtils";
+import { BUSINESS_CONTACT } from "@/lib/contactConfig";
 import { getRatesForCategory, fetchPricingRatesFromDB } from "@/lib/pricingConfigStore";
 import {
   isValidCanadianPostalCode,
@@ -1233,33 +1234,26 @@ export const GuestBookingFlow = ({ onBack, existingClient }: GuestBookingFlowPro
               </div>
             </button>
 
-            <button
-              type="button"
-              className="w-full rounded-xl border-2 border-[hsl(220,40%,30%)] bg-[hsl(220,40%,14%)] hover:bg-[hsl(220,40%,22%)] hover:border-[hsl(220,40%,40%)] transition-all duration-200 p-5 sm:p-6 flex items-center gap-5 text-left group"
-              onClick={() => handleServiceCategorySelect("doctor-appointment")}
-            >
-              <div className="flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[hsl(220,40%,25%)] group-hover:bg-[hsl(220,40%,32%)] flex items-center justify-center transition-colors">
-                <Stethoscope className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
-              </div>
-              <div>
-                <span className="block font-bold text-lg sm:text-xl text-white">Doctor Escort</span>
-                <span className="block text-sm sm:text-base text-white/60 mt-1">Accompaniment to doctor appointments</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className="w-full rounded-xl border-2 border-[hsl(220,40%,30%)] bg-[hsl(220,40%,14%)] hover:bg-[hsl(220,40%,22%)] hover:border-[hsl(220,40%,40%)] transition-all duration-200 p-5 sm:p-6 flex items-center gap-5 text-left group"
-              onClick={() => handleServiceCategorySelect("hospital-discharge")}
-            >
-              <div className="flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[hsl(220,40%,25%)] group-hover:bg-[hsl(220,40%,32%)] flex items-center justify-center transition-colors">
-                <Hospital className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
-              </div>
-              <div>
-                <span className="block font-bold text-lg sm:text-xl text-white">Hospital Discharge</span>
-                <span className="block text-sm sm:text-base text-white/60 mt-1">Hospital pickup and safe transport home</span>
-              </div>
-            </button>
+            {([
+              { category: "doctor-appointment", title: "Doctor Escort", desc: "Accompaniment to doctor appointments", Icon: Stethoscope },
+              { category: "hospital-discharge", title: "Hospital Discharge", desc: "Help on the day someone leaves hospital", Icon: Hospital },
+            ] as const).map(({ category, title, desc, Icon }) => {
+              // Bookable online only while the office has the service switched on.
+              const bookable = serviceTasks.some(task => task.serviceCategory === category);
+              const className = "w-full rounded-xl border-2 border-[hsl(220,40%,30%)] bg-[hsl(220,40%,14%)] hover:bg-[hsl(220,40%,22%)] hover:border-[hsl(220,40%,40%)] transition-all duration-200 p-5 sm:p-6 flex items-center gap-5 text-left group";
+              const content = <>
+                <div className="flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[hsl(220,40%,25%)] group-hover:bg-[hsl(220,40%,32%)] flex items-center justify-center transition-colors">
+                  <Icon className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
+                </div>
+                <div>
+                  <span className="block font-bold text-lg sm:text-xl text-white">{title}</span>
+                  <span className="block text-sm sm:text-base text-white/60 mt-1">{bookable ? desc : `Call ${BUSINESS_CONTACT.phone} to confirm current availability`}</span>
+                </div>
+              </>;
+              return bookable
+                ? <button key={category} type="button" className={className} onClick={() => handleServiceCategorySelect(category)}>{content}</button>
+                : <a key={category} href={BUSINESS_CONTACT.phoneTel} className={className}>{content}</a>;
+            })}
 
             <p className="text-center text-xs sm:text-sm text-white/40 pt-2">
               ⚡ Submit your care request online · No contracts · Cancellations are non-refundable.

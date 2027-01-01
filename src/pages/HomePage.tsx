@@ -71,7 +71,7 @@ const HomePage = () => {
     description: "In-home personal support for Ontario families. Address coverage, caregiver suitability and schedules must be confirmed.",
     url: SITE_URL,
     telephone: "+1-249-288-4787",
-    priceRange: "$40-$50",
+    priceRange: "$40/hour",
     serviceType: [
       "Private Home Care",
       "In-Home Caregiver",
@@ -80,7 +80,6 @@ const HomePage = () => {
       "Personal Support Worker",
       "Companionship Care",
       "Dementia Care",
-      "Overnight Care",
       "Respite Care",
     ],
     provider: {
@@ -100,7 +99,7 @@ const HomePage = () => {
     description: "Personal support at home for Ontario families, subject to address coverage and caregiver acceptance.",
     url: SITE_URL,
     telephone: "+1-249-288-4787",
-    priceRange: "$40-$50",
+    priceRange: "$40/hour",
     serviceType: ["Private Home Care", "Home Care Services", "In-Home Caregiver", "Senior Home Care"],
     address: {
       "@type": "PostalAddress",
@@ -248,11 +247,11 @@ const HomePage = () => {
             In-Home Care for Ontario Families
           </h1>
           <p className="text-lg text-primary font-medium mb-4">
-            We Direct Bill Blue Cross And Veterans Affairs
+            Private Home Care at $40/Hour, in 2-Hour Increments
           </p>
         </div>
         
-        <p className="text-muted-foreground text-sm text-center mb-5">Request personal care, companionship or daily living support for your loved one. <Link to="/home-care-ontario" className="text-primary hover:underline">Plan in-home care</Link>. Coverage and caregiver acceptance must be confirmed.</p>
+        <p className="text-muted-foreground text-sm text-center mb-5">Request personal care, companionship or daily living support for your loved one. <Link to="/home-care-ontario" className="text-primary hover:underline">Plan in-home care</Link>. Coverage and caregiver acceptance must be confirmed. Hoping to use Blue Cross or Veterans Affairs benefits? Call us before you book; your plan decides what it covers.</p>
         <GuestBookingFlow onBack={handleBack} existingClient={clientInfo} />
 
         {/* Mobile-only estimate button below booking flow */}
@@ -294,13 +293,13 @@ const HomePage = () => {
           </div>
           <div className="bg-card rounded-xl p-5 shadow-card border border-border flex-1 min-w-[200px]">
             <h4 className="font-semibold text-foreground text-lg">Doctor Escort</h4>
-            <p className="text-primary text-2xl font-bold mt-1">$50/hour</p>
-            <p className="text-muted-foreground text-sm mt-1">plus HST</p>
+            <a href={BUSINESS_CONTACT.phoneTel} className="inline-block text-primary text-lg font-bold mt-1 hover:underline">Call {BUSINESS_CONTACT.phone}</a>
+            <p className="text-muted-foreground text-sm mt-1">to confirm current availability</p>
           </div>
           <div className="bg-card rounded-xl p-5 shadow-card border border-border flex-1 min-w-[200px]">
             <h4 className="font-semibold text-foreground text-lg">Hospital Discharge</h4>
-            <p className="text-primary text-2xl font-bold mt-1">$50/hour</p>
-            <p className="text-muted-foreground text-sm mt-1">plus HST</p>
+            <a href={BUSINESS_CONTACT.phoneTel} className="inline-block text-primary text-lg font-bold mt-1 hover:underline">Call {BUSINESS_CONTACT.phone}</a>
+            <p className="text-muted-foreground text-sm mt-1">to confirm current availability</p>
           </div>
         </div>
       </div>
@@ -342,8 +341,7 @@ const HomePage = () => {
             <ul className="text-muted-foreground space-y-2 list-disc list-inside leading-relaxed">
               <li>In-home personal support worker for senior care and companionship</li>
               <li>Personal care assistance and mobility support</li>
-              <li>Hospital discharge and recovery support</li>
-              <li>Doctor escort and appointment accompaniment</li>
+              <li>Everyday, non-medical help at home after a hospital stay</li>
               <li>Short-term home care for family caregivers needing relief</li>
             </ul>
           </div>
@@ -399,8 +397,8 @@ const HomePage = () => {
               Based in Barrie, we are redefining home care by combining top-tier professional 
               vetting with easy-to-use technology. As we expand across Ontario, our commitment 
               remains the same: high-quality care, total transparency, and peace of mind for 
-              every family. Whether you need companionship, personal care, or assistance with 
-              medical appointments, we're here to help.
+              every family. Whether you need companionship, personal care or help with daily 
+              routines, you can call us to talk it through.
             </p>
           </div>
 
@@ -432,7 +430,7 @@ const HomePage = () => {
               </div>
               <h4 className="font-semibold text-foreground mb-2">Transparent & Affordable Pricing</h4>
               <p className="text-sm text-muted-foreground">
-                PSW Direct home care is $40 per hour in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST.
+                PSW Direct home care is $40 per hour in two-hour increments. Doctor escort and hospital discharge help are separate. Call the office to confirm current availability.
               </p>
             </div>
           </div>

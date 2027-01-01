@@ -34,9 +34,9 @@ const hashStr = (s: string): number => {
 
 const INTRO_VARIANTS = [
   (city: string, h: string) =>
-    `Finding dependable home care in ${city} shouldn't feel overwhelming. PSW Direct lets local families request vetted personal support workers for non-clinical help with elderly care, dementia-related daily support, and post-hospital routines — including discharges from ${h}. Whether your parent needs a few hours of companionship a week or longer requested shifts, you submit a care request; exact-address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Extended or overnight shifts are confirmed separately and continuous coverage is not guaranteed. Customer support is available 24/7.`,
+    `Finding dependable home care in ${city} shouldn't feel overwhelming. PSW Direct lets local families request vetted personal support workers for non-clinical help with elderly care, dementia-related daily support, and post-hospital routines — including discharges from ${h}. Whether your parent needs a few hours of companionship a week or longer requested shifts, you submit a care request; exact-address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts. Extended or overnight hours can be requested, but neither availability nor awake coverage is guaranteed. Customer support is available 24/7.`,
   (city: string, h: string) =>
-    `Caring for an aging parent in ${city} brings unique challenges — from managing dementia behaviours to coordinating recovery after a stay at ${h}. PSW Direct gives ${city} families a way to request vetted PSWs for personal care, mobility support, medication reminders, and overnight shift requests (each confirmed separately). Every caregiver on our platform is credential-verified and police-checked, and each visit is confirmed only after a suitable caregiver accepts.`,
+    `Caring for an aging parent in ${city} brings unique challenges — from managing dementia behaviours to coordinating recovery after a stay at ${h}. PSW Direct gives ${city} families a way to request vetted PSWs for personal care, mobility support, medication reminders, and overnight hours (availability and awake coverage are not guaranteed). Every caregiver on our platform is credential-verified and police-checked, and each visit is confirmed only after a suitable caregiver accepts.`,
   (city: string, h: string) =>
     `When a loved one in ${city} needs help at home, every day counts. PSW Direct is built for ${city} families navigating real situations — a sudden hospital discharge from ${h}, advancing dementia, recovery from surgery, or simply the quiet exhaustion of being a primary caregiver. You submit a request; exact-address coverage and care suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.`,
 ];
@@ -45,7 +45,7 @@ const LOCAL_VARIANTS = [
   (city: string, h: string, areas: string, region: string) =>
     `Families in ${city} can request help after a stay at ${h}. Whether the address is a downtown condo or a quiet residential street, address coverage and caregiver acceptance are confirmed during booking; same-day arrival is not guaranteed.`,
   (city: string, h: string, areas: string, region: string) =>
-    `From neighbourhoods near ${h} to surrounding communities like ${areas}, families can request non-clinical help across ${region}. Exact-address coverage is checked, and transportation is included only if selected and confirmed during booking.`,
+    `From neighbourhoods near ${h} to surrounding communities like ${areas}, families can request non-clinical help across ${region}. Exact-address coverage is checked. Rides are not part of a home-care visit.`,
 ];
 
 const HELP_ITEMS = [
@@ -58,7 +58,7 @@ const HELP_ITEMS = [
 ];
 
 const WHO_ITEMS = [
-  { icon: Users, title: "Seniors living alone", desc: "Older adults who want to stay at home with help during the day, evening, or overnight." },
+  { icon: Users, title: "Seniors living alone", desc: "Older adults who want to stay at home with help during the day or evening." },
   { icon: HeartHandshake, title: "Families needing support", desc: "Adult children juggling work, kids, and caregiving who want to request help with a parent's daily routine." },
   { icon: ShieldCheck, title: "People recovering at home", desc: "Anyone recovering from surgery or a hospital stay who needs short-term help with mobility, hygiene, and meals." },
   { icon: Heart, title: "Dementia & Alzheimer's clients", desc: "Loved ones who benefit from structured routines, familiar company. Specialist dementia training is not promised." },

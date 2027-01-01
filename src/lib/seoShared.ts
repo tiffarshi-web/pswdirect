@@ -40,15 +40,15 @@ export const buildFAQSchema = (faqs: { question: string; answer: string }[]) => 
 export const getCityFAQs = (city: string) => [
   {
     question: `What does a Personal Support Worker do in ${city}?`,
-    answer: `A Personal Support Worker (PSW) in ${city} provides in-home care services including personal hygiene assistance, mobility support, companionship, meal preparation, medication reminders, and accompaniment to medical appointments. All PSW Direct caregivers serving ${city} are credential-verified and police-checked.`,
+    answer: `A Personal Support Worker (PSW) in ${city} provides in-home care services including personal hygiene assistance, mobility support, companionship, meal preparation and medication reminders. All PSW Direct caregivers serving ${city} are credential-verified and police-checked.`,
   },
   {
     question: `How much does home care cost in ${city}?`,
-    answer: `Home care through PSW Direct in ${city} starts at $40 per hour for personal care and companionship visits. Home care is booked in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST. There are no contracts, agency fees, or hidden charges.`,
+    answer: `Home care through PSW Direct in ${city} starts at $40 per hour for personal care and companionship visits. Home care is booked in two-hour increments. Doctor escort and hospital discharge help are separate. Call the office to confirm current availability. There are no contracts, agency fees, or hidden charges.`,
   },
   {
     question: `Can I book overnight PSW care in ${city}?`,
-    answer: `You can request overnight or extended visits in ${city} for non-clinical help such as nighttime supervision, bathroom assistance and repositioning. Each shift must be confirmed by a suitable caregiver accepting it, and continuous coverage is not guaranteed. In an emergency, call 911.`,
+    answer: `You can request overnight or extended visits in ${city} for non-clinical help. Neither availability, a caregiver who stays awake nor continuous coverage is guaranteed, and each shift must be confirmed by a suitable caregiver accepting it. In an emergency, call 911.`,
   },
   {
     question: `Can I request extended dementia-related support in ${city}?`,
@@ -70,7 +70,7 @@ export const getServiceFAQs = (serviceLabel: string, city: string) => [
   },
   {
     question: `How much does ${serviceLabel.toLowerCase()} cost in ${city}?`,
-    answer: `Home care in ${city} is $40 per hour in two-hour increments. Doctor escort and hospital discharge are $50 per hour plus HST. Your final total is shown before you submit. Availability is not guaranteed; a visit is confirmed only if a suitable caregiver accepts.`,
+    answer: `Home care in ${city} is $40 per hour in two-hour increments. Doctor escort and hospital discharge help are separate. Call the office to confirm current availability. Your final total is shown before you submit. Availability is not guaranteed; a visit is confirmed only if a suitable caregiver accepts.`,
   },
   {
     question: `Can I book ${serviceLabel.toLowerCase()} for my parent in ${city}?`,

@@ -58,8 +58,8 @@ const variantConfig: Record<string, (city: string, slug: string) => HighConvertP
     ],
     faqs: [
       { question: `How do I find a PSW near me in ${city}?`, answer: `Submit a request for a vetted PSW in ${city}. Request your preferred time online; coverage, timing and a suitable caregiver are confirmed only after a caregiver accepts.` },
-      { question: `What does a PSW do in ${city}?`, answer: `A PSW in ${city} assists with bathing, dressing, grooming, meal preparation, medication reminders, mobility support, companionship, and non-clinical doctor appointment accompaniment.` },
-      { question: `How much does a PSW cost in ${city}?`, answer: `Home care in ${city} is $40/hour in two-hour increments; doctor escort and hospital discharge are $50/hour plus HST. Your total is shown before you submit.` },
+      { question: `What does a PSW do in ${city}?`, answer: `A PSW in ${city} assists with bathing, dressing, grooming, meal preparation, medication reminders, mobility support and companionship. This is non-clinical help, not nursing.` },
+      { question: `How much does a PSW cost in ${city}?`, answer: `Home care in ${city} is $40/hour in two-hour increments. Your total is shown before you submit.` },
     ],
   }),
 };

@@ -78,7 +78,7 @@ const HomeCareKeywordCityPage = ({ city, slug, keyword, keywordLabel }: Props) =
             description: `${keywordLabel} services in ${city}, Ontario.`,
             url: canonicalUrl,
             telephone: "+1-249-288-4787",
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             serviceType: [keywordLabel, "Personal Support Worker", "Home Care"],
             areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
           })}

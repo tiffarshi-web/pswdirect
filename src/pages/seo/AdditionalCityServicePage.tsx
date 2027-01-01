@@ -15,6 +15,8 @@ import TrustSignals from "@/components/seo/TrustSignals";
 import ServingYourArea from "@/components/seo/ServingYourArea";
 import InlineLinkParagraph from "@/components/seo/InlineLinkParagraph";
 import LocalAuthorityContent from "@/components/seo/LocalAuthorityContent";
+import OfficeConfirmedCarePage from "@/components/seo/OfficeConfirmedCarePage";
+import { officeConfirmedTopic } from "@/lib/officeConfirmedServices";
 import RelatedServiceLinks from "@/components/seo/RelatedServiceLinks";
 
 interface Props {
@@ -33,7 +35,7 @@ const serviceContent: Record<string, {
     heroDesc: "Need urgent home care? PSW Direct provides emergency personal support workers Caregiver acceptance confirmed during booking. No contracts.",
     sections: [
       "Emergency home care covers urgent situations such as unexpected hospital discharges, sudden caregiver unavailability, family emergencies, or worsening health conditions where a family needs non-clinical help at short notice. Timing is confirmed only when a caregiver accepts.",
-      "PSW Direct's emergency home care includes personal care, mobility assistance, medication reminders, overnight supervision, and companionship. Timing is not guaranteed and is confirmed when a caregiver accepts.",
+      "PSW Direct's emergency home care includes personal care, mobility assistance, medication reminders and companionship. Timing is not guaranteed and is confirmed when a caregiver accepts.",
     ],
     faqs: [
       { question: "How quickly can I get emergency home care?", answer: "Short-notice requests can be submitted online, but same-day care is not guaranteed. A visit is confirmed only when a suitable caregiver accepts. For a medical emergency, call 911." },
@@ -51,39 +53,6 @@ const serviceContent: Record<string, {
       { question: "How much does request-based care cost?", answer: "Home care is $40/hour in 2-hour increments. Requests marked ASAP may include a rush surcharge; the full total and taxes are shown before you submit." },
     ],
   },
-  "hospital-discharge": {
-    heroDesc: "Ensure a safe transition home after hospital discharge. PSW Direct provides vetted caregivers for post-hospital care, mobility support, and recovery assistance.",
-    sections: [
-      "Hospital discharge care helps patients transition safely from hospital to home. Our PSWs assist with mobility, personal care, medication reminders, meal preparation, and monitoring recovery progress.",
-      "Many families are caught off-guard by early hospital discharges. Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request.",
-    ],
-    faqs: [
-      { question: "What does hospital discharge care include?", answer: "Hospital discharge care includes mobility assistance, personal care, medication reminders, meal preparation, fall prevention, and monitoring recovery — all in the comfort of home." },
-      { question: "Can I book discharge care the same day?", answer: "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
-    ],
-  },
-  "hospital-discharge-care": {
-    heroDesc: "Ensure a safe transition home after hospital discharge. PSW Direct provides vetted caregivers for post-hospital care, mobility support, and recovery assistance.",
-    sections: [
-      "Hospital discharge care helps patients transition safely from hospital to home. Our PSWs assist with mobility, personal care, medication reminders, meal preparation, and monitoring recovery progress.",
-      "Many families are caught off-guard by early hospital discharges. Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request.",
-    ],
-    faqs: [
-      { question: "What does hospital discharge care include?", answer: "Hospital discharge care includes mobility assistance, personal care, medication reminders, meal preparation, fall prevention, and monitoring recovery — all in the comfort of home." },
-      { question: "Can I book discharge care the same day?", answer: "Same-day care is not guaranteed; a visit is confirmed only when a suitable caregiver accepts the request." },
-    ],
-  },
-  "doctor-escort": {
-    heroDesc: "Need someone to accompany your loved one to a medical appointment? PSW Direct provides trained PSWs for doctor visit escorts, hospital trips, and specialist appointments.",
-    sections: [
-      "Doctor escort services ensure seniors and individuals with mobility challenges get to medical appointments safely. Our PSWs provide door-to-door assistance, wait with patients, and help communicate with healthcare providers.",
-      "Services include transportation coordination, wheelchair and walker assistance, appointment note-taking, pharmacy stops, and safe return home after the visit.",
-    ],
-    faqs: [
-      { question: "What does a doctor escort service include?", answer: "A PSW accompanies your loved one to their appointment, assists with mobility, helps communicate with the doctor, picks up prescriptions, and ensures safe return home." },
-      { question: "Do I need to provide transportation?", answer: "The PSW can accompany your loved one in their own vehicle, your family's vehicle, or via taxi/ride service. Some PSWs have their own transportation available." },
-    ],
-  },
   "in-home-care-services": {
     heroDesc: "Comprehensive in-home care services from vetted personal support workers. Personal care, companionship, meal prep, mobility support, and more — all in the comfort of home.",
     sections: [
@@ -91,7 +60,7 @@ const serviceContent: Record<string, {
       "Our in-home care is flexible — book by the hour, choose your schedule, and adjust as needs change. No contracts, no minimum commitments, and transparent pricing from $40/hr.",
     ],
     faqs: [
-      { question: "What in-home care services are available?", answer: "Services include personal care (bathing, dressing), companionship, meal preparation, medication reminders, mobility assistance, doctor escorts, overnight care, and dementia support." },
+      { question: "What in-home care services are available?", answer: "Services include personal care (bathing, dressing), companionship, meal preparation, medication reminders, mobility assistance and non-clinical dementia support. Overnight hours can be requested but are not guaranteed." },
       { question: "How is in-home care different from a nursing home?", answer: "In-home care provides one-on-one attention in familiar surroundings at a fraction of the cost. Your loved one maintains their independence and routine." },
     ],
   },
@@ -102,7 +71,7 @@ const serviceContent: Record<string, {
       "All PSW Direct caregivers are credential-verified with police background checks, government ID verification, and valid PSW certificates. Book online with transparent pricing starting at $40/hr.",
     ],
     faqs: [
-      { question: "What PSW services are available?", answer: "PSW Direct offers personal care, companionship, mobility support, doctor escorts, overnight care, dementia care, post-surgery support, and hospital discharge care." },
+      { question: "What PSW services are available?", answer: "PSW Direct offers personal care, companionship, mobility support, non-clinical dementia support and everyday help after surgery. PSWs do not provide wound treatment or clinical care." },
       { question: "How do I book PSW services?", answer: "Visit pswdirect.ca, enter your location, select your service type and schedule, and submit a request online; the visit is confirmed only after a suitable caregiver accepts. A vetted PSW will be matched to your area." },
     ],
   },
@@ -121,7 +90,7 @@ const serviceContent: Record<string, {
     heroDesc: "Private home care without the agency markup. PSW Direct connects you directly with vetted personal support workers for affordable, contract-free home care.",
     sections: [
       "Private home care eliminates the agency middleman, giving you direct access to qualified caregivers at transparent rates. PSW Direct's PSWs are individually vetted with credential verification and police checks.",
-      "Services include personal care, companionship, meal preparation, medication reminders, mobility support, doctor escorts, and specialized care for dementia and post-surgery recovery.",
+      "Services include personal care, companionship, meal preparation, medication reminders, mobility support and non-clinical help for dementia and post-surgery recovery.",
     ],
     faqs: [
       { question: "What is private home care?", answer: "Private home care means hiring a caregiver directly rather than through a traditional agency. PSW Direct facilitates this connection with vetted PSWs at $40/hr." },
@@ -130,7 +99,13 @@ const serviceContent: Record<string, {
   },
 };
 
-const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props) => {
+/** Escort and discharge pages only inform and refer to the office; everything else uses the template below. */
+const AdditionalCityServicePage = (props: Props) => {
+  const topic = officeConfirmedTopic(props.service);
+  return topic ? <OfficeConfirmedCarePage topic={topic} slug={props.slug} city={props.city} /> : <CityServiceTemplate {...props} />;
+};
+
+const CityServiceTemplate = ({ city, service, serviceLabel, slug }: Props) => {
   const canonicalUrl = `${SITE_URL}/${slug}`;
   const content = serviceContent[service] || serviceContent["in-home-care-services"]!;
   const nearby = getNearbyCities(city).slice(0, 5);
@@ -169,7 +144,7 @@ const AdditionalCityServicePage = ({ city, service, serviceLabel, slug }: Props)
             description: `${serviceLabel} in ${city}, Ontario`,
             url: SITE_URL,
             telephone: BUSINESS_CONTACT.phoneInternational,
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" } },
             serviceType: [serviceLabel, "Home Care", "Personal Support Worker"],
             availableChannel: { "@type": "ServiceChannel", serviceUrl: `${SITE_URL}`, serviceType: "Online booking" },

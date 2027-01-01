@@ -49,8 +49,7 @@ const PrivateHomeCareSection = ({ city, hideInternalLinks = false }: PrivateHome
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Our in-home care services in {city} include companionship, personal hygiene
-              assistance, meal preparation, mobility support, medication reminders, post-hospital
-              recovery care, overnight supervision, and doctor escort services. If you need to
+              assistance, meal preparation, mobility support, medication reminders, and everyday help after a hospital stay. Overnight hours can be requested but are not guaranteed. If you need to
               hire a PSW in {city}, PSW Direct makes it simple — submit a request; address coverage and suitability are checked, and the visit is confirmed only after a suitable caregiver accepts.
             </p>
           </div>

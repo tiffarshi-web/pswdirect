@@ -103,7 +103,7 @@ const PSWLanguagePage = ({ languageCode, languageLabel, slug }: PSWLanguagePageP
     description: `${languageLabel} speaking Personal Support Workers in Ontario. Vetted home care workers providing in-home support, companionship, and personal care.`,
     url: SITE_URL,
     telephone: "+1-249-288-4787",
-    priceRange: "$40-$50",
+    priceRange: "$40/hour",
     serviceType: ["Personal Support Worker", "Home Care Worker", "Elderly Caregiver"],
     knowsLanguage: languageLabel,
     areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },

@@ -110,11 +110,11 @@ const EEATContent = ({ city, serviceLabel, canonicalUrl }: Props) => {
     offers: {
       "@type": "Offer",
       priceCurrency: "CAD",
-      price: "35",
+      price: "40",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         priceCurrency: "CAD",
-        price: "35",
+        price: "40",
         unitCode: "HUR",
         unitText: "per hour",
       },
@@ -411,8 +411,8 @@ const EEATContent = ({ city, serviceLabel, canonicalUrl }: Props) => {
             medication regimens are performed by a Registered Nurse (RN) or
             Registered Practical Nurse (RPN) whose registration is verified
             on the College of Nurses of Ontario public register. If your
-            care plan requires nursing-level medication administration, book
-            a nurse visit instead of a PSW visit.
+            care plan requires nursing-level medication administration, arrange
+            it through your care team. PSW Direct visits do not include nursing.
           </p>
         </div>
       </section>
@@ -420,32 +420,31 @@ const EEATContent = ({ city, serviceLabel, canonicalUrl }: Props) => {
       {/* Hospital discharge expertise */}
       <section
         className="px-4 py-12 border-t border-border bg-background"
-        aria-label={`Hospital discharge expertise for ${city}`}
+        aria-label={`Help at home after a hospital stay in ${city}`}
       >
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-3 flex items-center gap-2">
             <Stethoscope className="w-6 h-6 text-primary" />
-            Hospital discharge expertise
+            Help at home after a hospital stay
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-3">
             Hospital-to-home transitions are one of the highest-risk moments
-            in a senior's care journey. PSW Direct accepts discharge requests in {city}; timing is
-            confirmed when a caregiver accepts, and our PSWs are
-            experienced with:
+            in a senior's care journey. Once the person is home in {city}, you can
+            request non-medical help. Timing is confirmed when a caregiver
+            accepts. PSWs do not provide wound treatment or clinical care.
+            A visit can include:
           </p>
           <ul className="space-y-2 text-muted-foreground mb-4">
-            <li>• Post-operative mobility support and safe transfers</li>
-            <li>• Reinforcing physiotherapy exercise plans between sessions</li>
-            <li>• Wound and dressing care reminders (nurse-led when clinical)</li>
+            <li>• Help moving around the home within the discharge instructions</li>
             <li>• Medication reminders through the first 14 days home</li>
-            <li>• Escort to follow-up appointments and diagnostic imaging</li>
             <li>• Fall-prevention setup — clearing pathways, using transfer belts</li>
             <li>• Reporting concerning symptoms to the family and, where appropriate, 811 or 911</li>
           </ul>
           <p className="text-muted-foreground leading-relaxed">
-            We regularly work alongside Ontario Health atHome case managers
-            and hospital discharge planners in {city} to arrange coverage
-            before the ambulance leaves the hospital.
+            Ask the hospital's discharge planner whether publicly funded home
+            care has been ordered through Ontario Health atHome. For help on
+            the discharge day itself, call our office to confirm whether it
+            is currently available.
           </p>
         </div>
       </section>

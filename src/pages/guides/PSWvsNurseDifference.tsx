@@ -61,7 +61,7 @@ const PSWvsNurseDifference = () => (
             <tr><td className="px-4 py-3 border-b border-border">Regulation</td><td className="px-4 py-3 border-b border-border">Not regulated (voluntary registry)</td><td className="px-4 py-3 border-b border-border">Regulated by CNO</td></tr>
             <tr><td className="px-4 py-3 border-b border-border">Medications</td><td className="px-4 py-3 border-b border-border">Reminders only</td><td className="px-4 py-3 border-b border-border">Can administer</td></tr>
             <tr><td className="px-4 py-3 border-b border-border">Clinical tasks</td><td className="px-4 py-3 border-b border-border">No</td><td className="px-4 py-3 border-b border-border">Yes</td></tr>
-            <tr><td className="px-4 py-3 border-b border-border">Cost (typical)</td><td className="px-4 py-3 border-b border-border">$35–$50/hr</td><td className="px-4 py-3 border-b border-border">$50–$80/hr</td></tr>
+            <tr><td className="px-4 py-3 border-b border-border">Cost</td><td className="px-4 py-3 border-b border-border">PSW Direct home care is $40/hour, in 2-hour increments</td><td className="px-4 py-3 border-b border-border">Ask the nursing provider</td></tr>
             <tr><td className="px-4 py-3">Best for</td><td className="px-4 py-3">Daily living support</td><td className="px-4 py-3">Medical/clinical care</td></tr>
           </tbody>
         </table>

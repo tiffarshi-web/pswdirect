@@ -18,10 +18,8 @@ const CostOfHomeCareOntario = () => (
       <h2 className="text-2xl font-bold text-foreground mb-3">PSW Direct prices</h2>
       <ul className="list-disc list-inside space-y-2 mt-3">
         <li><strong>Home care:</strong> $40 per hour, booked in 2-hour increments</li>
-        <li><strong>Doctor escort:</strong> $50 per hour plus HST</li>
-        <li><strong>Hospital discharge support:</strong> $50 per hour plus HST</li>
       </ul>
-      <p className="mt-3">Your total, including any applicable tax or rush fee, is shown before you submit. Cancellations are non-refundable.</p>
+      <p className="mt-3">Doctor escort and hospital discharge help are separate; call the office to confirm current availability and price. For home care, your total, including any applicable tax or rush fee, is shown before you submit. Cancellations are non-refundable.</p>
     </section>
 
     <section>

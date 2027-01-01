@@ -112,7 +112,7 @@ const AboutPage = () => (
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-10">How It Works</h2>
           <div className="grid sm:grid-cols-3 gap-8">
             {[
-              { step: "1", title: "Request Care", desc: "Tell us what you need — personal care, companionship, doctor escort, or mobility help." },
+              { step: "1", title: "Request Care", desc: "Tell us what you need — personal care, companionship, meals or mobility help." },
               { step: "2", title: "Request Reviewed", desc: "Address coverage, language preference and suitability are checked for your request." },
               { step: "3", title: "Visit Confirmed", desc: "The visit is confirmed only after a suitable caregiver accepts." },
             ].map(({ step, title: t, desc }) => (

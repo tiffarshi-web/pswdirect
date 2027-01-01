@@ -1,3 +1,4 @@
+import { BUSINESS_CONTACT } from "@/lib/contactConfig";
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -29,6 +30,10 @@ export const PriceEstimatorModal = ({ open, onOpenChange }: PriceEstimatorModalP
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("standard");
   const [selectedTasks, setSelectedTasks] = useState<string[]>([]);
   const [selectedDuration, setSelectedDuration] = useState<number>(getMinDurationForCategory("standard"));
+
+  // Online estimates only for services the office has switched on.
+  const openCategories = (Object.keys(CATEGORY_LABELS) as CategoryFilter[])
+    .filter(cat => cat === "standard" || serviceTasks.some(t => t.serviceCategory === cat));
 
   // Filter tasks by category
   const filteredTasks = useMemo(() => {
@@ -138,7 +143,7 @@ export const PriceEstimatorModal = ({ open, onOpenChange }: PriceEstimatorModalP
             <div className="space-y-2">
               <Label className="text-sm font-semibold">Service Category</Label>
               <div className="grid grid-cols-3 gap-2">
-                {(Object.keys(CATEGORY_LABELS) as CategoryFilter[]).map(cat => (
+                {openCategories.map(cat => (
                   <button
                     key={cat}
                     type="button"
@@ -153,6 +158,9 @@ export const PriceEstimatorModal = ({ open, onOpenChange }: PriceEstimatorModalP
                   </button>
                 ))}
               </div>
+              {openCategories.length < Object.keys(CATEGORY_LABELS).length && <p className="text-xs text-muted-foreground">
+                For doctor escort or hospital discharge help, call <a href={BUSINESS_CONTACT.phoneTel} className="text-primary underline">{BUSINESS_CONTACT.phone}</a> to confirm current availability.
+              </p>}
             </div>
 
             {/* Task Selection */}

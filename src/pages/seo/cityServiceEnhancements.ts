@@ -37,8 +37,8 @@ export function getExpandedHeroParagraphs(
   ];
 
   const secondVariants = [
-    `Flexible scheduling means you can book a single visit, recurring weekly support, overnight care or a full 24-hour rotation. Short-notice requests in ${city} are not guaranteed; timing is confirmed only when a caregiver accepts. Whether you need short shower visits, dementia supervision, post-hospital recovery or dependable respite for a family caregiver, the ${serviceLabel.toLowerCase()} you book stays local to ${city} and its surrounding communities.`,
-    `Every ${serviceLabel.toLowerCase()} booking in ${city} includes flexible scheduling — a few hours a week, daily visits, overnights, or continuous 24-hour cover — with timing confirmed when a caregiver accepts. Because our PSWs live in and around ${city}, the person who arrives at the door already knows the neighbourhood, the hospitals and the pace of local life.`,
+    `Flexible scheduling means you can book a single visit, regular weekly visits or a longer day. Short-notice requests in ${city} are not guaranteed; timing is confirmed only when a caregiver accepts. Whether you need short shower visits, dementia supervision, post-hospital recovery or dependable respite for a family caregiver, the ${serviceLabel.toLowerCase()} you book stays local to ${city} and its surrounding communities.`,
+    `Every ${serviceLabel.toLowerCase()} booking in ${city} includes flexible scheduling — a few hours a week or regular visits — with timing confirmed when a caregiver accepts. Because our PSWs live in and around ${city}, the person who arrives at the door already knows the neighbourhood, the hospitals and the pace of local life.`,
     `Whether the need is a few short visits each week or longer requested visits, ${serviceLabel.toLowerCase()} through PSW Direct in ${city} adapts to the family's schedule rather than forcing families to adapt to ours. Same-day bookings are supported when a PSW is available in the area, and every caregiver arrives with credentials verified and a clear plan for the visit.`,
   ];
 
@@ -92,8 +92,8 @@ export function getDetailedServiceBreakdown(serviceLabel: string, city: string):
       { name: "Fall prevention", description: "Home hazard checks, footwear reminders, bathroom safety and steady physical support during the highest-risk transitions of the day." },
       { name: "Respite for family caregivers", description: "Blocks of care — from a few hours to overnight — that give a spouse, adult child or partner the space to rest, work or step away." },
       { name: "Post-hospital recovery", description: "Extra help in the days after a hospital discharge: medication reminders, mobility support, hygiene, and watching for warning signs." },
-      { name: "Overnight and 24-hour care", description: "Nighttime supervision, bathroom help, and repositioning — requested as overnight or extended shifts, each confirmed after a caregiver accepts." },
-      { name: "Daily living assistance", description: "Light housekeeping, laundry, tidying, grocery runs and accompaniment to appointments — the everyday tasks that keep a household running." },
+      { name: "Overnight and 24-hour care", description: "Hours that can be requested for non-clinical help. Neither availability nor a caregiver who stays awake is guaranteed." },
+      { name: "Daily living assistance", description: "Light housekeeping, laundry and tidying — the everyday tasks that keep a household running." },
     ],
   };
 }
@@ -164,7 +164,7 @@ export function getExtendedCityFAQs(city: string, serviceLabel: string): { quest
     },
     {
       question: `Do you provide overnight ${serviceLabel.toLowerCase()} in ${city}?`,
-      answer: `You can request overnight or extended visits in ${city}. Each shift is confirmed only after a suitable caregiver accepts; overnight PSWs can help with bathroom trips, repositioning and supervision.`,
+      answer: `You can request overnight or extended visits in ${city}. Each shift is confirmed only after a suitable caregiver accepts; neither availability nor a caregiver who stays awake is guaranteed.`,
     },
     {
       question: `Do you offer weekend and holiday care in ${city}?`,
@@ -195,7 +195,7 @@ export function getExtendedCityFAQs(city: string, serviceLabel: string): { quest
   if (hospitalsLine) {
     faqs.push({
       question: `Do you support post-hospital discharge from ${city} hospitals?`,
-      answer: `Yes. PSW Direct supports recovery visits following discharge from hospitals serving ${city}, including ${hospitalsLine}. A PSW can be scheduled to start the day of discharge.`,
+      answer: `Once the person is home from a hospital such as ${hospitalsLine}, you can request non-medical help with washing, dressing and meals. PSWs do not provide wound treatment or clinical care. For help on the discharge day itself, call the office to confirm whether it is currently available.`,
     });
   }
 

@@ -8,6 +8,8 @@ import { buildFAQSchema } from "@/lib/seoShared";
 import { SEO_CITIES } from "@/lib/seoCityData";
 import { ONTARIO_HUBS, type OntarioHubConfig } from "@/lib/serviceOntarioHubs";
 import OntarioEntityContext from "@/components/seo/OntarioEntityContext";
+import OfficeConfirmedCarePage from "@/components/seo/OfficeConfirmedCarePage";
+import { officeConfirmedTopic } from "@/lib/officeConfirmedServices";
 import FamilySupportServicePage from "./FamilySupportServicePage";
 
 interface Props {
@@ -33,6 +35,9 @@ const ServiceOntarioHubPage = ({ config: configProp }: Props) => {
   if (["post-surgery-care-ontario", "dementia-care-ontario", "respite-care-ontario"].includes(config.slug)) {
     return <FamilySupportServicePage config={config} />;
   }
+
+  const officeTopic = officeConfirmedTopic(config.cityLinkPrefix);
+  if (officeTopic) return <OfficeConfirmedCarePage topic={officeTopic} slug={config.slug} />;
 
   return (
     <>
@@ -68,7 +73,7 @@ const ServiceOntarioHubPage = ({ config: configProp }: Props) => {
             description: config.description,
             url: canonicalUrl,
             telephone: "+1-249-288-4787",
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             serviceType: [config.serviceLabel, "Home Care", "Personal Support Worker"],
             areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
           })}

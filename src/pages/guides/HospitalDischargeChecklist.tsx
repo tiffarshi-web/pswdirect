@@ -4,7 +4,7 @@ const HospitalDischargeChecklist = () => (
   <GuideLayout
     title="Hospital Discharge Checklist"
     metaTitle="Hospital Discharge Checklist for Families | PSW Direct"
-    metaDescription="Prepare for a safe hospital discharge with this checklist. Learn what to arrange before bringing a loved one home, including PSW support."
+    metaDescription="Prepare for a safe hospital discharge with this checklist. Learn what to arrange before bringing a loved one home and who to ask."
     slug="hospital-discharge-checklist"
   >
     <section>
@@ -21,7 +21,7 @@ const HospitalDischargeChecklist = () => (
         <li>Confirm all follow-up appointments and specialist referrals</li>
         <li>Get a written list of all medications, dosages, and schedules</li>
         <li>Ask about dietary restrictions or activity limitations</li>
-        <li>Arrange transportation home — consider a PSW escort for safety</li>
+        <li>Arrange the ride home, and ask the unit what kind of vehicle is suitable</li>
         <li>Ensure the home is prepared: grab bars, clear walkways, bed on main floor if needed</li>
       </ul>
     </section>
@@ -33,7 +33,7 @@ const HospitalDischargeChecklist = () => (
         <li>Confirm prescriptions have been filled or can be picked up</li>
         <li>Review wound care instructions with the nursing staff</li>
         <li>Get emergency contact numbers for after-hours concerns</li>
-        <li>Have a PSW or family member present to assist with the transition home</li>
+        <li>Have a family member or friend there for the trip home</li>
       </ul>
     </section>
 
@@ -63,7 +63,7 @@ const HospitalDischargeChecklist = () => (
     <section>
       <h2 className="text-2xl font-bold text-foreground mb-3">How a PSW Can Help After Discharge</h2>
       <p>
-        A personal support worker can provide critical assistance during the recovery period — from helping with bathing and dressing to preparing meals and accompanying your loved one to follow-up appointments. PSW Direct offers hospital discharge support starting at $50 per hour, with vetted caregivers available across Toronto and Ontario.
+        Once the person is home, a personal support worker can help with washing, dressing, meals and company. Home care is $40 per hour, booked in 2-hour increments, and a visit is confirmed only when a suitable caregiver accepts. PSWs do not provide wound treatment or clinical care. If you want help on the discharge day itself, call the office to confirm whether that is currently available.
       </p>
     </section>
   </GuideLayout>

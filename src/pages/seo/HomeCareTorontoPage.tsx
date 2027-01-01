@@ -103,7 +103,7 @@ const HomeCareTorontoPage = () => {
             description: META_DESC,
             url: CANONICAL,
             telephone: "+1-249-288-4787",
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             serviceType: ["Home Care", "Private Home Care", "Personal Support Worker", "Senior Care", "Elderly Care"],
             areaServed: [
               { "@type": "City", name: "Toronto" },
@@ -121,7 +121,7 @@ const HomeCareTorontoPage = () => {
             description: "Private home care and personal support worker services in Toronto, Ontario.",
             url: SITE_URL,
             telephone: "+1-249-288-4787",
-            priceRange: "$40-$50",
+            priceRange: "$40/hour",
             address: { "@type": "PostalAddress", addressLocality: "Toronto", addressRegion: "Ontario", addressCountry: "CA" },
           })}
         </script>
